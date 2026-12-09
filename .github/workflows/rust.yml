@@ -74,7 +74,8 @@ jobs:
       - name: Product API node differential tests
         run: cargo test -p tidecoin --lib --tests --features tidecoin-node-validation
       - name: Pure Rust yespower against original node
-        run: cargo test -p tidecoin --lib --features tidecoin-node-validation,yespower-pure-rust pow::tests::
+        run: |
+          cargo test -p tidecoin --lib --features tidecoin-node-validation,yespower-pure-rust pow::tests::
       - name: Original-node script, witness, sighash and wire matrices
         run: cargo test -p tidecoin-fuzz --features node-oracle --test node_oracle
       - name: Strict Clippy (pinned stable)
