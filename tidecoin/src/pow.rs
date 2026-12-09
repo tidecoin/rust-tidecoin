@@ -71,8 +71,9 @@ pub fn scrypt_pow_hash(header: &Header) -> BlockHash {
 ///
 /// Scratch memory is allocated on the first hash, reused for subsequent headers,
 /// and released when the hasher is dropped. Construct one on each hashing worker;
-/// this type is neither `Send` nor `Sync`. It requires the native allocator even
-/// when built without `std`.
+/// this type is neither `Send` nor `Sync`. The default backend uses native
+/// allocation. The `yespower-pure-rust` feature selects the Rust backend and
+/// global allocator. Both backends support builds without `std`.
 #[cfg(feature = "pow")]
 #[derive(Debug)]
 pub struct YespowerHasher {
@@ -81,7 +82,7 @@ pub struct YespowerHasher {
 
 #[cfg(feature = "pow")]
 impl YespowerHasher {
-    /// Creates a hasher, returning an error if native context allocation fails.
+    /// Creates a hasher, returning an error if backend context creation fails.
     pub fn new() -> Result<Self, MiningHashError> {
         rust_yespower::TidecoinHasher::new()
             .map(|inner| Self { inner })
@@ -4352,6 +4353,34 @@ mod tests {
             let mut header = original.clone();
             header.nonce = nonce;
             header.merkle_root = crate::TxMerkleNode::from_byte_array([index as u8; 32]);
+            headers.push(header);
+        }
+        // Vary every serialized field, including arbitrary version/target bits.
+        // Hashing takes the pure header; it does not validate these fields or
+        // serialize an AuxPoW proof when the version happens to set that bit.
+        let mut state = 0x7469_6465_636f_696eu64;
+        for _ in 0..32 {
+            let mut bytes = [0u8; 80];
+            for byte in &mut bytes {
+                state ^= state << 13;
+                state ^= state >> 7;
+                state ^= state << 17;
+                *byte = state as u8;
+            }
+            let mut header = original.clone();
+            header.version = crate::block::Version::from_consensus(i32::from_le_bytes(
+                bytes[..4].try_into().unwrap(),
+            ));
+            header.prev_blockhash = BlockHash::from_byte_array(bytes[4..36].try_into().unwrap());
+            header.merkle_root =
+                crate::TxMerkleNode::from_byte_array(bytes[36..68].try_into().unwrap());
+            header.time =
+                crate::BlockTime::from_u32(u32::from_le_bytes(bytes[68..72].try_into().unwrap()));
+            header.bits = CompactTarget::from_consensus(u32::from_le_bytes(
+                bytes[72..76].try_into().unwrap(),
+            ));
+            header.nonce = u32::from_le_bytes(bytes[76..].try_into().unwrap());
+            assert_eq!(header.pure_header_bytes(), bytes);
             headers.push(header);
         }
         // Returning to the original header catches scratch state carried across calls.

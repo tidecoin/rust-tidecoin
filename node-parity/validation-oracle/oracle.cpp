@@ -98,6 +98,18 @@ static UniValue Run(const UniValue& request, const fs::path& datadir)
     const std::string op = request["op"].get_str();
     const auto& p = params.GetConsensus();
     BlockValidationState state;
+    if (op == "merkle_roots") {
+        const auto block = Block(request["block"]);
+        bool tx_mutated{false}, witness_mutated{false};
+        const auto tx_root = BlockMerkleRoot(block, &tx_mutated);
+        const auto witness_root = BlockWitnessMerkleRoot(block, &witness_mutated);
+        UniValue out{UniValue::VOBJ};
+        out.pushKV("tx_root", tx_root.ToString());
+        out.pushKV("witness_root", witness_root.ToString());
+        out.pushKV("tx_mutated", tx_mutated);
+        out.pushKV("witness_mutated", witness_mutated);
+        return out;
+    }
     if (op == "signed_tx_cost" || op == "tx_weight") {
         DataStream stream{ParseHex(request["tx"].get_str())};
         CMutableTransaction decoded;

@@ -33,6 +33,11 @@ Key Tidecoin-specific behavior:
 - `OP_SHA512` and witness-v1-512 support
 - Tidecoin-native validation flags and node-parity-tested consensus behavior
 
+The `pow` feature uses `rust-yespower` 0.4.0 with its native backend by default.
+Enable `yespower-pure-rust` to use the Rust backend through the same header API.
+It also enables `pow`, supports `no_std` with a Rust allocator, and does not change
+mining parameters, output bytes or activation.
+
 ## Architecture
 
 The crate graph is intentionally layered:
@@ -59,19 +64,18 @@ it is deliberately building on the lower-level shared engine.
 
 ## Consensus-sensitive changes
 
-The active protocol-library target is Tidecoin `v1.0.0rc4`,
-node `78aca4a6b656f43a1efe4b43cf884214219b6c09`. Validation covers the
+The active protocol-library target is Tidecoin `v1.0.0`,
+node `aa8248c386e4bbc82fc7012d60d6f7b0927cffbf`. Validation covers the
 script, caller-context, header/PoW and stateless policy surfaces listed in the
 [proof matrix](ai-docs/NODE_PARITY_PROOF_MATRIX.md). Full chainstate/mempool
 acceptance and Rust PSBT interoperability remain outside that claim.
 
-CI targets `main`, `test-ci/**` branches and pull requests. Its `Required rc4 node parity` job
+CI targets `main`, `test-ci/**` branches and pull requests. Its `Required 1.0.0 node parity` job
 checks out `node-parity/NODE_REVISION`, fails on unavailable/mismatched oracle
 configuration, and runs workspace tests, product node parity, Clippy and feature
-checks. Hosted verification for the rc4 migration remains pending. The `Miri`
-and `Fuzz` workflows run only
-when started manually from the Actions tab. See [node compatibility](docs/supported-versions.md) and
-the [migration evidence](ai-docs/RC4_MIGRATION_PLAN.md).
+checks, including both yespower backends. Hosted verification for this migration
+is pending. The `Miri` and `Fuzz` workflows run only when started manually from the Actions tab. See [node compatibility](docs/supported-versions.md) and
+the [migration evidence](ai-docs/V1_MIGRATION_PLAN.md).
 
 Pure-Rust validation is checked against the real Tidecoin node. Consensus-sensitive changes should
 be treated as node-parity-sensitive engineering work and verified with the Tidecoin fixture and
@@ -93,7 +97,7 @@ checks it before skipping any crate. Dependencies, other feature combinations,
 other targets and doctest bodies are outside this expansion claim.
 Building the original
 C++ validation oracle is documented in the
-[migration evidence](ai-docs/RC4_MIGRATION_PLAN.md#validation-commands).
+[migration evidence](ai-docs/V1_MIGRATION_PLAN.md#validation-commands).
 
 ## Minimum Supported Rust Version (MSRV)
 

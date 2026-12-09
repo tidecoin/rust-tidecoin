@@ -1,7 +1,12 @@
 # rc4 compatibility migration
 
-Status: implementation and local validation complete. Release versions prepared;
-hosted CI and publication are pending at this checkpoint.
+Status: historical completed release. Published on 2026-11-23 as
+`tidecoin` 0.34.0-beta.2 and `tidecoin-node-parity` 0.2.1, commit `ad03ab9`,
+signed tag `v0.34.0-beta.2`. Both hosted workflows passed, including 50,000
+original-node fuzz comparisons. Downloaded archives matched the prepared
+checksums/commit, and a registry-only MSRV consumer passed.
+The active target is now recorded in [V1_MIGRATION_PLAN.md](V1_MIGRATION_PLAN.md).
+The local evidence below retains the original pre-release checkpoint.
 
 ## Authority and scope
 
@@ -77,7 +82,8 @@ local dependency resolution; this is not a new dependency upgrade.
 | Formatting and diff whitespace | Passed. |
 | Release dry run, tidecoin 0.34.0-beta.2 and node-parity 0.2.1, all features | Passed using registry dependencies for the other workspace crates. |
 
-Hosted CI has not run on this release checkpoint. No new long fuzz campaign,
+At the local checkpoint below, hosted CI had not yet run; the completed release
+status above supersedes that pending status. No new long fuzz campaign,
 Miri run, native non-Linux run or wallet functional run is claimed here. The
 original node's changed wallet behavior was reviewed at source and mapped to
 Rust's implemented surface; its funding engine and Qt UI are not implemented

@@ -1,15 +1,23 @@
 # Node Parity Proof Matrix
 
-Status: rc4 local migration checks pass, including the retained differential suites.
+Status: final-release local migration checks passed; hosted CI is pending.
+See the active plan for exact results and limits.
 Historical campaign results keep their original node revision. See the active
 plan for results and limits.
 
 This matrix is subordinate to [README.md](README.md). It maps stateless and
 caller-context Rust validation to evidence against C++ node
-`78aca4a6b656f43a1efe4b43cf884214219b6c09` (`v1.0.0rc4`). The
-[active migration record](RC4_MIGRATION_PLAN.md)
+`aa8248c386e4bbc82fc7012d60d6f7b0927cffbf` (`v1.0.0`). The
+[active migration record](V1_MIGRATION_PLAN.md)
 owns commands, results and CI status. Passing these cases is a bounded
 compatibility checkpoint, not proof of every possible input.
+
+## 1.0.0 additions
+
+| Surface | Evidence and limits |
+| --- | --- |
+| Merkle roots, odd/even widths, witness changes, mutation flags and empty-block rejection | `tidecoin/tests/v1_merkle.rs` calls original `BlockMerkleRoot` and `BlockWitnessMerkleRoot`. Rust retains `None` for empty input; node returns zero. Both reject empty blocks. |
+| Yespower 0.4.0 native and pure Rust backends | Existing public PoW tests plus expanded full-header/context-reuse/worker comparisons against the original node C backend. Each backend is run separately; the active plan records results. |
 
 ## rc4 additions
 
@@ -59,7 +67,7 @@ is recorded in the [migration plan](RC3_MIGRATION_PLAN.md#falcon-050-consumer-in
 ## Retained and updated differential suites
 
 Historical `rc2`/`rc3` filenames retain regression provenance; required runs now use
-the rc4 pin and updated source-derived expectations.
+the 1.0.0 pin and updated source-derived expectations.
 
 | Surface | Evidence | Oracle boundary |
 | --- | --- | --- |

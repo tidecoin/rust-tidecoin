@@ -1,15 +1,15 @@
 # Wallet API Roadmap
 
-Status: future wallet-facing work under the pinned rc4 compatibility target.
+Status: future wallet-facing work under the pinned 1.0.0 compatibility target.
 
 This document tracks Rust crate work that is useful to wallets, mobile clients,
 and application developers. It is separate from the consensus and node-parity
 docs because wallet ergonomics should compose existing protocol primitives
 instead of changing consensus boundaries.
 
-The [rc4 migration plan](RC4_MIGRATION_PLAN.md) owns the target, dependencies,
+The [1.0.0 migration plan](V1_MIGRATION_PLAN.md) owns the target, dependencies,
 evidence and current implementation priorities. The linked ordered compatibility
-follow-up precedes this wallet work. Review rc4 signing and PSBT callers before
+follow-up precedes this wallet work. Review final-release signing and PSBT callers before
 implementing each API slice.
 
 ## Current Foundation
@@ -34,10 +34,12 @@ The full Rust PSBT API remains future work. The planned implementation includes
 the following areas.
 
 - PSBT parsing/serialization, unknown fields and PQHD origin metadata
+- joining preserves global proprietary fields, with the first PSBT winning
+  conflicts, as in final `rpc/rawtransaction.cpp::joinpsbts`
 - consistent previous-output records and authenticated script commitments
 - public declarations, combine semantics and explicit signing consent
 - native v1 signing with complete non-ANYONECANPAY context
-- native/wrapped v0 finalization matching rc4 script commitments
+- native/wrapped v0 finalization matching final-release script commitments
 - legacy external-signing data requirements
 - final verification, extraction, per-input analysis and conditional cleanup
 - top-level `wsh512(...)` descriptors and rejection of wrapped v1 signing
@@ -65,6 +67,14 @@ context. A preview must use actual scripts, ancestor fees and available solving
 data without reserving change or modifying wallet state. See the
 [rc4 source dispositions](RC4_MIGRATION_PLAN.md#source-review-and-rust-disposition).
 These remain future wallet work, not capabilities of the sizing primitives.
+
+Final-release callers also require explicit errors when ancestor bump fees
+are unavailable, and cluster preflight using at least estimated signed weight
+for unsigned funding. `sendall` checks cluster limits before locking/saving and
+compares decoded destinations rather than address spelling. These need real
+mempool/wallet state; sizing helpers alone cannot enforce them. Future storage
+work must preserve per-coin persistence failure handling and the unlock
+requirement for PQHD seed removal. See [final source review](V1_MIGRATION_PLAN.md#original-source-review).
 
 Initial scope:
 
@@ -127,7 +137,7 @@ Reference:
 
 Wallet-facing APIs are ready only when:
 
-- relevant rc4 PSBT/signing interoperability cases pass against the pinned node
+- relevant final-release PSBT/signing interoperability cases pass against the pinned node
 - they compose existing transaction/script/address/PQ primitives instead of
   duplicating them
 - fee and dust behavior is tied to existing policy helpers

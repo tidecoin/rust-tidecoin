@@ -2,6 +2,12 @@
 
 All notable Tidecoin-specific changes for the public Tidecoin crate are documented here.
 
+## 0.34.0 — Unreleased
+
+- Complete the 0.34.0 prerelease series with the existing public library scope.
+- Target Tidecoin 1.0.0 final and retain the documented optional merkle-root API.
+- Upgrade rust-yespower to 0.4.0; add opt-in `yespower-pure-rust`, which implies `pow`. The native backend remains the default; mining parameters and output bytes are unchanged.
+
 ## 0.34.0-beta.2 — 2026-11-23
 
 - Revalidate against Tidecoin rc4. Add original-node comparisons for count/change and mixed-input size boundaries and document exact input-weight conventions. Existing sizing behavior is preserved; no wallet-funding API is introduced.

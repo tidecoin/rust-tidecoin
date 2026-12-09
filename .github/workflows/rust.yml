@@ -32,7 +32,7 @@ jobs:
         run: python3 contrib/check-expanded-safety.py
 
   NodeParity:
-    name: Required rc4 node parity
+    name: Required 1.0.0 node parity
     runs-on: ubuntu-24.04
     permissions:
       contents: read
@@ -73,6 +73,8 @@ jobs:
         run: cargo test --workspace --all-targets
       - name: Product API node differential tests
         run: cargo test -p tidecoin --lib --tests --features tidecoin-node-validation
+      - name: Pure Rust yespower against original node
+        run: cargo test -p tidecoin --lib --features tidecoin-node-validation,yespower-pure-rust pow::tests::
       - name: Original-node script, witness, sighash and wire matrices
         run: cargo test -p tidecoin-fuzz --features node-oracle --test node_oracle
       - name: Strict Clippy (pinned stable)
@@ -86,6 +88,7 @@ jobs:
           done
           cargo check -p tidecoin-p2p-messages --no-default-features --features serde
           cargo check -p tidecoin-p2p-messages --features serde
+          cargo check -p tidecoin --no-default-features --features yespower-pure-rust
 
   Test:
     name: Test - ${{ matrix.toolchain }} toolchain

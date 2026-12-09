@@ -2,6 +2,10 @@
 
 All notable Tidecoin-specific changes for the node-parity harness are documented here.
 
+## 0.2.2 — Unreleased
+
+- Pin Tidecoin 1.0.0 final (`aa8248c386`) and add direct original-node transaction/witness merkle-root and mutation comparisons.
+
 ## 0.2.1 — 2026-11-23
 
 - Pin Tidecoin v1.0.0rc4 (78aca4a6b6) and add serialization-only transaction/input weight comparisons using the original C++ functions.

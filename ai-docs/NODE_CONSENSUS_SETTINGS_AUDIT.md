@@ -1,6 +1,8 @@
 # Tidecoin Node Consensus and Settings Audit
 
-Status: historical April protocol reference; rc2 corrections are tracked separately.
+Status: historical protocol reference. For current versions, source review and
+remaining work, use [V1_MIGRATION_PLAN.md](V1_MIGRATION_PLAN.md).
+Statements below retain their earlier review dates and dependency versions.
 
 This is a technical reference beneath
 [README.md](/home/yaroslav/dev/tidecoin/rust-tidecoin/ai-docs/README.md), not a
@@ -10,7 +12,7 @@ This document records the earlier comparison against the Tidecoin node.
 The node remains the acceptance standard for consensus-sensitive behavior.
 Use [RC2_COMPATIBILITY_REVIEW.md](RC2_COMPATIBILITY_REVIEW.md) for the
 2026-10-20 assessment and [RC2_MIGRATION_PLAN.md](RC2_MIGRATION_PLAN.md)
-for current work. Claims below about remaining work describe the April baseline.
+for the historical rc2 work. Claims below about remaining work describe the April baseline.
 
 Historical node reference commit:
 

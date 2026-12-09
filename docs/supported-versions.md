@@ -4,11 +4,13 @@ This repository is currently maintained as the Tidecoin Rust workspace.
 
 ## Node compatibility
 
-The active `main` target is Tidecoin `v1.0.0rc4`
-(`78aca4a6b656f43a1efe4b43cf884214219b6c09`), used by `tidecoin`
-0.34.0-beta.2 and `tidecoin-node-parity` 0.2.1. The preceding
+The active `main` target is Tidecoin `v1.0.0`
+(`aa8248c386e4bbc82fc7012d60d6f7b0927cffbf`). This working tree prepares
+`tidecoin` 0.34.0 and `tidecoin-node-parity` 0.2.2; publication is pending.
+The published `tidecoin` 0.34.0-beta.2 and `tidecoin-node-parity` 0.2.1 release
+targeted rc4. The preceding
 `tidecoin` 0.34.0-beta.1 release at `882df93` was validated against rc3.
-The [migration plan](../ai-docs/RC4_MIGRATION_PLAN.md)
+The [migration plan](../ai-docs/V1_MIGRATION_PLAN.md)
 records original-source comparisons, check results and remaining limits.
 Full-node acceptance and PSBT interoperability are not claimed.
 
@@ -88,3 +90,11 @@ Wallet funding, parent-dependent construction limits and previews are not
 implemented here. `TxInExt::segwit_weight` matches the node's input-budget
 convention, including one empty witness-count byte for a legacy input; compare
 budgets in WU before vsize rounding.
+
+The final release adds wallet persistence, ancestor-fee/cluster preflight and
+index recovery fixes. These services remain future work; see the active migration
+plan for the source-to-library mapping. Yespower uses published `rust-yespower`
+0.4.0; `yespower-pure-rust` opts into its Rust backend and implies `pow`. Default
+builds keep the native backend. Cargo feature unification can select the Rust
+backend when another consumer enables it. Both support no_std; the Rust backend
+uses the Rust global allocator. MSRV remains 1.94.1.
