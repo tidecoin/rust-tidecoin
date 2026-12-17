@@ -1216,6 +1216,27 @@ tagging or publishing. A clean-checkout archive verification will follow the
 commit; its records and other release evidence are retained under ignored
 `target/release-prep-035/`.
 
+## CI feature-matrix correction (2026-12-18)
+
+The first release-preparation CI run at `1b85201` passed the required 1.0.1 node
+comparisons and original-node differential run, but its stable, nightly and MSRV
+feature matrices failed to compile `auxpow_parent_node`. They enabled
+`tidecoin-node-validation` without `pow`; the new proof test and its header
+builder called functions that only exist with `pow`. The earlier local
+all-features and no-default checks did not cover that intermediate combination.
+
+The proof test and its helper now require `pow`. The parent serialization fixture
+comparison still compiles and runs with node validation alone. Production code,
+feature definitions, dependencies and versions are unchanged.
+
+Targeted required-node validation passes on stable 1.99.1, MSRV 1.94.1 and pinned
+nightly without `pow` (one fixture test on each). With `pow`, both fixture and
+proof tests pass. All product test targets compile on MSRV with node validation
+and no default features; strict Clippy for the failing configuration, formatting
+and whitespace checks pass. Logs are retained under ignored
+`target/ci-pow-feature-fix/`. The corrected commit still requires hosted CI before
+release.
+
 ## 1.0.0 historical checkpoint
 
 Released 2026-12-09: `tidecoin` 0.34.0 and `tidecoin-node-parity` 0.2.2,

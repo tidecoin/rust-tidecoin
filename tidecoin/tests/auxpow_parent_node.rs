@@ -50,6 +50,7 @@ fn parent_transaction_fixtures_match_original_node() {
 }
 
 #[test]
+#[cfg(feature = "pow")]
 fn signed_parent_values_pass_complete_original_header_proof_check() {
     let Some(_) = TidecoinNodeHarness::optional_from_env() else { return };
     use tidecoin::{block::Header, BlockHeight, Params, TxMerkleNode};
@@ -141,6 +142,7 @@ fn signed_parent_values_pass_complete_original_header_proof_check() {
     }
 }
 
+#[cfg(feature = "pow")]
 fn valid_parent_header(value: i64, witness: bool) -> tidecoin::block::Header {
     use tidecoin::{
         block::{AuxPow, Header, Version},
