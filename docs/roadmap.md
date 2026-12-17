@@ -1,8 +1,8 @@
 # Tidecoin repository roadmap
 
-The active compatibility target is Tidecoin node `v1.0.0`,
-`aa8248c386e4bbc82fc7012d60d6f7b0927cffbf`. The
-[1.0.0 migration plan](../ai-docs/V1_MIGRATION_PLAN.md) owns current evidence
+The active compatibility target is Tidecoin node `v1.0.1`,
+`e4d42b37913c7cfc89e507130724e90dff466328`. The
+[1.0.x migration plan](../ai-docs/V1_MIGRATION_PLAN.md) owns current evidence
 and status.
 
 The next work is the [ordered compatibility follow-up](../ai-docs/RC3_MIGRATION_PLAN.md#ordered-compatibility-follow-up).

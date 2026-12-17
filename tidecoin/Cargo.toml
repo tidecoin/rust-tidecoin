@@ -1,6 +1,6 @@
 [package]
 name = "tidecoin"
-version = "0.34.0"
+version = "0.35.0"
 authors = ["Tidecoin Foundation <falcon1024@protonmail.com>"]
 license = "CC0-1.0"
 repository = "https://github.com/tidecoin/rust-tidecoin/"
@@ -30,17 +30,17 @@ yespower-pure-rust = ["pow", "rust-yespower/pure-rust"]
 [dependencies]
 base58 = { package = "tidecoin-base58ck", path = "../base58", version = "0.4.1", default-features = false, features = ["alloc"] }
 bech32 = { version = "0.11.0", default-features = false, features = ["alloc"] }
-consensus_core = { package = "tidecoin-consensus-core", path = "../consensus-core", version = "0.2.0", default-features = false, features = ["hex"] }
-hashes = { package = "tidecoin_hashes", path = "../hashes", version = "0.21.0", default-features = false, features = ["alloc", "hex"] }
-encoding = { package = "tidecoin-consensus-encoding", path = "../consensus_encoding", version = "0.1.1", default-features = false, features = ["alloc"] }
+consensus_core = { package = "tidecoin-consensus-core", path = "../consensus-core", version = "0.3.0", default-features = false, features = ["hex"] }
+hashes = { package = "tidecoin_hashes", path = "../hashes", version = "0.21.1", default-features = false, features = ["alloc", "hex"] }
+encoding = { package = "tidecoin-consensus-encoding", path = "../consensus_encoding", version = "0.1.2", default-features = false, features = ["alloc"] }
 hex-stable = { package = "hex-conservative", version = "1.0.0", default-features = false, features = ["alloc"] }
 internals = { package = "tidecoin-internals", path = "../internals", version = "0.5.1", default-features = false, features = ["alloc", "hex"] }
-io = { package = "tidecoin-io", path = "../io", version = "0.6.0", default-features = false, features = ["alloc", "hashes"] }
+io = { package = "tidecoin-io", path = "../io", version = "0.6.1", default-features = false, features = ["alloc", "hashes"] }
 network = { package = "tidecoin-network-kind", path = "../network", version = "0.1.1", default-features = false, features = ["alloc"]}
-p2p_messages = { package = "tidecoin-p2p-messages", path = "../p2p", version = "0.2.0", default-features = false, optional = true }
-primitives = { package = "tidecoin-primitives", path = "../primitives", version = "0.103.0", default-features = false, features = ["alloc", "hex"] }
-units = { package = "tidecoin-units", path = "../units", version = "0.3.1", default-features = false, features = ["alloc"] }
-node_parity = { package = "tidecoin-node-parity", path = "../node-parity", version = "0.2.2", optional = true }
+p2p_messages = { package = "tidecoin-p2p-messages", path = "../p2p", version = "0.3.0", default-features = false, optional = true }
+primitives = { package = "tidecoin-primitives", path = "../primitives", version = "0.104.0", default-features = false, features = ["alloc", "hex"] }
+units = { package = "tidecoin-units", path = "../units", version = "0.3.2", default-features = false, features = ["alloc"] }
+node_parity = { package = "tidecoin-node-parity", path = "../node-parity", version = "0.2.3", optional = true }
 tide-fn-dsa-kgen = { version = "0.5.0", default-features = false }
 tide-fn-dsa-sign = { version = "0.5.0", default-features = false }
 rand_core = { version = "0.6", default-features = false }

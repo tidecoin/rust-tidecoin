@@ -110,16 +110,16 @@ pub const SCRIPTNUM_STANDARD_MAX_LEN: usize = 4;
 /// Extended script-number byte limit used by lock-time related opcodes.
 pub const SCRIPTNUM_CLTV_MAX_LEN: usize = 5;
 
-/// Either a redeem script or a Segwit version 0 scriptpubkey.
+/// Either a redeem script or a scriptPubKey used as a P2SH redeem script.
 ///
-/// In the case of P2SH-wrapped Segwit version outputs, we take a Segwit scriptPubKey
+/// In the case of P2SH-wrapped witness outputs, we take a witness scriptPubKey
 /// and put it in a redeem script slot. Tidecoin script validation has special logic to handle this
 /// case, which is reflected in our API in several methods
 /// relating to P2SH and signature hashing. These methods take either a normal
-/// P2SH redeem script, or a Segwit version 0 scriptpubkey.
+/// P2SH redeem script, or a witness scriptPubKey.
 ///
-/// Higher witness versions do **not** support P2SH-wrapping, and such scriptPubKeys should not be
-/// used with this trait.
+/// Tidecoin supports wrapped witness v0 and, when activated, `v1_512` programs.
+/// This trait permits hashing; it does not select witness activation or verification rules.
 pub trait ScriptHashableTag: sealed::Sealed {}
 
 impl ScriptHashableTag for RedeemScriptTag {}
@@ -238,18 +238,22 @@ pub fn read_scriptint_non_minimal(v: &[u8]) -> Result<i32, ScriptIntError> {
 
 /// Decodes a script number with caller-selected minimal-encoding and length rules.
 ///
+/// Interpreter callers use four bytes for arithmetic and five for lock-time operations.
+/// Larger caller-selected bounds are supported when the decoded value fits in `i64`,
+/// including the nine-byte encoding of `i64::MIN`. This does not enlarge script execution limits.
+///
 /// # Errors
 ///
-/// Returns [`ScriptIntError::NumericOverflow`] when `v` is longer than `max_len`, and
-/// [`ScriptIntError::NonMinimal`] when `require_minimal` is true and the encoding is non-minimal.
+/// Returns [`ScriptIntError::NumericOverflow`] when `v` is longer than `max_len` or the
+/// value does not fit in `i64`, and [`ScriptIntError::NonMinimal`] when `require_minimal`
+/// is true and the encoding is non-minimal. Length is checked before minimal encoding,
+/// and minimal encoding before numeric conversion.
 pub fn read_scriptnum(
     v: &[u8],
     require_minimal: bool,
     max_len: usize,
 ) -> Result<i64, ScriptIntError> {
-    if v.is_empty() {
-        return Ok(0);
-    }
+    let Some((last, rest)) = v.split_last() else { return Ok(0) };
     if v.len() > max_len {
         return Err(ScriptIntError::NumericOverflow);
     }
@@ -257,15 +261,22 @@ pub fn read_scriptnum(
         return Err(ScriptIntError::NonMinimal);
     }
 
-    let mut ret = 0i64;
-    let mut sh = 0;
-    for byte in v {
-        ret += i64::from(*byte) << sh;
-        sh += 8;
-    }
-    if v[v.len() - 1] & 0x80 != 0 {
-        ret &= (1 << (sh - 1)) - 1;
+    let negative = last & 0x80 != 0;
+    let mut ret = i64::from(last & 0x7f);
+    if negative {
         ret = -ret;
+    }
+    // Accumulate in the final sign so i64::MIN does not require an overflowing
+    // positive intermediate. Checked arithmetic also handles wide padded input
+    // without shifts beyond the integer width.
+    for byte in rest.iter().rev() {
+        ret = ret.checked_mul(256).ok_or(ScriptIntError::NumericOverflow)?;
+        ret = if negative {
+            ret.checked_sub(i64::from(*byte))
+        } else {
+            ret.checked_add(i64::from(*byte))
+        }
+        .ok_or(ScriptIntError::NumericOverflow)?;
     }
     Ok(ret)
 }

@@ -64,17 +64,19 @@ it is deliberately building on the lower-level shared engine.
 
 ## Consensus-sensitive changes
 
-The active protocol-library target is Tidecoin `v1.0.0`,
-node `aa8248c386e4bbc82fc7012d60d6f7b0927cffbf`. Validation covers the
+The active protocol-library target is Tidecoin `v1.0.1`,
+node `e4d42b37913c7cfc89e507130724e90dff466328`. Validation covers the
 script, caller-context, header/PoW and stateless policy surfaces listed in the
 [proof matrix](ai-docs/NODE_PARITY_PROOF_MATRIX.md). Full chainstate/mempool
 acceptance and Rust PSBT interoperability remain outside that claim.
 
-CI targets `main`, `test-ci/**` branches and pull requests. Its `Required 1.0.0 node parity` job
+CI targets `main`, `test-ci/**` branches and pull requests. Its `Required 1.0.1 node parity` job
 checks out `node-parity/NODE_REVISION`, fails on unavailable/mismatched oracle
 configuration, and runs workspace tests, product node parity, Clippy and feature
-checks, including both yespower backends. Hosted verification for this migration
-is pending. The `Miri` and `Fuzz` workflows run only when started manually from the Actions tab. See [node compatibility](docs/supported-versions.md) and
+checks, including both yespower backends. Hosted verification for the 1.0.1
+update is pending; the 1.0.0 release passed CI and was published. The `Miri` and
+`Fuzz` workflows run only when started manually from the Actions tab.
+See [node compatibility](docs/supported-versions.md) and
 the [migration evidence](ai-docs/V1_MIGRATION_PLAN.md).
 
 Pure-Rust validation is checked against the real Tidecoin node. Consensus-sensitive changes should

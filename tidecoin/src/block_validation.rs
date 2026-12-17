@@ -1189,8 +1189,17 @@ mod tests {
             Weight::MAX_BLOCK.to_wu()
         );
 
+        let (header, mut stripped_transactions) = valid_witness.clone().into_parts();
+        for tx in &mut stripped_transactions {
+            for input in &mut tx.inputs {
+                input.witness.clear();
+            }
+        }
+        let missing_nonce = Block::new_unchecked(header, stripped_transactions);
+
         let cases = [
             ("valid_witness", valid_witness, true),
+            ("commitment_without_witness", missing_nonce, false),
             ("bad_witness_commitment", bad_witness_commitment, false),
             ("overweight_witness", overweight_witness, false),
         ];
@@ -1266,7 +1275,7 @@ mod tests {
             )
             .is_ok();
         let rust_valid = contextual_check_block_with_options(
-            pre_segwit_params,
+            &pre_segwit_params,
             &previous,
             previous_height,
             &block,
@@ -1277,6 +1286,35 @@ mod tests {
 
         assert!(!node_valid, "node should reject pre-activation witness");
         assert!(!rust_valid, "Rust should reject pre-activation witness");
+
+        // A commitment-looking output without witness is ordinary output data
+        // before activation, even though it fails the active nonce requirement.
+        let (header, mut transactions) = block.into_parts();
+        for tx in &mut transactions {
+            for input in &mut tx.inputs {
+                input.witness.clear();
+            }
+        }
+        let stripped = Block::new_unchecked(header, transactions);
+        assert!(harness
+            .check_contextual_block_hex(
+                &encode_consensus_hex(&stripped),
+                2,
+                height.to_u32() as i32,
+                previous_mtp.to_u32().into(),
+                true,
+                false,
+            )
+            .is_ok());
+        assert!(contextual_check_block_with_options(
+            pre_segwit_params,
+            &previous,
+            previous_height,
+            &stripped,
+            |height| -> Result<Header, Infallible> { Ok(header_at(&headers, height)) },
+            contextual_block_options(),
+        )
+        .is_ok());
     }
     #[test]
     fn rc2_header_versions_use_complete_signed_version_before_activation() {

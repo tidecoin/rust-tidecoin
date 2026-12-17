@@ -1,6 +1,6 @@
 [package]
 name = "tidecoin-units"
-version = "0.3.1"
+version = "0.3.2"
 authors = ["Tidecoin Foundation <falcon1024@protonmail.com>"]
 license = "CC0-1.0"
 repository = "https://github.com/tidecoin/rust-tidecoin"
@@ -20,7 +20,7 @@ alloc = ["internals/alloc", "serde?/alloc", "encoding?/alloc"]
 [dependencies]
 internals = { package = "tidecoin-internals", path = "../internals", version = "0.5.1", default-features = false }
 
-encoding = { package = "tidecoin-consensus-encoding", path = "../consensus_encoding", version = "0.1.1", default-features = false, optional = true }
+encoding = { package = "tidecoin-consensus-encoding", path = "../consensus_encoding", version = "0.1.2", default-features = false, optional = true }
 serde = { version = "1.0.195", default-features = false, features = ["derive"], optional = true }
 arbitrary = { version = "1.4.1", optional = true }
 

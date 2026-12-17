@@ -1,13 +1,13 @@
 # Wallet API Roadmap
 
-Status: future wallet-facing work under the pinned 1.0.0 compatibility target.
+Status: future wallet-facing work under the pinned 1.0.1 compatibility target.
 
 This document tracks Rust crate work that is useful to wallets, mobile clients,
 and application developers. It is separate from the consensus and node-parity
 docs because wallet ergonomics should compose existing protocol primitives
 instead of changing consensus boundaries.
 
-The [1.0.0 migration plan](V1_MIGRATION_PLAN.md) owns the target, dependencies,
+The [1.0.x migration plan](V1_MIGRATION_PLAN.md) owns the target, dependencies,
 evidence and current implementation priorities. The linked ordered compatibility
 follow-up precedes this wallet work. Review final-release signing and PSBT callers before
 implementing each API slice.
@@ -96,6 +96,27 @@ Out of scope for the first slice:
 - full coin selection optimization
 - RPC broadcasting
 - chain-connect validation
+
+## Wallet storage and recovery requirements from 1.0.1
+
+These remain future wallet work. The original node callers are authoritative:
+
+- `walletdb.cpp::WalletBatch::LoadWallet` validates PQHD caches for successful
+  loads and recoverable warning/rescan results before returning. Cache checking
+  must not be bypassed merely because another database record needs attention.
+  Seed-dependent checks for encrypted wallets run when the seed is available
+  at unlock; a mismatch is refused without silently repairing persisted data.
+- `wallet.cpp::RestoreWallet` reports that a locked backup may lack later
+  addresses. Unlock/refill and historical scanning are distinct operations;
+  retain descriptor ranges, issuance records and recovery height. Seed import
+  alone does not reconstruct descriptors or establish complete recovery.
+- `wallet/rpc/wallet.cpp::exportpqhdseed` exports one explicitly selected seed,
+  verifies its ID, requires unlock, and preserves the raw 32-byte order. RPC/CLI
+  adapters must preserve the 64-character hex string, including leading zeroes
+  and numeric-only values. It is not a full wallet backup. The library's existing
+  `SeedId::compute` and key-expression derivation accept the exported bytes.
+
+See the [1.0.1 source review](V1_MIGRATION_PLAN.md#101-maintenance-update).
 
 ## Priority 3: Signing Ergonomics
 

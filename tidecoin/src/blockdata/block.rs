@@ -22,7 +22,7 @@ use crate::{prelude::Box, BlockTime};
 #[rustfmt::skip]                // Keep public re-exports separate.
 #[doc(inline)]
 pub use primitives::block::{
-    AuxPow, Block, BlockDecoder, BlockEncoder, BlockHash, BlockHashDecoder, BlockHashEncoder,
+    AuxPow, AuxPowTransaction, AuxPowTxOut, Block, BlockDecoder, BlockEncoder, BlockHash, BlockHashDecoder, BlockHashEncoder,
     Checked, Unchecked, Validation, Version, VersionDecoder, VersionEncoder, Header,
     HeaderDecoder, HeaderEncoder, WitnessCommitment, check_block_sanity, compute_merkle_root,
     compute_witness_root,
@@ -730,8 +730,15 @@ mod tests {
         let checked_block = Block::new_checked(header.clone(), transactions);
         assert!(checked_block.is_ok(), "Genesis block should validate via new_checked");
 
-        // Test validation failure with empty transactions
-        let empty_result = Block::new_checked(header.clone(), Vec::new());
+        // The original node checks the header root before transaction rules.
+        assert!(matches!(
+            Block::new_checked(header.clone(), Vec::new()),
+            Err(InvalidBlockError::InvalidMerkleRoot)
+        ));
+        // Give the empty case its matching root to reach the no-transactions rule.
+        let mut empty_header = header.clone();
+        empty_header.merkle_root = TxMerkleNode::from_byte_array([0; 32]);
+        let empty_result = Block::new_checked(empty_header, Vec::new());
         match empty_result {
             Err(InvalidBlockError::NoTransactions) => (),
             other => panic!("Expected NoTransactions error, got: {:?}", other),
@@ -753,7 +760,11 @@ mod tests {
             outputs: vec![TxOut { amount: Amount::ONE_TDC, script_pubkey: ScriptPubKeyBuf::new() }],
         };
 
-        let invalid_coinbase_result = Block::new_checked(header, vec![non_coinbase_tx]);
+        let mut non_coinbase_header = header;
+        non_coinbase_header.merkle_root =
+            block::compute_merkle_root(core::slice::from_ref(&non_coinbase_tx)).unwrap();
+        let invalid_coinbase_result =
+            Block::new_checked(non_coinbase_header, vec![non_coinbase_tx]);
         match invalid_coinbase_result {
             Err(InvalidBlockError::InvalidCoinbase) => (),
             other => panic!("Expected InvalidCoinbase error, got: {:?}", other),

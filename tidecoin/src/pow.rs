@@ -3421,7 +3421,7 @@ mod tests {
         }
 
         header.auxpow = Some(Box::new(AuxPow {
-            coinbase_tx,
+            coinbase_tx: coinbase_tx.into(),
             merkle_branch: Vec::new(),
             chain_merkle_branch,
             chain_index,
@@ -3838,8 +3838,7 @@ mod tests {
             auxpow_coinbase_script(false, chain_root, auxpow.chain_merkle_branch.len(), 7),
         );
         auxpow.parent_block.merkle_root =
-            crate::block::compute_merkle_root(core::slice::from_ref(&auxpow.coinbase_tx))
-                .expect("single coinbase transaction has a merkle root");
+            crate::TxMerkleNode::from_byte_array(auxpow.coinbase_tx.compute_txid().to_byte_array());
 
         assert_eq!(
             validate_auxpow_context(&header, Params::REGTEST, Some(BlockHeight::from_u32(0))),
@@ -3862,8 +3861,7 @@ mod tests {
             auxpow_coinbase_script(true, chain_root, auxpow.chain_merkle_branch.len(), 7),
         );
         auxpow.parent_block.merkle_root =
-            crate::block::compute_merkle_root(core::slice::from_ref(&auxpow.coinbase_tx))
-                .expect("single coinbase transaction has a merkle root");
+            crate::TxMerkleNode::from_byte_array(auxpow.coinbase_tx.compute_txid().to_byte_array());
 
         assert_eq!(
             validate_auxpow_context(&header, Params::REGTEST, Some(BlockHeight::from_u32(0))),

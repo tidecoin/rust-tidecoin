@@ -2,7 +2,43 @@
 
 All notable Tidecoin-specific changes for the public Tidecoin crate are documented here.
 
-## 0.34.0 — Unreleased
+## 0.35.0 — Unreleased
+
+- Require the corrected encoding and I/O readers, preserving unread data when
+  large fields cross decoder allocation batches.
+- Require the updated workspace dependencies, including consensus encoding 0.1.2.
+
+- Breaking: expose `AuxPowTransaction` and `AuxPowTxOut` for parent proofs, and
+  change `AuxPow.coinbase_tx` to the new type. Signed 64-bit parent values now
+  decode and verify like the node. Ordinary transaction amount rules are retained.
+- Coordinate public dependency types with primitives 0.104.0, consensus-core
+  0.3.0 and P2P messages 0.3.0. This supersedes the pending 0.34.1 patch version.
+
+- Reject a present witness commitment without its required coinbase witness
+  reserved value, matching original-node contextual block validation.
+- Match block sanity error ordering, including merkle mismatch before duplicate,
+  size and coinbase errors. Accept and normalize the ignored historical AuxPoW
+  parent-coinbase index during header decoding.
+- Accept output-free AuxPoW parent transactions during header decoding, without
+  weakening standalone transaction sanity.
+
+- Fix VERIFY appending after raw opcode construction could complete a data push:
+  the builder now identifies the last encoded instruction before rewriting it.
+
+- Fix underestimated sigop costs and affected input-policy decisions when a
+  signature opcode separates a numeric opcode from multisig. This also corrects
+  sigop-adjusted virtual sizes derived from those costs.
+
+- Target Tidecoin 1.0.1 and require node-parity 0.2.3 for optional original-node checks.
+- Add recorded wallet-RPC seed-export and all-scheme key-derivation comparisons.
+  The node upgrade itself requires no changes to PQHD, signing, script execution
+  or yespower.
+- Fix skipped instruction offsets and make explicit instruction assembly preserve
+  pushed bytes consistently across iterator size hints. This can change generated
+  script bytes for callers that previously received numeric-opcode substitutions;
+  `push_slice` remains the API for that optimization. Validation rules are unchanged.
+
+## 0.34.0 — 2026-12-09
 
 - Complete the 0.34.0 prerelease series with the existing public library scope.
 - Target Tidecoin 1.0.0 final and retain the documented optional merkle-root API.

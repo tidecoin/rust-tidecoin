@@ -4,9 +4,13 @@ This repository is currently maintained as the Tidecoin Rust workspace.
 
 ## Node compatibility
 
-The active `main` target is Tidecoin `v1.0.0`
-(`aa8248c386e4bbc82fc7012d60d6f7b0927cffbf`). This working tree prepares
-`tidecoin` 0.34.0 and `tidecoin-node-parity` 0.2.2; publication is pending.
+The active `main` target is Tidecoin `v1.0.1`
+(`e4d42b37913c7cfc89e507130724e90dff466328`). This working tree prepares
+`tidecoin` 0.35.0, primitives 0.104.0, consensus-core/P2P messages 0.3.0,
+`tidecoin-node-parity` 0.2.3, consensus encoding 0.1.2, hashes 0.21.1,
+units 0.3.2 and I/O 0.6.1; publication is pending. The AuxPoW parent
+transaction API change supersedes the earlier 0.34.1 patch plan.
+Published `tidecoin` 0.34.0 and `tidecoin-node-parity` 0.2.2 targeted 1.0.0.
 The published `tidecoin` 0.34.0-beta.2 and `tidecoin-node-parity` 0.2.1 release
 targeted rc4. The preceding
 `tidecoin` 0.34.0-beta.1 release at `882df93` was validated against rc3.

@@ -2,7 +2,14 @@
 
 All notable Tidecoin-specific changes for peer-to-peer messages are documented here.
 
-## Unreleased — 0.2.0
+## 0.3.0 — Unreleased
+
+- Require the updated workspace dependencies, including consensus encoding 0.1.2.
+
+- Breaking public dependency update to primitives 0.104.0, keeping header and block payload types
+  consistent with the new AuxPoW parent transaction representation.
+
+## 0.2.0
 
 - Include unit-test data in release archives so extracted library tests compile.
 

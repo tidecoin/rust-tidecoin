@@ -1,16 +1,30 @@
 # Node Parity Proof Matrix
 
-Status: final-release local migration checks passed; hosted CI is pending.
-See the active plan for exact results and limits.
+Status: 1.0.1 local validation passed; subsequent mutation-review evidence and
+current workspace totals are recorded in the active plan. Hosted CI is pending.
+The preceding 1.0.0 checkpoint was validated and published.
 Historical campaign results keep their original node revision. See the active
 plan for results and limits.
 
 This matrix is subordinate to [README.md](README.md). It maps stateless and
 caller-context Rust validation to evidence against C++ node
-`aa8248c386e4bbc82fc7012d60d6f7b0927cffbf` (`v1.0.0`). The
+`e4d42b37913c7cfc89e507130724e90dff466328` (`v1.0.1`). The
 [active migration record](V1_MIGRATION_PLAN.md)
 owns commands, results and CI status. Passing these cases is a bounded
 compatibility checkpoint, not proof of every possible input.
+
+## 1.0.1 additions
+
+| Surface | Evidence and limits |
+| --- | --- |
+| Exported PQHD seed bytes, seed IDs and all-scheme key derivation | `tidecoin/tests/pqhd_export.rs`: 30 cases captured by `generate_pqhd_export_vectors.py` through the actual node wallet RPC and descriptor code. Covers three public test seeds, both branches and all five schemes. Does not implement or validate Rust wallet storage/recovery. |
+| Opcode names/small integers and PQ metadata | `primitives/tests/node_metadata.rs`, replayed through original node functions by `tidecoin/tests/primitive_metadata_node.rs`. All 256 opcode bytes, five schemes, activation/size boundaries; explicit Rust display/API differences. Does not cover `Opcode::classify` or replace signing tests. |
+| Witness shape recognition and contextual execution | 2,518 node-captured shapes in `primitives/tests/witness_shapes.rs`, live replay/public helpers in `primitive_metadata_node.rs`, and 336 execution/error comparisons in `rc3_witness_context.rs`. Container validation is a separate Rust contract. Includes activation, native/P2SH, CLEANSTACK and upgrade-policy contexts; no new signed-transaction or fuzz campaign. [Mutation evidence](V1_MIGRATION_PLAN.md#witness-program-mutation-review-2026-12-17). |
+| Script instruction offsets, numeric helpers and byte-vector push serialization | 687 original-node cases in `primitives/tests/script_instructions.rs`, replayed through `GetOp`, `CheckMinimalPush`, `CScriptNum` and the node serializer. Product offset/building wrappers also checked. Large parsing cases do not claim execution validity; minimal-iterator error precedence is a separate Rust API contract. [Review and fixes](V1_MIGRATION_PLAN.md#script-instruction-and-push-mutation-review-2026-12-17). |
+| Script construction, accurate sigop counts and affected policy callers | 4,273 inspection and 72 integer cases in `script_build.rs`; 30 caller comparisons in `rc3_witness_context.rs` use original transaction costs, input standardness and policy vsize. Fixes stale sigop predecessor state and builder VERIFY rewriting inside pushed data. [Review and scope](V1_MIGRATION_PLAN.md#script-construction-and-inspection-mutation-review-2026-12-17). |
+| Script numeric/boolean helpers and wider Rust number API | 1,817 original-node byte cases in `script_numbers.rs` compare values, exact errors, minimality and boolean results; live replay checks product wrappers. Numeric oracle bounds are zero through five. Wider i64 decoding regressions and Rust formatting are separate API contracts. [Review and scope](V1_MIGRATION_PLAN.md#script-number-and-formatting-mutation-review-2026-12-17). |
+| Block sanity, witness commitments, AuxPoW decoding and header/version helpers | 151 original-node cases in `block_helpers.rs`, live replay in `block_helpers_node.rs`, a no-alloc header replay, plus the product contextual witness regression. Includes exact size/sigop boundaries, combined failures, streaming/canonicalization, parent-transaction context and retained Rust root API behavior. Parent signed output values are covered by the follow-up row below. PoW, UTXO availability and script execution are separate. [Review and scope](V1_MIGRATION_PLAN.md#block-and-header-mutation-review-2026-12-17). |
+| AuxPoW parent transaction representation | 101 saved original-node wire cases; exact values/bytes/txid/wtxid/sizes, chunked decoding and ordinary-rule separation. 84 live original-header proof cases include parent work and controlled edits. Six regression controls detected. [Implementation and scope](V1_MIGRATION_PLAN.md#auxpow-parent-transaction-representation-2026-12-17). |
 
 ## 1.0.0 additions
 
@@ -67,7 +81,7 @@ is recorded in the [migration plan](RC3_MIGRATION_PLAN.md#falcon-050-consumer-in
 ## Retained and updated differential suites
 
 Historical `rc2`/`rc3` filenames retain regression provenance; required runs now use
-the 1.0.0 pin and updated source-derived expectations.
+the 1.0.1 pin and updated source-derived expectations.
 
 | Surface | Evidence | Oracle boundary |
 | --- | --- | --- |
@@ -136,6 +150,7 @@ ephemeral dust packages belong to future stateful crates.
 | Node surface | Rust owner | Proof artifact |
 | --- | --- | --- |
 | Context-free `CheckTransaction` | `primitives::transaction::check_transaction_sanity` | zero input/output, duplicate input, coinbase scriptSig `1/2/100/101/106/107`, value range, output sum, stripped-size tests |
+| Original transaction serialization sizes, weight/vsize and sanity | `Transaction`, `TxIn`, `TxOut` and witness encoders | 59 captured cases in `primitives/tests/transaction_helpers.rs`, live replay in `tidecoin/tests/transaction_helpers_node.rs`; CompactSize boundaries, mixed witnesses, all four weight remainders and stripped sizes 1,499,999/1,500,000/1,500,001; encoder lengths at each step and slice/chunk/buffered/unbuffered decoding |
 | Transaction decoder sanity gate | `primitives::transaction::TransactionDecoder` | decoder tests assert sanity-invalid canonical encodings are rejected |
 | Context-free `CheckBlock` | `primitives::block::check_block_sanity` | merkle root, coinbase position/count, duplicate txids, stripped-size, sigop-cost, witness-root/commitment tests |
 | Non-UTXO contextual block checks | `tidecoin::block_validation` | contextual header/block tests for previous hash, MTP, difficulty, finality, BIP34 coinbase height, witness commitment, PoW/AuxPoW |

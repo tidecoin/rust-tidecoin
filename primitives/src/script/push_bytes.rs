@@ -22,6 +22,27 @@ fn check_limit(len: usize) -> Result<(), PushBytesError> {
     }
 }
 
+#[cfg(test)]
+mod length_tests {
+    use super::check_limit;
+
+    #[test]
+    fn push_length_limit_without_allocating_large_buffers() {
+        for size in [0, 1, 75, 76, 255, 256, 65535, 65536] {
+            assert!(check_limit(size).is_ok());
+        }
+        #[cfg(target_pointer_width = "64")]
+        {
+            assert!(check_limit(0xffff_ffff).is_ok());
+            for size in [0x1_0000_0000, 0x1_0000_0001, usize::MAX] {
+                assert_eq!(check_limit(size).unwrap_err().len, size);
+            }
+        }
+        #[cfg(any(target_pointer_width = "16", target_pointer_width = "32"))]
+        assert!(check_limit(usize::MAX).is_ok());
+    }
+}
+
 internals::transparent_newtype! {
     /// Byte slices that can be pushed into script.
     #[derive(Debug, Eq, PartialEq, Ord, PartialOrd, Hash)]

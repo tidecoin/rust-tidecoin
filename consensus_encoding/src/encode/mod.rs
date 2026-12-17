@@ -177,10 +177,13 @@ impl<'e, T: Encodable + ?Sized + 'e> Iterator for EncodableByteIter<'e, T> {
             if let Some(b) = self.enc.current_chunk().get(self.position) {
                 self.position += 1;
                 return Some(*b);
-            } else if !self.enc.advance() {
+            }
+            // Advancing consumes the old chunk, including when it exhausts the
+            // encoder. Its byte offset must not survive into len() afterwards.
+            self.position = 0;
+            if !self.enc.advance() {
                 return None;
             }
-            self.position = 0;
         }
     }
 }

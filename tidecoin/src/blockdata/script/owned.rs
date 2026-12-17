@@ -48,7 +48,7 @@ internal_macros::define_extension_trait! {
             primitives::script::ScriptBuf::push_slice_non_minimal(self, data)
         }
 
-        /// Adds a single instruction to the script.
+        /// Adds a single instruction, preserving pushed bytes without numeric-opcode optimization.
         fn push_instruction(&mut self, instruction: Instruction<'_>) {
             primitives::script::ScriptBuf::push_instruction(self, instruction)
         }

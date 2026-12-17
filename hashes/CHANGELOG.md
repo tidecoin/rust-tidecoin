@@ -2,7 +2,11 @@
 
 All notable Tidecoin-specific changes for hashes are documented here.
 
-## Unreleased — 0.21.0
+## Unreleased — 0.21.1
+
+- Require consensus encoding 0.1.2 so encoder iteration and unbuffered decoding use the corrected implementations.
+
+## 0.21.0
 
 - Breaking: custom HMAC engines must implement Zeroize for erasure. Include typed erasure and safe SipHash reads.
 

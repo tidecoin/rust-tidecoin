@@ -2,7 +2,14 @@
 
 All notable Tidecoin-specific changes for the shared consensus engine are documented here.
 
-## Unreleased — 0.2.0
+## 0.3.0 — Unreleased
+
+- Require the updated workspace dependencies, including consensus encoding 0.1.2.
+
+- Breaking public dependency update to primitives 0.104.0, keeping shared primitive transaction types
+  consistent with the new AuxPoW parent transaction representation.
+
+## 0.2.0
 
 - Breaking: fallible spent-output/precompute APIs and updated public dependency types. Include rc3 witness rules, sighash/interpreter fixes and Falcon 0.5.0 verification.
 

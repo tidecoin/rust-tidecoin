@@ -1,12 +1,12 @@
 # PSBT
 
 A complete Rust PSBT API remains future work. Its target is Tidecoin node
-`v1.0.0`, commit `aa8248c386e4bbc82fc7012d60d6f7b0927cffbf`.
+`v1.0.1`, commit `e4d42b37913c7cfc89e507130724e90dff466328`.
 
 The [wallet roadmap](../ai-docs/WALLET_API_ROADMAP.md) records planned format
 handling, previous-output integrity, signing consent, combining, finalization,
 analysis, external-signing data requirements and PQHD origins. The
-[1.0.0 migration plan](../ai-docs/V1_MIGRATION_PLAN.md) owns source-review evidence
+[1.0.x migration plan](../ai-docs/V1_MIGRATION_PLAN.md) owns source-review evidence
 and current priorities.
 
 The final release retains native-only witness-v1 signing and top-level `wsh512(...)`

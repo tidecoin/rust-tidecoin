@@ -355,7 +355,7 @@ fn auxpow_header() -> Header {
         parent.nonce += 1;
     }
     header.auxpow = Some(Box::new(tidecoin::block::AuxPow {
-        coinbase_tx: tx,
+        coinbase_tx: tx.into(),
         merkle_branch: vec![],
         chain_merkle_branch: vec![],
         chain_index: 0,

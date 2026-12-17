@@ -49,7 +49,18 @@ pub(crate) trait MerkleNode: Copy + PartialEq {
     /// Unless you are certain your transaction list is nonempty and has no duplicates,
     /// you should not unwrap the `Option` returned by this method!
     fn calculate_root<I: Iterator<Item = Self::Leaf>>(iter: I) -> Option<Self> {
+        Self::calculate_root_with_mutation(iter)
+            .and_then(|(root, mutated)| if mutated { None } else { Some(root) })
+    }
+
+    /// Computes both the root and duplicate-subtree status, so block validation
+    /// can compare the header root before reporting duplicated transactions.
+    /// Empty input and the no-alloc capacity limit still return `None`.
+    fn calculate_root_with_mutation<I: Iterator<Item = Self::Leaf>>(
+        iter: I,
+    ) -> Option<(Self, bool)> {
         {
+            let mut mutated = false;
             #[cfg(feature = "alloc")]
             let mut stack = Vec::<(usize, Self)>::with_capacity(32);
             #[cfg(not(feature = "alloc"))]
@@ -68,11 +79,9 @@ pub(crate) trait MerkleNode: Copy + PartialEq {
                     let right = stack.pop().unwrap();
                     let left = stack.pop().unwrap();
                     if left.1 == right.1 {
-                        // Reject duplicate trees since duplicate transactions are invalid in a
-                        // block and can be used to confuse nodes about legitimate blocks. See the
-                        // block validation notes
-                        // below.
-                        return None;
+                        // Keep the root as well as duplicate status so callers
+                        // can apply the node's error ordering.
+                        mutated = true;
                     }
                     debug_assert_eq!(left.0, right.0);
                     stack.push((left.0 + 1, left.1.combine(&right.1)));
@@ -99,10 +108,11 @@ pub(crate) trait MerkleNode: Copy + PartialEq {
                     assert!(right.0 < left.0);
                     right = (right.0 + 1, right.1.combine(&right.1)); // combine with self
                 }
+                mutated |= left.1 == right.1;
                 stack.push((left.0 + 1, left.1.combine(&right.1)));
             }
 
-            stack.pop().map(|(_, h)| h)
+            stack.pop().map(|(_, h)| (h, mutated))
         }
     }
 }

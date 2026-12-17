@@ -2,7 +2,37 @@
 
 All notable Tidecoin-specific changes for the node-parity harness are documented here.
 
-## 0.2.2 — Unreleased
+## 0.2.3 — Unreleased
+
+- Add `transaction_inspection`, returning original-node serialization sizes,
+  hashes, weight/vsize and context-free transaction sanity results.
+- Require hashes 0.21.1, which requires the corrected consensus encoding 0.1.2.
+
+- Add `parent_transaction`, calling original transaction deserialization,
+  serialization and hash/size helpers without child-chain sanity checks.
+
+- Add original-node block facts/checks, header canonicalization and version
+  metadata operations for saved fixtures and live replay. Capture the node's
+  actual weight/sigop constants alongside boundary results. Expose original
+  `CAuxPow::createAuxPow` serialization and `CAuxPow::check` structure results.
+
+- Add `script_number`, calling original `CScriptNum` and `CastToBool` for
+  numeric bounds, minimal encoding, exact errors and boolean fixture replay.
+
+- Add original-node script inspection and integer construction, plus transaction
+  sigop cost, input standardness and sigop-adjusted vsize to the policy oracle.
+
+- Add `script_instructions`, calling original instruction parsing, minimal-push
+  checking, numeric decoding and byte-vector push serialization for fixture replay.
+
+- Pin Tidecoin 1.0.1 (`e4d42b3791`). The original-node bridge interface is unchanged.
+- Add the `primitive_metadata` oracle operation to capture opcode names/small integers,
+  PQ scheme sizes, activation decisions and unknown-key dummy-signature sizes directly
+  from the pinned node for fixture replay and primitive mutation tests.
+- Add `witness_shape`, calling the original `CScript::IsWitnessProgram` and `Solver`,
+  for saved recognition/classification fixtures and live replay.
+
+## 0.2.2 — 2026-12-09
 
 - Pin Tidecoin 1.0.0 final (`aa8248c386`) and add direct original-node transaction/witness merkle-root and mutation comparisons.
 

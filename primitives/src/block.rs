@@ -27,19 +27,21 @@ use internals::ToU64 as _;
 #[cfg(feature = "hex")]
 use crate::hex_codec::{HexPrimitive, ParsePrimitiveError};
 #[cfg(feature = "alloc")]
+use crate::merkle_tree::MerkleNode;
+#[cfg(feature = "alloc")]
 use crate::merkle_tree::WitnessMerkleNode;
 use crate::merkle_tree::{TxMerkleNode, TxMerkleNodeDecoder, TxMerkleNodeDecoderError};
 use crate::pow::{CompactTargetDecoder, CompactTargetDecoderError};
 #[cfg(feature = "alloc")]
 use crate::prelude::{Box, Vec};
 #[cfg(feature = "alloc")]
-use crate::script::{ScriptPubKeyBuf, ScriptSigBuf};
+use crate::script::ScriptSigBuf;
 use crate::time::{BlockTimeDecoder, BlockTimeDecoderError};
 #[cfg(feature = "alloc")]
 use crate::transaction::{check_transaction_sanity, TransactionSanityError};
-#[cfg(feature = "alloc")]
-use crate::{Amount, Transaction, TxIn, TxOut, Weight, Wtxid};
 use crate::{BlockTime, CompactTarget};
+#[cfg(feature = "alloc")]
+use crate::{Transaction, TxIn, Weight, Wtxid};
 
 #[rustfmt::skip]                // Keep public re-exports separate.
 #[doc(inline)]
@@ -167,20 +169,20 @@ impl Block<Unchecked> {
     }
 
     /// Checks if witness commitment in coinbase matches the transaction list.
+    ///
+    /// Intended to follow context-free block sanity checks, with witness rules
+    /// active. A present commitment requires a single 32-byte coinbase witness
+    /// item even when all other witnesses are empty. Activation is handled by
+    /// contextual validation, not selected by this helper.
     // Returns the Merkle root if it was computed (so it can be cached in `assume_checked`).
     pub fn check_witness_commitment(&self) -> (bool, Option<WitnessMerkleNode>) {
         if self.transactions.is_empty() {
             return (false, None);
         }
 
-        // Witness commitment is optional if there are no transactions using SegWit in the block.
-        if self.transactions.iter().all(|t| t.inputs.iter().all(|i| i.witness.is_empty())) {
-            return (true, None);
-        }
-
         if self.transactions[0].is_coinbase() {
-            let coinbase = self.transactions[0].clone();
-            if let Some(commitment) = witness_commitment_from_coinbase(&coinbase) {
+            let coinbase = &self.transactions[0];
+            if let Some(commitment) = witness_commitment_from_coinbase(coinbase) {
                 // Witness reserved value is in coinbase input witness.
                 let witness_vec: Vec<_> = coinbase.inputs[0].witness.iter().collect();
                 if witness_vec.len() == 1 && witness_vec[0].len() == 32 {
@@ -192,10 +194,13 @@ impl Block<Unchecked> {
                         }
                     }
                 }
+                return (false, None);
             }
         }
 
-        (false, None)
+        // A present commitment always requires its nonce, even if every witness
+        // is empty. Only absence of a commitment permits witness-free blocks.
+        (self.transactions.iter().all(|t| t.inputs.iter().all(|i| i.witness.is_empty())), None)
     }
 }
 
@@ -216,6 +221,20 @@ pub fn check_block_sanity(block: &Block<Unchecked>) -> Result<(), BlockSanityErr
 
 #[cfg(feature = "alloc")]
 fn check_block_sanity_inner(block: &Block<Unchecked>) -> Result<(), BlockSanityError> {
+    // Original CheckBlock compares the root before sizes or transaction checks,
+    // and reports a root mismatch before a duplicated subtree. Preserve both
+    // pieces of information without changing the public Option-based root API.
+    let (merkle_root, mutated) = TxMerkleNode::calculate_root_with_mutation(
+        block.transactions.iter().map(Transaction::compute_txid),
+    )
+    .unwrap_or((TxMerkleNode::from_byte_array([0; 32]), false));
+    if block.header.merkle_root != merkle_root {
+        return Err(BlockSanityError::InvalidMerkleRoot);
+    }
+    if mutated {
+        return Err(BlockSanityError::MutatedMerkleRoot);
+    }
+
     if block.transactions.is_empty() {
         return Err(BlockSanityError::NoTransactions);
     }
@@ -240,12 +259,6 @@ fn check_block_sanity_inner(block: &Block<Unchecked>) -> Result<(), BlockSanityE
         if tx.is_coinbase() {
             return Err(BlockSanityError::MultipleCoinbase { index });
         }
-    }
-
-    match compute_merkle_root(&block.transactions) {
-        Some(merkle_root) if block.header.merkle_root == merkle_root => {}
-        Some(_) => return Err(BlockSanityError::InvalidMerkleRoot),
-        None => return Err(BlockSanityError::MutatedMerkleRoot),
     }
 
     for (index, tx) in block.transactions.iter().enumerate() {
@@ -788,12 +801,16 @@ fn witness_commitment_from_coinbase(coinbase: &Transaction) -> Option<WitnessCom
     }
 }
 
+#[cfg(feature = "alloc")]
+pub use crate::transaction::{AuxPowTransaction, AuxPowTxOut};
+
 /// Merge-mining auxpow payload appended to a Tidecoin block header when the auxpow version bit is set.
 #[cfg(feature = "alloc")]
 #[derive(PartialEq, Eq, Clone, Debug, PartialOrd, Ord, Hash)]
 pub struct AuxPow {
-    /// The parent block's coinbase transaction.
-    pub coinbase_tx: Transaction,
+    /// The parent block's coinbase transaction, represented as parent-proof data
+    /// without Tidecoin amount or transaction sanity restrictions.
+    pub coinbase_tx: AuxPowTransaction,
     /// The merkle branch of the coinbase transaction to the parent block merkle root.
     pub merkle_branch: Vec<BlockHash>,
     /// The merkle branch linking the Tidecoin block hash into the coinbase commitment.
@@ -813,6 +830,9 @@ impl AuxPow {
 
     /// Creates the minimal auxpow payload used by the Tidecoin node serialization tests.
     ///
+    /// Matches `CAuxPow::createAuxPow`. This is serialization scaffolding, not a
+    /// valid proof: its input script lacks the required merged-mining marker.
+    ///
     /// # Panics
     ///
     /// Panics if the fixed merged-mining commitment no longer fits in a single-byte script push.
@@ -828,24 +848,20 @@ impl AuxPow {
         script_sig.push(u8::try_from(input_data.len()).expect("merged-mining commitment is small"));
         script_sig.extend_from_slice(&input_data);
 
-        let coinbase_tx = Transaction {
-            version: crate::transaction::Version::ONE,
+        let coinbase_tx = AuxPowTransaction {
+            version: crate::transaction::Version::TWO,
             lock_time: crate::absolute::LockTime::ZERO,
             inputs: Vec::from([TxIn {
                 script_sig: ScriptSigBuf::from_bytes(script_sig),
                 ..TxIn::EMPTY_COINBASE
             }]),
-            outputs: Vec::from([TxOut {
-                amount: Amount::ZERO,
-                script_pubkey: ScriptPubKeyBuf::new(),
-            }]),
+            outputs: Vec::new(),
         };
 
         let parent_block = Header {
             version: Version::ONE,
             prev_blockhash: BlockHash::from_byte_array([0; 32]),
-            merkle_root: compute_merkle_root(core::slice::from_ref(&coinbase_tx))
-                .expect("single coinbase transaction has a merkle root"),
+            merkle_root: TxMerkleNode::from_byte_array(coinbase_tx.compute_txid().to_byte_array()),
             time: BlockTime::from_u32(0),
             bits: CompactTarget::from_consensus(0),
             nonce: 0,
@@ -1041,7 +1057,7 @@ type MerkleBranchEncoder<'e> = Encoder2<CompactSizeEncoder, SliceEncoder<'e, Blo
 
 #[cfg(feature = "alloc")]
 type AuxPowEncoderInner<'e> = encoding::Encoder6<
-    crate::transaction::TransactionEncoder<'e>,
+    crate::transaction::AuxPowTransactionEncoder<'e>,
     encoding::ArrayEncoder<32>,
     MerkleBranchEncoder<'e>,
     encoding::ArrayEncoder<4>,
@@ -1312,13 +1328,13 @@ impl std::error::Error for HeaderDecoderError {
 
 #[cfg(feature = "alloc")]
 enum AuxPowDecoderState {
-    CoinbaseTx(crate::transaction::TransactionDecoder),
-    HashBlock(encoding::ArrayDecoder<32>, Transaction),
-    MerkleBranch(VecDecoder<BlockHash>, Transaction),
-    CoinbaseIndex(encoding::ArrayDecoder<4>, Transaction, Vec<BlockHash>),
-    ChainMerkleBranch(VecDecoder<BlockHash>, Transaction, Vec<BlockHash>),
-    ChainIndex(encoding::ArrayDecoder<4>, Transaction, Vec<BlockHash>, Vec<BlockHash>),
-    ParentBlock(PureHeaderDecoder, Transaction, Vec<BlockHash>, Vec<BlockHash>, i32),
+    CoinbaseTx(crate::transaction::AuxPowTransactionDecoder),
+    HashBlock(encoding::ArrayDecoder<32>, AuxPowTransaction),
+    MerkleBranch(VecDecoder<BlockHash>, AuxPowTransaction),
+    CoinbaseIndex(encoding::ArrayDecoder<4>, AuxPowTransaction, Vec<BlockHash>),
+    ChainMerkleBranch(VecDecoder<BlockHash>, AuxPowTransaction, Vec<BlockHash>),
+    ChainIndex(encoding::ArrayDecoder<4>, AuxPowTransaction, Vec<BlockHash>, Vec<BlockHash>),
+    ParentBlock(PureHeaderDecoder, AuxPowTransaction, Vec<BlockHash>, Vec<BlockHash>, i32),
     Done(AuxPow),
     Errored,
 }
@@ -1341,7 +1357,8 @@ pub enum AuxPowDecoderError {
     ChainIndex(encoding::UnexpectedEofError),
     /// Error while decoding the pure parent block header.
     ParentBlock(Box<HeaderDecoderError>),
-    /// The reserved parent coinbase index field was non-zero.
+    /// Retained for API compatibility; the decoder now ignores this historical
+    /// field, matching the node, and no longer emits this variant.
     InvalidCoinbaseIndex(i32),
     /// The auxpow payload ended before all required fields were present.
     EarlyEnd(&'static str),
@@ -1393,7 +1410,9 @@ struct AuxPowDecoder {
 impl AuxPowDecoder {
     pub const fn new() -> Self {
         Self {
-            state: AuxPowDecoderState::CoinbaseTx(crate::transaction::TransactionDecoder::new()),
+            state: AuxPowDecoderState::CoinbaseTx(
+                crate::transaction::AuxPowTransactionDecoder::new(),
+            ),
         }
     }
 }
@@ -1471,10 +1490,9 @@ impl encoding::Decoder for AuxPowDecoder {
                         S::CoinbaseIndex(encoding::ArrayDecoder::new(), coinbase_tx, merkle_branch);
                 }
                 S::CoinbaseIndex(decoder, coinbase_tx, merkle_branch) => {
-                    let index = i32::from_le_bytes(decoder.end().map_err(E::CoinbaseIndex)?);
-                    if index != 0 {
-                        return Err(E::InvalidCoinbaseIndex(index));
-                    }
+                    // The original CAuxPow reader consumes but does not retain
+                    // this historical field. Serialization always writes zero.
+                    let _ = decoder.end().map_err(E::CoinbaseIndex)?;
                     self.state = S::ChainMerkleBranch(
                         VecDecoder::<BlockHash>::new(),
                         coinbase_tx,
@@ -2168,17 +2186,18 @@ mod tests {
     #[test]
     #[cfg(feature = "alloc")]
     fn block_validation_no_transactions() {
-        let header = dummy_header();
+        let mut header = dummy_header();
+        header.merkle_root = TxMerkleNode::from_byte_array([0; 32]);
         let transactions = Vec::new(); // Empty transactions
 
         let block = Block::new_unchecked(header, transactions);
-        matches!(block.validate(), Err(InvalidBlockError::NoTransactions));
+        assert!(matches!(block.validate(), Err(InvalidBlockError::NoTransactions)));
     }
 
     #[test]
     #[cfg(feature = "alloc")]
     fn block_validation_invalid_coinbase() {
-        let header = dummy_header();
+        let mut header = dummy_header();
 
         // Create a non-coinbase transaction (has a real previous output, not all zeros)
         let non_coinbase_tx = Transaction {
@@ -2200,9 +2219,10 @@ mod tests {
         };
 
         let transactions = vec![non_coinbase_tx];
+        header.merkle_root = compute_merkle_root(&transactions).unwrap();
         let block = Block::new_unchecked(header, transactions);
 
-        matches!(block.validate(), Err(InvalidBlockError::InvalidCoinbase));
+        assert!(matches!(block.validate(), Err(InvalidBlockError::InvalidCoinbase)));
     }
 
     #[test]

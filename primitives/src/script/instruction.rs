@@ -224,10 +224,32 @@ impl<'a> Iterator for InstructionIndices<'a> {
     fn size_hint(&self) -> (usize, Option<usize>) {
         self.instructions.size_hint()
     }
-
-    fn nth(&mut self, n: usize) -> Option<Self::Item> {
-        self.next_with(|this| this.instructions.nth(n))
-    }
 }
 
 impl core::iter::FusedIterator for InstructionIndices<'_> {}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn instruction_reservation_covers_each_push_header_width() {
+        // Same byte-vector serialization used by CScript::operator<<, without
+        // numeric-opcode optimization. This helper controls preallocation only.
+        for (size, encoded) in [
+            (0, 1),
+            (1, 2),
+            (75, 76),
+            (76, 78),
+            (255, 257),
+            (256, 259),
+            (65535, 65538),
+            (65536, 65541),
+        ] {
+            let bytes = alloc::vec![0x42; size];
+            let push: &PushBytes = bytes.as_slice().try_into().unwrap();
+            assert_eq!(Instruction::PushBytes(push).script_serialized_len(), encoded);
+        }
+        assert_eq!(Instruction::Op(all::OP_CHECKSIG).script_serialized_len(), 1);
+    }
+}

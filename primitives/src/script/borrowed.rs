@@ -208,21 +208,26 @@ impl<T> Script<T> {
         let mut pushnum_cache = None;
         for inst in self.instructions() {
             match inst {
-                Ok(super::Instruction::Op(opcode)) => match opcode.to_u8() {
-                    x if x == OP_CHECKSIG.to_u8() || x == OP_CHECKSIGVERIFY.to_u8() => {
-                        count += 1;
-                    }
-                    x if x == OP_CHECKMULTISIG.to_u8() || x == OP_CHECKMULTISIGVERIFY.to_u8() => {
-                        if accurate {
-                            count += pushnum_cache.map_or(20, usize::from);
-                        } else {
-                            count += 20;
+                Ok(super::Instruction::Op(opcode)) => {
+                    match opcode.to_u8() {
+                        x if x == OP_CHECKSIG.to_u8() || x == OP_CHECKSIGVERIFY.to_u8() => {
+                            count += 1;
                         }
+                        x if x == OP_CHECKMULTISIG.to_u8()
+                            || x == OP_CHECKMULTISIGVERIFY.to_u8() =>
+                        {
+                            if accurate {
+                                count += pushnum_cache.map_or(20, usize::from);
+                            } else {
+                                count += 20;
+                            }
+                        }
+                        _ => {}
                     }
-                    _ => {
-                        pushnum_cache = opcode.decode_pushnum();
-                    }
-                },
+                    // The node uses only the immediately preceding opcode.
+                    // Signature opcodes must also replace any cached OP_N.
+                    pushnum_cache = opcode.decode_pushnum();
+                }
                 Ok(super::Instruction::PushBytes(_)) => {
                     pushnum_cache = None;
                 }

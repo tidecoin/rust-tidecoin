@@ -1,6 +1,6 @@
 [package]
 name = "tidecoin-io"
-version = "0.6.0"
+version = "0.6.1"
 authors = ["Tidecoin Foundation <falcon1024@protonmail.com>"]
 license = "CC0-1.0"
 repository = "https://github.com/tidecoin/rust-tidecoin"
@@ -20,12 +20,12 @@ alloc = ["encoding/alloc", "hashes?/alloc", "internals/alloc"]
 
 [dependencies]
 internals = { package = "tidecoin-internals", path = "../internals", version = "0.5.1", default-features = false }
-encoding = { package = "tidecoin-consensus-encoding", path = "../consensus_encoding", version = "0.1.1", default-features = false }
+encoding = { package = "tidecoin-consensus-encoding", path = "../consensus_encoding", version = "0.1.2", default-features = false }
 
-hashes = { package = "tidecoin_hashes", path = "../hashes", version = "0.21.0", default-features = false, optional = true }
+hashes = { package = "tidecoin_hashes", path = "../hashes", version = "0.21.1", default-features = false, optional = true }
 
 [dev-dependencies]
-hashes = { package = "tidecoin_hashes", path = "../hashes", version = "0.21.0", default-features = false, features = ["hex"] }
+hashes = { package = "tidecoin_hashes", path = "../hashes", version = "0.21.1", default-features = false, features = ["hex"] }
 
 [package.metadata.docs.rs]
 all-features = true

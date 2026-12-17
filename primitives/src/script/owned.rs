@@ -264,11 +264,11 @@ impl<T> ScriptBuf<T> {
         self.push_slice_no_opt(data);
     }
 
-    /// Adds a single instruction.
+    /// Adds a single instruction, preserving pushed bytes without numeric-opcode optimization.
     pub fn push_instruction(&mut self, instruction: Instruction<'_>) {
         match instruction {
             Instruction::Op(opcode) => self.push_opcode(opcode),
-            Instruction::PushBytes(bytes) => self.push_slice(bytes),
+            Instruction::PushBytes(bytes) => self.push_slice_no_opt(bytes),
         }
     }
 

@@ -27,14 +27,15 @@ internal_macros::define_extension_trait! {
         ///
         /// In the reference node, there are two ways to count sigops, "accurate" and "legacy".
         /// This method uses "accurate" counting. This means that OP_CHECKMULTISIG and its
-        /// verify variant count for N sigops where N is the number of pubkeys used in the
-        /// multisig. However, it will count for 20 sigops if CHECKMULTISIG is not preceded by an
-        /// OP_PUSHNUM from 1 - 16 (this would be an invalid script)
+        /// verify variant count for N sigops when immediately preceded by OP_N for N from
+        /// 1 through 16; otherwise they count for 20. This is static accounting, including
+        /// operations in branches that do not execute.
         ///
         /// The reference node uses accurate counting for sigops contained within redeemScripts (P2SH)
         /// and witnessScripts (P2WSH) only. It uses legacy for sigops in scriptSigs and scriptPubkeys.
         ///
-        /// Witness-v1 outputs are not part of Tidecoin's recognized script types.
+        /// This counts script opcodes; transaction-level callers select the appropriate
+        /// mode and witness context, including activated native witness-v1-512.
         /// This function does not count `OP_CHECKSIGADD`.
         fn count_sigops(&self) -> usize { primitives::script::Script::count_sigops(self) }
 
@@ -47,7 +48,8 @@ internal_macros::define_extension_trait! {
         /// The reference node uses legacy counting for sigops contained within scriptSigs and
         /// scriptPubkeys. It uses accurate for redeemScripts (P2SH) and witnessScripts (P2WSH).
         ///
-        /// Witness-v1 outputs are not part of Tidecoin's recognized script types.
+        /// This counts script opcodes; transaction-level callers select the appropriate
+        /// mode and witness context, including activated native witness-v1-512.
         /// This function does not count `OP_CHECKSIGADD`.
         fn count_sigops_legacy(&self) -> usize {
             primitives::script::Script::count_sigops_legacy(self)
@@ -166,9 +168,12 @@ internal_macros::define_extension_trait! {
         ///
         /// The witness version if this script is found to conform to the Tidecoin witness rules:
         ///
-        /// > A script pubkey consisting of a 1-byte push opcode (for 0 to 16) followed by a data
-        /// > push between 2 and 64 bytes is a witness program. The value of the first push is the
-        /// > version byte, and the following byte vector is the witness program.
+        /// > A script pubkey consisting of a 1-byte push opcode (for 0 to 16) followed by a
+        /// > direct push between 2 and 40 bytes, or exactly 64 bytes for version 1, is a
+        /// > witness program. The value of the first push is the version number, and the
+        /// > following byte vector is the witness program.
+        ///
+        /// This recognizes the shape; execution also depends on activation and P2SH context.
         #[inline]
         fn witness_version(&self) -> Option<WitnessVersion>
         where T: ScriptHashableTag

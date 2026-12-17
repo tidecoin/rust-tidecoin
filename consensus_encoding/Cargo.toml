@@ -1,6 +1,6 @@
 [package]
 name = "tidecoin-consensus-encoding"
-version = "0.1.1"
+version = "0.1.2"
 authors = ["Tidecoin Foundation <falcon1024@protonmail.com>"]
 license = "CC0-1.0"
 homepage = "https://github.com/tidecoin/rust-tidecoin"

@@ -118,11 +118,16 @@ impl<'a> ParsedWitnessProgram<'a> {
     }
 }
 
-/// Validates address/output-level witness-program length rules.
+/// Validates the Rust witness-program container's length rules.
+///
+/// This does not validate the version range, address support, activation, or output
+/// recognition. Nonzero versions accept lengths 2 through 64 here, whereas
+/// [`ParsedWitnessProgram::parse_script_pubkey`] recognizes lengths 2 through 40
+/// and the exact 64-byte v1 form.
 ///
 /// # Errors
 ///
-/// Returns [`WitnessProgramError::InvalidLength`] when the program is outside the canonical
+/// Returns [`WitnessProgramError::InvalidLength`] when the program is outside the container's
 /// 2-byte to 64-byte witness-program range, and [`WitnessProgramError::InvalidSegwitV0Length`]
 /// when a witness-v0 program is not 20 or 32 bytes.
 pub fn validate_witness_program(

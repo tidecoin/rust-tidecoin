@@ -2,7 +2,19 @@
 
 All notable Tidecoin-specific changes for consensus encoding are documented here.
 
-## Unreleased — 0.1.1
+## Unreleased — 0.1.2
+
+- Preserve unread bytes in unbuffered decoding when a field decoder stops at
+  an allocation batch boundary. Large scripts now decode consistently through
+  slice, buffered and unbuffered APIs; bytes following the object remain unread.
+- Reset `EncodableByteIter`'s byte offset when advancing past its last chunk.
+  Calling `len()` after `next()` returns `None` now reports zero instead of
+  underflowing. Encoded bytes and wire formats are unchanged.
+- Test remaining lengths for optional, sliced and composed encoders, including
+  partial consumption, empty chunks and repeated iterator exhaustion. All six
+  previously surviving encoding-length mutations are detected by the crate's tests.
+
+## 0.1.1
 
 - Enforce the unsafe-code restriction and require the updated internal helpers; encoding APIs are unchanged.
 

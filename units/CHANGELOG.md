@@ -2,7 +2,11 @@
 
 All notable Tidecoin-specific changes for units are documented here.
 
-## Unreleased — 0.3.1
+## Unreleased — 0.3.2
+
+- Require consensus encoding 0.1.2 when encoding support is enabled.
+
+## 0.3.1
 
 - Fix fractional fee-rate multiplication and add node-compatible integer-vsize fee calculation; existing types and signatures remain compatible.
 

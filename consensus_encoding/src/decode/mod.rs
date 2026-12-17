@@ -255,11 +255,14 @@ where
                 return decoder.end().map_err(ReadError::Decode);
             }
             Ok(bytes_read) => {
-                if !decoder
-                    .push_bytes(&mut &clamped_buffer[..bytes_read])
-                    .map_err(ReadError::Decode)?
-                {
-                    return decoder.end().map_err(ReadError::Decode);
+                let mut unread = &clamped_buffer[..bytes_read];
+                // A decoder may stop at an allocation batch boundary with
+                // bytes still available. Keep feeding that suffix before the
+                // next read overwrites the buffer.
+                while !unread.is_empty() {
+                    if !decoder.push_bytes(&mut unread).map_err(ReadError::Decode)? {
+                        return decoder.end().map_err(ReadError::Decode);
+                    }
                 }
             }
             Err(ref e) if e.kind() == std::io::ErrorKind::Interrupted => {

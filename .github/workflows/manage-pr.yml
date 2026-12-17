@@ -10,21 +10,18 @@ jobs:
       pull-requests: write
     runs-on: ubuntu-24.04
     steps:
-      - name: Checkout master
-        uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # v5.0.0
+      - name: Checkout PR base
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          path: master
-          persist-credentials: false
-      - name: Checkout merge commit
-        uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # v5.0.0
-        with:
-          path: merge
-          ref: "refs/pull/${{ github.event.number }}/merge"
+          ref: ${{ github.event.pull_request.base.sha }}
           persist-credentials: false
       - name: Generate label config
-        run: cd master && SCAN_DIR=../merge ./contrib/gen_label_config.sh
+        # Use the base workspace's crate list. The labeler obtains changed files
+        # through GitHub's API; proposed code is never checked out here.
+        # Newly added crates gain their C-* labels after they enter the base branch.
+        run: ./contrib/gen_label_config.sh
       - name: Update labels
         uses: actions/labeler@634933edcd8ababfe52f92936142cc22ac488b1b # v6.0.1
         with:
-          configuration-path: master/.github/labeler.yml
+          configuration-path: .github/labeler.yml
           sync-labels: true

@@ -1,0 +1,2064 @@
+{
+  "node_revision": "e4d42b37913c7cfc89e507130724e90dff466328",
+  "source_sha256": {
+    "src/script/script.h": "a1c230cf096d118e465fe11176f290bf169dbd29d09336e64ad9b3d356af0b4a",
+    "src/script/script.cpp": "8ccc073f54dc2d18ec71bb41866bb6ad4db417ece3e1d2d0278b5819dc3ed99e",
+    "src/script/sign.cpp": "63ba8fd6256cc63504265e0eb175ba13704132d8f0745cb217fab6a34f3146ac",
+    "src/pq/pq_scheme.h": "c1eae817d2b9e55b44124014532443cf32514546f14e55051396a6682d6bc1bc",
+    "src/pq/pq_txsize.h": "5ad26311041dae2891499232ae44183cb7d6262c3f4c90ec92ef0138d836dcd2",
+    "src/pq/pqhd_keygen.cpp": "ce3930508598e172d17322cb1c672109a8d9d10d506db650762aeedd03df2d0b",
+    "src/pq/falcon-512/api.h": "cbe59567e55bc2b80b8c57a02016deae94988e1d8c280f8aa30733269a93b96f",
+    "src/pq/falcon-1024/api.h": "c83e18be275c41abd1dec64d59a9fb26254f18df6e3eb50869e50a1a371d2b9e",
+    "src/pq/ml-dsa-44/api.h": "1b8f3782a004f0026cfff566fddfd769bb2be7c750a684fd56f61b8a38b96757",
+    "src/pq/ml-dsa-65/api.h": "3fec108bb8e0f9a02d8bca88d5d5af7d2d9e95b2d11d789909fce3648d50a9be",
+    "src/pq/ml-dsa-87/api.h": "773ad0e1de5d491e40c3f1a388f8773d62ccf5f5b3518946bb13fc059f0e3f61"
+  },
+  "metadata": {
+    "opcodes": [
+      {
+        "byte": 0,
+        "name": "0",
+        "small_integer": 0
+      },
+      {
+        "byte": 1,
+        "name": "OP_UNKNOWN",
+        "small_integer": null
+      },
+      {
+        "byte": 2,
+        "name": "OP_UNKNOWN",
+        "small_integer": null
+      },
+      {
+        "byte": 3,
+        "name": "OP_UNKNOWN",
+        "small_integer": null
+      },
+      {
+        "byte": 4,
+        "name": "OP_UNKNOWN",
+        "small_integer": null
+      },
+      {
+        "byte": 5,
+        "name": "OP_UNKNOWN",
+        "small_integer": null
+      },
+      {
+        "byte": 6,
+        "name": "OP_UNKNOWN",
+        "small_integer": null
+      },
+      {
+        "byte": 7,
+        "name": "OP_UNKNOWN",
+        "small_integer": null
+      },
+      {
+        "byte": 8,
+        "name": "OP_UNKNOWN",
+        "small_integer": null
+      },
+      {
+        "byte": 9,
+        "name": "OP_UNKNOWN",
+        "small_integer": null
+      },
+      {
+        "byte": 10,
+        "name": "OP_UNKNOWN",
+        "small_integer": null
+      },
+      {
+        "byte": 11,
+        "name": "OP_UNKNOWN",
+        "small_integer": null
+      },
+      {
+        "byte": 12,
+        "name": "OP_UNKNOWN",
+        "small_integer": null
+      },
+      {
+        "byte": 13,
+        "name": "OP_UNKNOWN",
+        "small_integer": null
+      },
+      {
+        "byte": 14,
+        "name": "OP_UNKNOWN",
+        "small_integer": null
+      },
+      {
+        "byte": 15,
+        "name": "OP_UNKNOWN",
+        "small_integer": null
+      },
+      {
+        "byte": 16,
+        "name": "OP_UNKNOWN",
+        "small_integer": null
+      },
+      {
+        "byte": 17,
+        "name": "OP_UNKNOWN",
+        "small_integer": null
+      },
+      {
+        "byte": 18,
+        "name": "OP_UNKNOWN",
+        "small_integer": null
+      },
+      {
+        "byte": 19,
+        "name": "OP_UNKNOWN",
+        "small_integer": null
+      },
+      {
+        "byte": 20,
+        "name": "OP_UNKNOWN",
+        "small_integer": null
+      },
+      {
+        "byte": 21,
+        "name": "OP_UNKNOWN",
+        "small_integer": null
+      },
+      {
+        "byte": 22,
+        "name": "OP_UNKNOWN",
+        "small_integer": null
+      },
+      {
+        "byte": 23,
+        "name": "OP_UNKNOWN",
+        "small_integer": null
+      },
+      {
+        "byte": 24,
+        "name": "OP_UNKNOWN",
+        "small_integer": null
+      },
+      {
+        "byte": 25,
+        "name": "OP_UNKNOWN",
+        "small_integer": null
+      },
+      {
+        "byte": 26,
+        "name": "OP_UNKNOWN",
+        "small_integer": null
+      },
+      {
+        "byte": 27,
+        "name": "OP_UNKNOWN",
+        "small_integer": null
+      },
+      {
+        "byte": 28,
+        "name": "OP_UNKNOWN",
+        "small_integer": null
+      },
+      {
+        "byte": 29,
+        "name": "OP_UNKNOWN",
+        "small_integer": null
+      },
+      {
+        "byte": 30,
+        "name": "OP_UNKNOWN",
+        "small_integer": null
+      },
+      {
+        "byte": 31,
+        "name": "OP_UNKNOWN",
+        "small_integer": null
+      },
+      {
+        "byte": 32,
+        "name": "OP_UNKNOWN",
+        "small_integer": null
+      },
+      {
+        "byte": 33,
+        "name": "OP_UNKNOWN",
+        "small_integer": null
+      },
+      {
+        "byte": 34,
+        "name": "OP_UNKNOWN",
+        "small_integer": null
+      },
+      {
+        "byte": 35,
+        "name": "OP_UNKNOWN",
+        "small_integer": null
+      },
+      {
+        "byte": 36,
+        "name": "OP_UNKNOWN",
+        "small_integer": null
+      },
+      {
+        "byte": 37,
+        "name": "OP_UNKNOWN",
+        "small_integer": null
+      },
+      {
+        "byte": 38,
+        "name": "OP_UNKNOWN",
+        "small_integer": null
+      },
+      {
+        "byte": 39,
+        "name": "OP_UNKNOWN",
+        "small_integer": null
+      },
+      {
+        "byte": 40,
+        "name": "OP_UNKNOWN",
+        "small_integer": null
+      },
+      {
+        "byte": 41,
+        "name": "OP_UNKNOWN",
+        "small_integer": null
+      },
+      {
+        "byte": 42,
+        "name": "OP_UNKNOWN",
+        "small_integer": null
+      },
+      {
+        "byte": 43,
+        "name": "OP_UNKNOWN",
+        "small_integer": null
+      },
+      {
+        "byte": 44,
+        "name": "OP_UNKNOWN",
+        "small_integer": null
+      },
+      {
+        "byte": 45,
+        "name": "OP_UNKNOWN",
+        "small_integer": null
+      },
+      {
+        "byte": 46,
+        "name": "OP_UNKNOWN",
+        "small_integer": null
+      },
+      {
+        "byte": 47,
+        "name": "OP_UNKNOWN",
+        "small_integer": null
+      },
+      {
+        "byte": 48,
+        "name": "OP_UNKNOWN",
+        "small_integer": null
+      },
+      {
+        "byte": 49,
+        "name": "OP_UNKNOWN",
+        "small_integer": null
+      },
+      {
+        "byte": 50,
+        "name": "OP_UNKNOWN",
+        "small_integer": null
+      },
+      {
+        "byte": 51,
+        "name": "OP_UNKNOWN",
+        "small_integer": null
+      },
+      {
+        "byte": 52,
+        "name": "OP_UNKNOWN",
+        "small_integer": null
+      },
+      {
+        "byte": 53,
+        "name": "OP_UNKNOWN",
+        "small_integer": null
+      },
+      {
+        "byte": 54,
+        "name": "OP_UNKNOWN",
+        "small_integer": null
+      },
+      {
+        "byte": 55,
+        "name": "OP_UNKNOWN",
+        "small_integer": null
+      },
+      {
+        "byte": 56,
+        "name": "OP_UNKNOWN",
+        "small_integer": null
+      },
+      {
+        "byte": 57,
+        "name": "OP_UNKNOWN",
+        "small_integer": null
+      },
+      {
+        "byte": 58,
+        "name": "OP_UNKNOWN",
+        "small_integer": null
+      },
+      {
+        "byte": 59,
+        "name": "OP_UNKNOWN",
+        "small_integer": null
+      },
+      {
+        "byte": 60,
+        "name": "OP_UNKNOWN",
+        "small_integer": null
+      },
+      {
+        "byte": 61,
+        "name": "OP_UNKNOWN",
+        "small_integer": null
+      },
+      {
+        "byte": 62,
+        "name": "OP_UNKNOWN",
+        "small_integer": null
+      },
+      {
+        "byte": 63,
+        "name": "OP_UNKNOWN",
+        "small_integer": null
+      },
+      {
+        "byte": 64,
+        "name": "OP_UNKNOWN",
+        "small_integer": null
+      },
+      {
+        "byte": 65,
+        "name": "OP_UNKNOWN",
+        "small_integer": null
+      },
+      {
+        "byte": 66,
+        "name": "OP_UNKNOWN",
+        "small_integer": null
+      },
+      {
+        "byte": 67,
+        "name": "OP_UNKNOWN",
+        "small_integer": null
+      },
+      {
+        "byte": 68,
+        "name": "OP_UNKNOWN",
+        "small_integer": null
+      },
+      {
+        "byte": 69,
+        "name": "OP_UNKNOWN",
+        "small_integer": null
+      },
+      {
+        "byte": 70,
+        "name": "OP_UNKNOWN",
+        "small_integer": null
+      },
+      {
+        "byte": 71,
+        "name": "OP_UNKNOWN",
+        "small_integer": null
+      },
+      {
+        "byte": 72,
+        "name": "OP_UNKNOWN",
+        "small_integer": null
+      },
+      {
+        "byte": 73,
+        "name": "OP_UNKNOWN",
+        "small_integer": null
+      },
+      {
+        "byte": 74,
+        "name": "OP_UNKNOWN",
+        "small_integer": null
+      },
+      {
+        "byte": 75,
+        "name": "OP_UNKNOWN",
+        "small_integer": null
+      },
+      {
+        "byte": 76,
+        "name": "OP_PUSHDATA1",
+        "small_integer": null
+      },
+      {
+        "byte": 77,
+        "name": "OP_PUSHDATA2",
+        "small_integer": null
+      },
+      {
+        "byte": 78,
+        "name": "OP_PUSHDATA4",
+        "small_integer": null
+      },
+      {
+        "byte": 79,
+        "name": "-1",
+        "small_integer": null
+      },
+      {
+        "byte": 80,
+        "name": "OP_RESERVED",
+        "small_integer": null
+      },
+      {
+        "byte": 81,
+        "name": "1",
+        "small_integer": 1
+      },
+      {
+        "byte": 82,
+        "name": "2",
+        "small_integer": 2
+      },
+      {
+        "byte": 83,
+        "name": "3",
+        "small_integer": 3
+      },
+      {
+        "byte": 84,
+        "name": "4",
+        "small_integer": 4
+      },
+      {
+        "byte": 85,
+        "name": "5",
+        "small_integer": 5
+      },
+      {
+        "byte": 86,
+        "name": "6",
+        "small_integer": 6
+      },
+      {
+        "byte": 87,
+        "name": "7",
+        "small_integer": 7
+      },
+      {
+        "byte": 88,
+        "name": "8",
+        "small_integer": 8
+      },
+      {
+        "byte": 89,
+        "name": "9",
+        "small_integer": 9
+      },
+      {
+        "byte": 90,
+        "name": "10",
+        "small_integer": 10
+      },
+      {
+        "byte": 91,
+        "name": "11",
+        "small_integer": 11
+      },
+      {
+        "byte": 92,
+        "name": "12",
+        "small_integer": 12
+      },
+      {
+        "byte": 93,
+        "name": "13",
+        "small_integer": 13
+      },
+      {
+        "byte": 94,
+        "name": "14",
+        "small_integer": 14
+      },
+      {
+        "byte": 95,
+        "name": "15",
+        "small_integer": 15
+      },
+      {
+        "byte": 96,
+        "name": "16",
+        "small_integer": 16
+      },
+      {
+        "byte": 97,
+        "name": "OP_NOP",
+        "small_integer": null
+      },
+      {
+        "byte": 98,
+        "name": "OP_VER",
+        "small_integer": null
+      },
+      {
+        "byte": 99,
+        "name": "OP_IF",
+        "small_integer": null
+      },
+      {
+        "byte": 100,
+        "name": "OP_NOTIF",
+        "small_integer": null
+      },
+      {
+        "byte": 101,
+        "name": "OP_VERIF",
+        "small_integer": null
+      },
+      {
+        "byte": 102,
+        "name": "OP_VERNOTIF",
+        "small_integer": null
+      },
+      {
+        "byte": 103,
+        "name": "OP_ELSE",
+        "small_integer": null
+      },
+      {
+        "byte": 104,
+        "name": "OP_ENDIF",
+        "small_integer": null
+      },
+      {
+        "byte": 105,
+        "name": "OP_VERIFY",
+        "small_integer": null
+      },
+      {
+        "byte": 106,
+        "name": "OP_RETURN",
+        "small_integer": null
+      },
+      {
+        "byte": 107,
+        "name": "OP_TOALTSTACK",
+        "small_integer": null
+      },
+      {
+        "byte": 108,
+        "name": "OP_FROMALTSTACK",
+        "small_integer": null
+      },
+      {
+        "byte": 109,
+        "name": "OP_2DROP",
+        "small_integer": null
+      },
+      {
+        "byte": 110,
+        "name": "OP_2DUP",
+        "small_integer": null
+      },
+      {
+        "byte": 111,
+        "name": "OP_3DUP",
+        "small_integer": null
+      },
+      {
+        "byte": 112,
+        "name": "OP_2OVER",
+        "small_integer": null
+      },
+      {
+        "byte": 113,
+        "name": "OP_2ROT",
+        "small_integer": null
+      },
+      {
+        "byte": 114,
+        "name": "OP_2SWAP",
+        "small_integer": null
+      },
+      {
+        "byte": 115,
+        "name": "OP_IFDUP",
+        "small_integer": null
+      },
+      {
+        "byte": 116,
+        "name": "OP_DEPTH",
+        "small_integer": null
+      },
+      {
+        "byte": 117,
+        "name": "OP_DROP",
+        "small_integer": null
+      },
+      {
+        "byte": 118,
+        "name": "OP_DUP",
+        "small_integer": null
+      },
+      {
+        "byte": 119,
+        "name": "OP_NIP",
+        "small_integer": null
+      },
+      {
+        "byte": 120,
+        "name": "OP_OVER",
+        "small_integer": null
+      },
+      {
+        "byte": 121,
+        "name": "OP_PICK",
+        "small_integer": null
+      },
+      {
+        "byte": 122,
+        "name": "OP_ROLL",
+        "small_integer": null
+      },
+      {
+        "byte": 123,
+        "name": "OP_ROT",
+        "small_integer": null
+      },
+      {
+        "byte": 124,
+        "name": "OP_SWAP",
+        "small_integer": null
+      },
+      {
+        "byte": 125,
+        "name": "OP_TUCK",
+        "small_integer": null
+      },
+      {
+        "byte": 126,
+        "name": "OP_CAT",
+        "small_integer": null
+      },
+      {
+        "byte": 127,
+        "name": "OP_SUBSTR",
+        "small_integer": null
+      },
+      {
+        "byte": 128,
+        "name": "OP_LEFT",
+        "small_integer": null
+      },
+      {
+        "byte": 129,
+        "name": "OP_RIGHT",
+        "small_integer": null
+      },
+      {
+        "byte": 130,
+        "name": "OP_SIZE",
+        "small_integer": null
+      },
+      {
+        "byte": 131,
+        "name": "OP_INVERT",
+        "small_integer": null
+      },
+      {
+        "byte": 132,
+        "name": "OP_AND",
+        "small_integer": null
+      },
+      {
+        "byte": 133,
+        "name": "OP_OR",
+        "small_integer": null
+      },
+      {
+        "byte": 134,
+        "name": "OP_XOR",
+        "small_integer": null
+      },
+      {
+        "byte": 135,
+        "name": "OP_EQUAL",
+        "small_integer": null
+      },
+      {
+        "byte": 136,
+        "name": "OP_EQUALVERIFY",
+        "small_integer": null
+      },
+      {
+        "byte": 137,
+        "name": "OP_RESERVED1",
+        "small_integer": null
+      },
+      {
+        "byte": 138,
+        "name": "OP_RESERVED2",
+        "small_integer": null
+      },
+      {
+        "byte": 139,
+        "name": "OP_1ADD",
+        "small_integer": null
+      },
+      {
+        "byte": 140,
+        "name": "OP_1SUB",
+        "small_integer": null
+      },
+      {
+        "byte": 141,
+        "name": "OP_2MUL",
+        "small_integer": null
+      },
+      {
+        "byte": 142,
+        "name": "OP_2DIV",
+        "small_integer": null
+      },
+      {
+        "byte": 143,
+        "name": "OP_NEGATE",
+        "small_integer": null
+      },
+      {
+        "byte": 144,
+        "name": "OP_ABS",
+        "small_integer": null
+      },
+      {
+        "byte": 145,
+        "name": "OP_NOT",
+        "small_integer": null
+      },
+      {
+        "byte": 146,
+        "name": "OP_0NOTEQUAL",
+        "small_integer": null
+      },
+      {
+        "byte": 147,
+        "name": "OP_ADD",
+        "small_integer": null
+      },
+      {
+        "byte": 148,
+        "name": "OP_SUB",
+        "small_integer": null
+      },
+      {
+        "byte": 149,
+        "name": "OP_MUL",
+        "small_integer": null
+      },
+      {
+        "byte": 150,
+        "name": "OP_DIV",
+        "small_integer": null
+      },
+      {
+        "byte": 151,
+        "name": "OP_MOD",
+        "small_integer": null
+      },
+      {
+        "byte": 152,
+        "name": "OP_LSHIFT",
+        "small_integer": null
+      },
+      {
+        "byte": 153,
+        "name": "OP_RSHIFT",
+        "small_integer": null
+      },
+      {
+        "byte": 154,
+        "name": "OP_BOOLAND",
+        "small_integer": null
+      },
+      {
+        "byte": 155,
+        "name": "OP_BOOLOR",
+        "small_integer": null
+      },
+      {
+        "byte": 156,
+        "name": "OP_NUMEQUAL",
+        "small_integer": null
+      },
+      {
+        "byte": 157,
+        "name": "OP_NUMEQUALVERIFY",
+        "small_integer": null
+      },
+      {
+        "byte": 158,
+        "name": "OP_NUMNOTEQUAL",
+        "small_integer": null
+      },
+      {
+        "byte": 159,
+        "name": "OP_LESSTHAN",
+        "small_integer": null
+      },
+      {
+        "byte": 160,
+        "name": "OP_GREATERTHAN",
+        "small_integer": null
+      },
+      {
+        "byte": 161,
+        "name": "OP_LESSTHANOREQUAL",
+        "small_integer": null
+      },
+      {
+        "byte": 162,
+        "name": "OP_GREATERTHANOREQUAL",
+        "small_integer": null
+      },
+      {
+        "byte": 163,
+        "name": "OP_MIN",
+        "small_integer": null
+      },
+      {
+        "byte": 164,
+        "name": "OP_MAX",
+        "small_integer": null
+      },
+      {
+        "byte": 165,
+        "name": "OP_WITHIN",
+        "small_integer": null
+      },
+      {
+        "byte": 166,
+        "name": "OP_RIPEMD160",
+        "small_integer": null
+      },
+      {
+        "byte": 167,
+        "name": "OP_SHA1",
+        "small_integer": null
+      },
+      {
+        "byte": 168,
+        "name": "OP_SHA256",
+        "small_integer": null
+      },
+      {
+        "byte": 169,
+        "name": "OP_HASH160",
+        "small_integer": null
+      },
+      {
+        "byte": 170,
+        "name": "OP_HASH256",
+        "small_integer": null
+      },
+      {
+        "byte": 171,
+        "name": "OP_CODESEPARATOR",
+        "small_integer": null
+      },
+      {
+        "byte": 172,
+        "name": "OP_CHECKSIG",
+        "small_integer": null
+      },
+      {
+        "byte": 173,
+        "name": "OP_CHECKSIGVERIFY",
+        "small_integer": null
+      },
+      {
+        "byte": 174,
+        "name": "OP_CHECKMULTISIG",
+        "small_integer": null
+      },
+      {
+        "byte": 175,
+        "name": "OP_CHECKMULTISIGVERIFY",
+        "small_integer": null
+      },
+      {
+        "byte": 176,
+        "name": "OP_NOP1",
+        "small_integer": null
+      },
+      {
+        "byte": 177,
+        "name": "OP_CHECKLOCKTIMEVERIFY",
+        "small_integer": null
+      },
+      {
+        "byte": 178,
+        "name": "OP_CHECKSEQUENCEVERIFY",
+        "small_integer": null
+      },
+      {
+        "byte": 179,
+        "name": "OP_SHA512",
+        "small_integer": null
+      },
+      {
+        "byte": 180,
+        "name": "OP_NOP5",
+        "small_integer": null
+      },
+      {
+        "byte": 181,
+        "name": "OP_NOP6",
+        "small_integer": null
+      },
+      {
+        "byte": 182,
+        "name": "OP_NOP7",
+        "small_integer": null
+      },
+      {
+        "byte": 183,
+        "name": "OP_NOP8",
+        "small_integer": null
+      },
+      {
+        "byte": 184,
+        "name": "OP_NOP9",
+        "small_integer": null
+      },
+      {
+        "byte": 185,
+        "name": "OP_NOP10",
+        "small_integer": null
+      },
+      {
+        "byte": 186,
+        "name": "OP_CHECKSIGADD",
+        "small_integer": null
+      },
+      {
+        "byte": 187,
+        "name": "OP_UNKNOWN",
+        "small_integer": null
+      },
+      {
+        "byte": 188,
+        "name": "OP_UNKNOWN",
+        "small_integer": null
+      },
+      {
+        "byte": 189,
+        "name": "OP_UNKNOWN",
+        "small_integer": null
+      },
+      {
+        "byte": 190,
+        "name": "OP_UNKNOWN",
+        "small_integer": null
+      },
+      {
+        "byte": 191,
+        "name": "OP_UNKNOWN",
+        "small_integer": null
+      },
+      {
+        "byte": 192,
+        "name": "OP_UNKNOWN",
+        "small_integer": null
+      },
+      {
+        "byte": 193,
+        "name": "OP_UNKNOWN",
+        "small_integer": null
+      },
+      {
+        "byte": 194,
+        "name": "OP_UNKNOWN",
+        "small_integer": null
+      },
+      {
+        "byte": 195,
+        "name": "OP_UNKNOWN",
+        "small_integer": null
+      },
+      {
+        "byte": 196,
+        "name": "OP_UNKNOWN",
+        "small_integer": null
+      },
+      {
+        "byte": 197,
+        "name": "OP_UNKNOWN",
+        "small_integer": null
+      },
+      {
+        "byte": 198,
+        "name": "OP_UNKNOWN",
+        "small_integer": null
+      },
+      {
+        "byte": 199,
+        "name": "OP_UNKNOWN",
+        "small_integer": null
+      },
+      {
+        "byte": 200,
+        "name": "OP_UNKNOWN",
+        "small_integer": null
+      },
+      {
+        "byte": 201,
+        "name": "OP_UNKNOWN",
+        "small_integer": null
+      },
+      {
+        "byte": 202,
+        "name": "OP_UNKNOWN",
+        "small_integer": null
+      },
+      {
+        "byte": 203,
+        "name": "OP_UNKNOWN",
+        "small_integer": null
+      },
+      {
+        "byte": 204,
+        "name": "OP_UNKNOWN",
+        "small_integer": null
+      },
+      {
+        "byte": 205,
+        "name": "OP_UNKNOWN",
+        "small_integer": null
+      },
+      {
+        "byte": 206,
+        "name": "OP_UNKNOWN",
+        "small_integer": null
+      },
+      {
+        "byte": 207,
+        "name": "OP_UNKNOWN",
+        "small_integer": null
+      },
+      {
+        "byte": 208,
+        "name": "OP_UNKNOWN",
+        "small_integer": null
+      },
+      {
+        "byte": 209,
+        "name": "OP_UNKNOWN",
+        "small_integer": null
+      },
+      {
+        "byte": 210,
+        "name": "OP_UNKNOWN",
+        "small_integer": null
+      },
+      {
+        "byte": 211,
+        "name": "OP_UNKNOWN",
+        "small_integer": null
+      },
+      {
+        "byte": 212,
+        "name": "OP_UNKNOWN",
+        "small_integer": null
+      },
+      {
+        "byte": 213,
+        "name": "OP_UNKNOWN",
+        "small_integer": null
+      },
+      {
+        "byte": 214,
+        "name": "OP_UNKNOWN",
+        "small_integer": null
+      },
+      {
+        "byte": 215,
+        "name": "OP_UNKNOWN",
+        "small_integer": null
+      },
+      {
+        "byte": 216,
+        "name": "OP_UNKNOWN",
+        "small_integer": null
+      },
+      {
+        "byte": 217,
+        "name": "OP_UNKNOWN",
+        "small_integer": null
+      },
+      {
+        "byte": 218,
+        "name": "OP_UNKNOWN",
+        "small_integer": null
+      },
+      {
+        "byte": 219,
+        "name": "OP_UNKNOWN",
+        "small_integer": null
+      },
+      {
+        "byte": 220,
+        "name": "OP_UNKNOWN",
+        "small_integer": null
+      },
+      {
+        "byte": 221,
+        "name": "OP_UNKNOWN",
+        "small_integer": null
+      },
+      {
+        "byte": 222,
+        "name": "OP_UNKNOWN",
+        "small_integer": null
+      },
+      {
+        "byte": 223,
+        "name": "OP_UNKNOWN",
+        "small_integer": null
+      },
+      {
+        "byte": 224,
+        "name": "OP_UNKNOWN",
+        "small_integer": null
+      },
+      {
+        "byte": 225,
+        "name": "OP_UNKNOWN",
+        "small_integer": null
+      },
+      {
+        "byte": 226,
+        "name": "OP_UNKNOWN",
+        "small_integer": null
+      },
+      {
+        "byte": 227,
+        "name": "OP_UNKNOWN",
+        "small_integer": null
+      },
+      {
+        "byte": 228,
+        "name": "OP_UNKNOWN",
+        "small_integer": null
+      },
+      {
+        "byte": 229,
+        "name": "OP_UNKNOWN",
+        "small_integer": null
+      },
+      {
+        "byte": 230,
+        "name": "OP_UNKNOWN",
+        "small_integer": null
+      },
+      {
+        "byte": 231,
+        "name": "OP_UNKNOWN",
+        "small_integer": null
+      },
+      {
+        "byte": 232,
+        "name": "OP_UNKNOWN",
+        "small_integer": null
+      },
+      {
+        "byte": 233,
+        "name": "OP_UNKNOWN",
+        "small_integer": null
+      },
+      {
+        "byte": 234,
+        "name": "OP_UNKNOWN",
+        "small_integer": null
+      },
+      {
+        "byte": 235,
+        "name": "OP_UNKNOWN",
+        "small_integer": null
+      },
+      {
+        "byte": 236,
+        "name": "OP_UNKNOWN",
+        "small_integer": null
+      },
+      {
+        "byte": 237,
+        "name": "OP_UNKNOWN",
+        "small_integer": null
+      },
+      {
+        "byte": 238,
+        "name": "OP_UNKNOWN",
+        "small_integer": null
+      },
+      {
+        "byte": 239,
+        "name": "OP_UNKNOWN",
+        "small_integer": null
+      },
+      {
+        "byte": 240,
+        "name": "OP_UNKNOWN",
+        "small_integer": null
+      },
+      {
+        "byte": 241,
+        "name": "OP_UNKNOWN",
+        "small_integer": null
+      },
+      {
+        "byte": 242,
+        "name": "OP_UNKNOWN",
+        "small_integer": null
+      },
+      {
+        "byte": 243,
+        "name": "OP_UNKNOWN",
+        "small_integer": null
+      },
+      {
+        "byte": 244,
+        "name": "OP_UNKNOWN",
+        "small_integer": null
+      },
+      {
+        "byte": 245,
+        "name": "OP_UNKNOWN",
+        "small_integer": null
+      },
+      {
+        "byte": 246,
+        "name": "OP_UNKNOWN",
+        "small_integer": null
+      },
+      {
+        "byte": 247,
+        "name": "OP_UNKNOWN",
+        "small_integer": null
+      },
+      {
+        "byte": 248,
+        "name": "OP_UNKNOWN",
+        "small_integer": null
+      },
+      {
+        "byte": 249,
+        "name": "OP_UNKNOWN",
+        "small_integer": null
+      },
+      {
+        "byte": 250,
+        "name": "OP_UNKNOWN",
+        "small_integer": null
+      },
+      {
+        "byte": 251,
+        "name": "OP_UNKNOWN",
+        "small_integer": null
+      },
+      {
+        "byte": 252,
+        "name": "OP_UNKNOWN",
+        "small_integer": null
+      },
+      {
+        "byte": 253,
+        "name": "OP_UNKNOWN",
+        "small_integer": null
+      },
+      {
+        "byte": 254,
+        "name": "OP_UNKNOWN",
+        "small_integer": null
+      },
+      {
+        "byte": 255,
+        "name": "OP_INVALIDOPCODE",
+        "small_integer": null
+      }
+    ],
+    "schemes": [
+      {
+        "prefix": 7,
+        "pubkey": 897,
+        "seckey": 1281,
+        "maximum_signature": 752,
+        "local_signature": 666,
+        "prefixed_pubkey": 898,
+        "maximum_script_signature": 753,
+        "local_script_signature": 667,
+        "activation": [
+          [
+            0,
+            0,
+            true
+          ],
+          [
+            0,
+            1,
+            true
+          ],
+          [
+            0,
+            9,
+            true
+          ],
+          [
+            0,
+            10,
+            true
+          ],
+          [
+            0,
+            11,
+            true
+          ],
+          [
+            0,
+            2147483646,
+            true
+          ],
+          [
+            0,
+            2147483647,
+            true
+          ],
+          [
+            1,
+            0,
+            true
+          ],
+          [
+            1,
+            1,
+            true
+          ],
+          [
+            1,
+            9,
+            true
+          ],
+          [
+            1,
+            10,
+            true
+          ],
+          [
+            1,
+            11,
+            true
+          ],
+          [
+            1,
+            2147483646,
+            true
+          ],
+          [
+            1,
+            2147483647,
+            true
+          ],
+          [
+            10,
+            0,
+            true
+          ],
+          [
+            10,
+            1,
+            true
+          ],
+          [
+            10,
+            9,
+            true
+          ],
+          [
+            10,
+            10,
+            true
+          ],
+          [
+            10,
+            11,
+            true
+          ],
+          [
+            10,
+            2147483646,
+            true
+          ],
+          [
+            10,
+            2147483647,
+            true
+          ],
+          [
+            2147483647,
+            0,
+            true
+          ],
+          [
+            2147483647,
+            1,
+            true
+          ],
+          [
+            2147483647,
+            9,
+            true
+          ],
+          [
+            2147483647,
+            10,
+            true
+          ],
+          [
+            2147483647,
+            11,
+            true
+          ],
+          [
+            2147483647,
+            2147483646,
+            true
+          ],
+          [
+            2147483647,
+            2147483647,
+            true
+          ]
+        ]
+      },
+      {
+        "prefix": 8,
+        "pubkey": 1793,
+        "seckey": 2305,
+        "maximum_signature": 1462,
+        "local_signature": 1280,
+        "prefixed_pubkey": 1794,
+        "maximum_script_signature": 1463,
+        "local_script_signature": 1281,
+        "activation": [
+          [
+            0,
+            0,
+            true
+          ],
+          [
+            0,
+            1,
+            true
+          ],
+          [
+            0,
+            9,
+            true
+          ],
+          [
+            0,
+            10,
+            true
+          ],
+          [
+            0,
+            11,
+            true
+          ],
+          [
+            0,
+            2147483646,
+            true
+          ],
+          [
+            0,
+            2147483647,
+            true
+          ],
+          [
+            1,
+            0,
+            false
+          ],
+          [
+            1,
+            1,
+            true
+          ],
+          [
+            1,
+            9,
+            true
+          ],
+          [
+            1,
+            10,
+            true
+          ],
+          [
+            1,
+            11,
+            true
+          ],
+          [
+            1,
+            2147483646,
+            true
+          ],
+          [
+            1,
+            2147483647,
+            true
+          ],
+          [
+            10,
+            0,
+            false
+          ],
+          [
+            10,
+            1,
+            false
+          ],
+          [
+            10,
+            9,
+            false
+          ],
+          [
+            10,
+            10,
+            true
+          ],
+          [
+            10,
+            11,
+            true
+          ],
+          [
+            10,
+            2147483646,
+            true
+          ],
+          [
+            10,
+            2147483647,
+            true
+          ],
+          [
+            2147483647,
+            0,
+            false
+          ],
+          [
+            2147483647,
+            1,
+            false
+          ],
+          [
+            2147483647,
+            9,
+            false
+          ],
+          [
+            2147483647,
+            10,
+            false
+          ],
+          [
+            2147483647,
+            11,
+            false
+          ],
+          [
+            2147483647,
+            2147483646,
+            false
+          ],
+          [
+            2147483647,
+            2147483647,
+            true
+          ]
+        ]
+      },
+      {
+        "prefix": 9,
+        "pubkey": 1312,
+        "seckey": 2560,
+        "maximum_signature": 2420,
+        "local_signature": 2420,
+        "prefixed_pubkey": 1313,
+        "maximum_script_signature": 2421,
+        "local_script_signature": 2421,
+        "activation": [
+          [
+            0,
+            0,
+            true
+          ],
+          [
+            0,
+            1,
+            true
+          ],
+          [
+            0,
+            9,
+            true
+          ],
+          [
+            0,
+            10,
+            true
+          ],
+          [
+            0,
+            11,
+            true
+          ],
+          [
+            0,
+            2147483646,
+            true
+          ],
+          [
+            0,
+            2147483647,
+            true
+          ],
+          [
+            1,
+            0,
+            false
+          ],
+          [
+            1,
+            1,
+            true
+          ],
+          [
+            1,
+            9,
+            true
+          ],
+          [
+            1,
+            10,
+            true
+          ],
+          [
+            1,
+            11,
+            true
+          ],
+          [
+            1,
+            2147483646,
+            true
+          ],
+          [
+            1,
+            2147483647,
+            true
+          ],
+          [
+            10,
+            0,
+            false
+          ],
+          [
+            10,
+            1,
+            false
+          ],
+          [
+            10,
+            9,
+            false
+          ],
+          [
+            10,
+            10,
+            true
+          ],
+          [
+            10,
+            11,
+            true
+          ],
+          [
+            10,
+            2147483646,
+            true
+          ],
+          [
+            10,
+            2147483647,
+            true
+          ],
+          [
+            2147483647,
+            0,
+            false
+          ],
+          [
+            2147483647,
+            1,
+            false
+          ],
+          [
+            2147483647,
+            9,
+            false
+          ],
+          [
+            2147483647,
+            10,
+            false
+          ],
+          [
+            2147483647,
+            11,
+            false
+          ],
+          [
+            2147483647,
+            2147483646,
+            false
+          ],
+          [
+            2147483647,
+            2147483647,
+            true
+          ]
+        ]
+      },
+      {
+        "prefix": 10,
+        "pubkey": 1952,
+        "seckey": 4032,
+        "maximum_signature": 3309,
+        "local_signature": 3309,
+        "prefixed_pubkey": 1953,
+        "maximum_script_signature": 3310,
+        "local_script_signature": 3310,
+        "activation": [
+          [
+            0,
+            0,
+            true
+          ],
+          [
+            0,
+            1,
+            true
+          ],
+          [
+            0,
+            9,
+            true
+          ],
+          [
+            0,
+            10,
+            true
+          ],
+          [
+            0,
+            11,
+            true
+          ],
+          [
+            0,
+            2147483646,
+            true
+          ],
+          [
+            0,
+            2147483647,
+            true
+          ],
+          [
+            1,
+            0,
+            false
+          ],
+          [
+            1,
+            1,
+            true
+          ],
+          [
+            1,
+            9,
+            true
+          ],
+          [
+            1,
+            10,
+            true
+          ],
+          [
+            1,
+            11,
+            true
+          ],
+          [
+            1,
+            2147483646,
+            true
+          ],
+          [
+            1,
+            2147483647,
+            true
+          ],
+          [
+            10,
+            0,
+            false
+          ],
+          [
+            10,
+            1,
+            false
+          ],
+          [
+            10,
+            9,
+            false
+          ],
+          [
+            10,
+            10,
+            true
+          ],
+          [
+            10,
+            11,
+            true
+          ],
+          [
+            10,
+            2147483646,
+            true
+          ],
+          [
+            10,
+            2147483647,
+            true
+          ],
+          [
+            2147483647,
+            0,
+            false
+          ],
+          [
+            2147483647,
+            1,
+            false
+          ],
+          [
+            2147483647,
+            9,
+            false
+          ],
+          [
+            2147483647,
+            10,
+            false
+          ],
+          [
+            2147483647,
+            11,
+            false
+          ],
+          [
+            2147483647,
+            2147483646,
+            false
+          ],
+          [
+            2147483647,
+            2147483647,
+            true
+          ]
+        ]
+      },
+      {
+        "prefix": 11,
+        "pubkey": 2592,
+        "seckey": 4896,
+        "maximum_signature": 4627,
+        "local_signature": 4627,
+        "prefixed_pubkey": 2593,
+        "maximum_script_signature": 4628,
+        "local_script_signature": 4628,
+        "activation": [
+          [
+            0,
+            0,
+            true
+          ],
+          [
+            0,
+            1,
+            true
+          ],
+          [
+            0,
+            9,
+            true
+          ],
+          [
+            0,
+            10,
+            true
+          ],
+          [
+            0,
+            11,
+            true
+          ],
+          [
+            0,
+            2147483646,
+            true
+          ],
+          [
+            0,
+            2147483647,
+            true
+          ],
+          [
+            1,
+            0,
+            false
+          ],
+          [
+            1,
+            1,
+            true
+          ],
+          [
+            1,
+            9,
+            true
+          ],
+          [
+            1,
+            10,
+            true
+          ],
+          [
+            1,
+            11,
+            true
+          ],
+          [
+            1,
+            2147483646,
+            true
+          ],
+          [
+            1,
+            2147483647,
+            true
+          ],
+          [
+            10,
+            0,
+            false
+          ],
+          [
+            10,
+            1,
+            false
+          ],
+          [
+            10,
+            9,
+            false
+          ],
+          [
+            10,
+            10,
+            true
+          ],
+          [
+            10,
+            11,
+            true
+          ],
+          [
+            10,
+            2147483646,
+            true
+          ],
+          [
+            10,
+            2147483647,
+            true
+          ],
+          [
+            2147483647,
+            0,
+            false
+          ],
+          [
+            2147483647,
+            1,
+            false
+          ],
+          [
+            2147483647,
+            9,
+            false
+          ],
+          [
+            2147483647,
+            10,
+            false
+          ],
+          [
+            2147483647,
+            11,
+            false
+          ],
+          [
+            2147483647,
+            2147483646,
+            false
+          ],
+          [
+            2147483647,
+            2147483647,
+            true
+          ]
+        ]
+      }
+    ],
+    "unknown_local": 4628,
+    "unknown_maximum": 4628
+  }
+}

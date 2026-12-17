@@ -1,8 +1,9 @@
 //! The Tidecoin segregated witness program.
 //!
-//! > A script pubkey consisting of a 1-byte push opcode (for 0 to 16) followed by a data push
-//! > between 2 and 64 bytes is a witness program. The value of the first push is the "version
-//! > byte"; the following byte vector is the witness program.
+//! This container holds a version and 2 through 64 program bytes (v0 requires 20 or 32).
+//! Output recognition is narrower: a version opcode (OP_0 or OP_1 through OP_16),
+//! followed by a direct push of 2 through 40 bytes, or exactly 64 bytes for v1.
+//! Execution additionally depends on activation flags and native versus P2SH context.
 //!
 use internals::array_vec::ArrayVec;
 use primitives::script::{
@@ -38,6 +39,9 @@ pub struct WitnessProgram {
 
 impl WitnessProgram {
     /// Constructs a new witness program, copying the content from the given byte slice.
+    ///
+    /// This checks the container's length rules, not address support or whether a
+    /// script using these bytes is recognized as a witness output.
     pub fn new(version: WitnessVersion, bytes: &[u8]) -> Result<Self, Error> {
         validate_witness_program(version.to_num(), bytes.len())?;
 

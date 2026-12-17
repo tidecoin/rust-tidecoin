@@ -59,6 +59,14 @@ pub use crate::hash_types::{Ntxid, Txid, Wtxid, BlockHashDecoder};
 #[doc(no_inline)]
 pub use crate::hash_types::BlockHashDecoderError;
 
+#[cfg(feature = "alloc")]
+mod auxpow;
+#[cfg(feature = "alloc")]
+pub use self::auxpow::{
+    AuxPowTransaction, AuxPowTransactionDecoder, AuxPowTransactionEncoder, AuxPowTxOut,
+    AuxPowTxOutDecoder, AuxPowTxOutDecoderError, AuxPowTxOutEncoder,
+};
+
 /// Tidecoin transaction.
 ///
 /// An authenticated movement of coins.
@@ -241,20 +249,11 @@ impl Transaction {
     }
 
     fn base_encoder(&self) -> BaseTransactionEncoder<'_> {
-        let inputs = Encoder2::new(
-            CompactSizeEncoder::new(self.inputs.len()),
-            SliceEncoder::without_length_prefix(self.inputs.as_ref()),
-        );
-        let outputs = Encoder2::new(
-            CompactSizeEncoder::new(self.outputs.len()),
-            SliceEncoder::without_length_prefix(self.outputs.as_ref()),
-        );
-
-        BaseTransactionEncoder::new(Encoder4::new(
-            self.version.encoder(),
-            inputs,
-            outputs,
-            self.lock_time.encoder(),
+        BaseTransactionEncoder::new(base_transaction_encoder(
+            &self.version,
+            &self.inputs,
+            &self.outputs,
+            &self.lock_time,
         ))
     }
 }
@@ -352,10 +351,10 @@ fn sha256d_hash_encoder(mut encoder: impl encoding::Encoder) -> sha256d::Hash {
 }
 
 #[cfg(feature = "alloc")]
-type BaseTransactionEncoderInner<'e> = Encoder4<
+type BaseTransactionEncoderInner<'e, O = TxOut> = Encoder4<
     VersionEncoder<'e>,
     Encoder2<CompactSizeEncoder, SliceEncoder<'e, TxIn>>,
-    Encoder2<CompactSizeEncoder, SliceEncoder<'e, TxOut>>,
+    Encoder2<CompactSizeEncoder, SliceEncoder<'e, O>>,
     LockTimeEncoder<'e>,
 >;
 
@@ -366,11 +365,11 @@ encoding::encoder_newtype_exact! {
 }
 
 #[cfg(feature = "alloc")]
-type TransactionEncoderInner<'e> = Encoder6<
+type TransactionEncoderInner<'e, O = TxOut> = Encoder6<
     VersionEncoder<'e>,
     Option<ArrayEncoder<2>>,
     Encoder2<CompactSizeEncoder, SliceEncoder<'e, TxIn>>,
-    Encoder2<CompactSizeEncoder, SliceEncoder<'e, TxOut>>,
+    Encoder2<CompactSizeEncoder, SliceEncoder<'e, O>>,
     Option<WitnessesEncoder<'e>>,
     LockTimeEncoder<'e>,
 >;
@@ -389,32 +388,59 @@ impl encoding::Encodable for Transaction {
         Self: 'e;
 
     fn encoder(&self) -> Self::Encoder<'_> {
-        let version = self.version.encoder();
-        let inputs = Encoder2::new(
-            CompactSizeEncoder::new(self.inputs.len()),
-            SliceEncoder::without_length_prefix(self.inputs.as_ref()),
-        );
-        let outputs = Encoder2::new(
-            CompactSizeEncoder::new(self.outputs.len()),
-            SliceEncoder::without_length_prefix(self.outputs.as_ref()),
-        );
-        let lock_time = self.lock_time.encoder();
-
-        if self.uses_segwit_serialization() {
-            let segwit = ArrayEncoder::without_length_prefix([0x00, 0x01]);
-            let witnesses = WitnessesEncoder::new(self.inputs.as_slice());
-            TransactionEncoder::new(Encoder6::new(
-                version,
-                Some(segwit),
-                inputs,
-                outputs,
-                Some(witnesses),
-                lock_time,
-            ))
-        } else {
-            TransactionEncoder::new(Encoder6::new(version, None, inputs, outputs, None, lock_time))
-        }
+        TransactionEncoder::new(transaction_encoder(
+            &self.version,
+            &self.inputs,
+            &self.outputs,
+            &self.lock_time,
+            self.uses_segwit_serialization(),
+        ))
     }
+}
+
+#[cfg(feature = "alloc")]
+fn base_transaction_encoder<'a, O: encoding::Encodable>(
+    version: &'a Version,
+    inputs: &'a [TxIn],
+    outputs: &'a [O],
+    lock_time: &'a absolute::LockTime,
+) -> BaseTransactionEncoderInner<'a, O> {
+    Encoder4::new(
+        version.encoder(),
+        Encoder2::new(
+            CompactSizeEncoder::new(inputs.len()),
+            SliceEncoder::without_length_prefix(inputs),
+        ),
+        Encoder2::new(
+            CompactSizeEncoder::new(outputs.len()),
+            SliceEncoder::without_length_prefix(outputs),
+        ),
+        lock_time.encoder(),
+    )
+}
+
+#[cfg(feature = "alloc")]
+fn transaction_encoder<'a, O: encoding::Encodable>(
+    version: &'a Version,
+    inputs: &'a [TxIn],
+    outputs: &'a [O],
+    lock_time: &'a absolute::LockTime,
+    witness: bool,
+) -> TransactionEncoderInner<'a, O> {
+    Encoder6::new(
+        version.encoder(),
+        witness.then(|| ArrayEncoder::without_length_prefix([0, 1])),
+        Encoder2::new(
+            CompactSizeEncoder::new(inputs.len()),
+            SliceEncoder::without_length_prefix(inputs),
+        ),
+        Encoder2::new(
+            CompactSizeEncoder::new(outputs.len()),
+            SliceEncoder::without_length_prefix(outputs),
+        ),
+        witness.then(|| WitnessesEncoder::new(inputs)),
+        lock_time.encoder(),
+    )
 }
 
 #[cfg(all(feature = "hex", feature = "alloc"))]
@@ -476,7 +502,7 @@ impl std::error::Error for ParseTransactionError {
 /// The decoder for the [`Transaction`] type.
 #[cfg(feature = "alloc")]
 pub struct TransactionDecoder {
-    state: TransactionDecoderState,
+    state: TransactionDecoderState<TxOut>,
 }
 
 #[cfg(feature = "alloc")]
@@ -506,7 +532,13 @@ impl encoding::Decoder for TransactionDecoder {
 
     #[inline]
     fn end(self) -> Result<Self::Output, Self::Error> {
-        self.state.end()
+        let parts = self.state.end()?;
+        validate_decoded_transaction(Transaction {
+            version: parts.version,
+            lock_time: parts.lock_time,
+            inputs: parts.inputs,
+            outputs: parts.outputs,
+        })
     }
 
     #[inline]
@@ -516,7 +548,7 @@ impl encoding::Decoder for TransactionDecoder {
 }
 
 #[cfg(feature = "alloc")]
-impl TransactionDecoderState {
+impl<O: DecodeOutput> TransactionDecoderState<O> {
     fn push_bytes(&mut self, bytes: &mut &[u8]) -> Result<bool, TransactionDecoderError> {
         loop {
             if self.subdecoder_needs_more_bytes(bytes)? {
@@ -529,7 +561,7 @@ impl TransactionDecoderState {
         }
     }
 
-    fn end(self) -> Result<Transaction, TransactionDecoderError> {
+    fn end(self) -> Result<TransactionParts<O>, TransactionDecoderError> {
         use TransactionDecoderError as E;
         use TransactionDecoderErrorInner as Inner;
 
@@ -540,7 +572,7 @@ impl TransactionDecoderState {
             Self::Outputs(..) => Err(E(Inner::EarlyEnd("outputs"))),
             Self::Witnesses(..) => Err(E(Inner::EarlyEnd("witnesses"))),
             Self::LockTime(..) => Err(E(Inner::EarlyEnd("locktime"))),
-            Self::Done(tx) => validate_decoded_transaction(tx),
+            Self::Done(tx) => Ok(tx),
             Self::Errored => panic!("call to end() after decoder errored"),
         }
     }
@@ -573,9 +605,7 @@ impl TransactionDecoderState {
                 decoder.push_bytes(bytes).map_err(|e| E(Inner::Inputs(e)))
             }
             Self::SegwitFlag(_) => Ok(bytes.is_empty()),
-            Self::Outputs(_, _, _, decoder) => {
-                decoder.push_bytes(bytes).map_err(|e| E(Inner::Outputs(e)))
-            }
+            Self::Outputs(_, _, _, decoder) => decoder.push_bytes(bytes).map_err(O::decode_error),
             Self::Witnesses(_, _, _, _, decoder) => {
                 decoder.push_bytes(bytes).map_err(|e| E(Inner::Witness(e)))
             }
@@ -607,14 +637,18 @@ impl TransactionDecoderState {
                 let segwit_flag = bytes[0];
                 *bytes = &bytes[1..];
 
+                if O::PARENT_PROOF && segwit_flag == 0 {
+                    *self = Self::LockTime(version, Vec::new(), Vec::new(), LockTimeDecoder::new());
+                    return Ok(None);
+                }
                 if segwit_flag != 1 {
                     return Err(E(Inner::UnsupportedSegwitFlag(segwit_flag)));
                 }
                 *self = Self::Inputs(version, Attempt::Second, VecDecoder::<TxIn>::new());
             }
             Self::Outputs(version, inputs, is_segwit, decoder) => {
-                let outputs = decoder.end().map_err(|e| E(Inner::Outputs(e)))?;
-                *self = next_state_after_outputs(version, inputs, is_segwit, outputs);
+                let outputs = decoder.end().map_err(O::decode_error)?;
+                *self = next_state_after_outputs(version, inputs, is_segwit, outputs)?;
             }
             Self::Witnesses(version, mut inputs, outputs, iteration, decoder) => {
                 let iteration = iteration.0;
@@ -624,7 +658,7 @@ impl TransactionDecoderState {
             }
             Self::LockTime(version, inputs, outputs, decoder) => {
                 let lock_time = decoder.end().map_err(|e| E(Inner::LockTime(e)))?;
-                *self = Self::Done(Transaction { version, lock_time, inputs, outputs });
+                *self = Self::Done(TransactionParts { version, lock_time, inputs, outputs });
                 return Ok(Some(false));
             }
             Self::Done(tx) => {
@@ -639,44 +673,47 @@ impl TransactionDecoderState {
 }
 
 #[cfg(feature = "alloc")]
-fn next_state_after_inputs(
+fn next_state_after_inputs<O: DecodeOutput>(
     version: Version,
     attempt: Attempt,
     inputs: Vec<TxIn>,
-) -> TransactionDecoderState {
+) -> TransactionDecoderState<O> {
     use TransactionDecoderState as State;
 
     if Attempt::First == attempt && inputs.is_empty() {
         State::SegwitFlag(version)
     } else {
         let is_segwit = if Attempt::First == attempt { IsSegwit::No } else { IsSegwit::Yes };
-        State::Outputs(version, inputs, is_segwit, VecDecoder::<TxOut>::new())
+        State::Outputs(version, inputs, is_segwit, VecDecoder::<O>::new())
     }
 }
 
 #[cfg(feature = "alloc")]
-fn next_state_after_outputs(
+fn next_state_after_outputs<O: DecodeOutput>(
     version: Version,
     inputs: Vec<TxIn>,
     is_segwit: IsSegwit,
-    outputs: Vec<TxOut>,
-) -> TransactionDecoderState {
+    outputs: Vec<O>,
+) -> Result<TransactionDecoderState<O>, TransactionDecoderError> {
     use TransactionDecoderState as State;
 
-    if is_segwit == IsSegwit::Yes && !inputs.is_empty() {
+    if O::PARENT_PROOF && is_segwit == IsSegwit::Yes && inputs.is_empty() {
+        return Err(TransactionDecoderError(TransactionDecoderErrorInner::NoWitnesses));
+    }
+    Ok(if is_segwit == IsSegwit::Yes && !inputs.is_empty() {
         State::Witnesses(version, inputs, outputs, Iteration(0), WitnessDecoder::new())
     } else {
         State::LockTime(version, inputs, outputs, LockTimeDecoder::new())
-    }
+    })
 }
 
 #[cfg(feature = "alloc")]
-fn next_state_after_witness(
+fn next_state_after_witness<O: DecodeOutput>(
     version: Version,
     inputs: Vec<TxIn>,
-    outputs: Vec<TxOut>,
+    outputs: Vec<O>,
     iteration: usize,
-) -> Result<TransactionDecoderState, TransactionDecoderError> {
+) -> Result<TransactionDecoderState<O>, TransactionDecoderError> {
     use TransactionDecoderError as E;
     use TransactionDecoderErrorInner as Inner;
     use TransactionDecoderState as State;
@@ -860,9 +897,33 @@ impl encoding::Decodable for Transaction {
     }
 }
 
+#[cfg(feature = "alloc")]
+struct TransactionParts<O> {
+    version: Version,
+    lock_time: absolute::LockTime,
+    inputs: Vec<TxIn>,
+    outputs: Vec<O>,
+}
+
+#[cfg(feature = "alloc")]
+trait DecodeOutput: encoding::Decodable {
+    const PARENT_PROOF: bool;
+    fn decode_error(
+        error: VecDecoderError<<Self::Decoder as encoding::Decoder>::Error>,
+    ) -> TransactionDecoderError;
+}
+
+#[cfg(feature = "alloc")]
+impl DecodeOutput for TxOut {
+    const PARENT_PROOF: bool = false;
+    fn decode_error(error: VecDecoderError<TxOutDecoderError>) -> TransactionDecoderError {
+        TransactionDecoderError(TransactionDecoderErrorInner::Outputs(error))
+    }
+}
+
 /// The state of the transiting decoder.
 #[cfg(feature = "alloc")]
-enum TransactionDecoderState {
+enum TransactionDecoderState<O: encoding::Decodable> {
     /// Decoding the transaction version.
     Version(VersionDecoder),
     /// Decoding the transaction inputs.
@@ -870,13 +931,13 @@ enum TransactionDecoderState {
     /// Decoding the segwit flag.
     SegwitFlag(Version),
     /// Decoding the transaction outputs.
-    Outputs(Version, Vec<TxIn>, IsSegwit, VecDecoder<TxOut>),
+    Outputs(Version, Vec<TxIn>, IsSegwit, VecDecoder<O>),
     /// Decoding the segwit transaction witnesses.
-    Witnesses(Version, Vec<TxIn>, Vec<TxOut>, Iteration, WitnessDecoder),
+    Witnesses(Version, Vec<TxIn>, Vec<O>, Iteration, WitnessDecoder),
     /// Decoding the transaction lock time.
-    LockTime(Version, Vec<TxIn>, Vec<TxOut>, LockTimeDecoder),
+    LockTime(Version, Vec<TxIn>, Vec<O>, LockTimeDecoder),
     /// Done decoding the [`Transaction`].
-    Done(Transaction),
+    Done(TransactionParts<O>),
     /// When `end()`ing a sub-decoder, encountered an error which prevented us
     /// from constructing the next sub-decoder.
     Errored,
@@ -907,7 +968,7 @@ enum IsSegwit {
 #[derive(Debug, Copy, Clone, PartialEq, Eq)]
 struct Iteration(usize);
 
-/// An error consensus decoding a `Transaction`.
+/// An error decoding transaction wire data or validating an ordinary transaction.
 #[cfg(feature = "alloc")]
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct TransactionDecoderError(TransactionDecoderErrorInner);
@@ -923,6 +984,8 @@ enum TransactionDecoderErrorInner {
     Inputs(VecDecoderError<TxInDecoderError>),
     /// Error while decoding the `outputs`.
     Outputs(VecDecoderError<TxOutDecoderError>),
+    /// Error decoding a parent-proof output.
+    ParentOutputs(VecDecoderError<AuxPowTxOutDecoderError>),
     /// Error while decoding one of the witnesses.
     Witness(WitnessDecoderError),
     /// Non-empty Segwit transaction with no witnesses.
@@ -998,6 +1061,7 @@ impl fmt::Display for TransactionDecoderError {
             }
             E::Inputs(ref e) => write_err!(f, "transaction decoder error"; e),
             E::Outputs(ref e) => write_err!(f, "transaction decoder error"; e),
+            E::ParentOutputs(ref e) => write_err!(f, "parent transaction decoder error"; e),
             E::Witness(ref e) => write_err!(f, "transaction decoder error"; e),
             E::NoWitnesses => write!(f, "non-empty Segwit transaction with no witnesses"),
             E::Oversize { stripped_weight } => write!(
@@ -1040,6 +1104,7 @@ impl std::error::Error for TransactionDecoderError {
             E::UnsupportedSegwitFlag(_) => None,
             E::Inputs(ref e) => Some(e),
             E::Outputs(ref e) => Some(e),
+            E::ParentOutputs(ref e) => Some(e),
             E::Witness(ref e) => Some(e),
             E::NoWitnesses => None,
             E::Oversize { .. } => None,
@@ -3070,7 +3135,14 @@ mod tests {
             outputs: vec![TxOut { amount: Amount::ONE_SAT, script_pubkey: ScriptPubKeyBuf::new() }],
         };
 
-        let decoder = TransactionDecoder { state: S::Done(tx) };
+        let decoder = TransactionDecoder {
+            state: S::Done(TransactionParts {
+                version: tx.version,
+                lock_time: tx.lock_time,
+                inputs: tx.inputs,
+                outputs: tx.outputs,
+            }),
+        };
         let err = decoder.end().unwrap_err();
         assert!(matches!(err.0, TransactionDecoderErrorInner::NullPrevoutInNonCoinbase(1)));
     }
@@ -3265,7 +3337,14 @@ mod tests {
             inputs: vec![TxIn::EMPTY_COINBASE],
             outputs: vec![TxOut { amount: Amount::ONE_SAT, script_pubkey: ScriptPubKeyBuf::new() }],
         };
-        let decoder = TransactionDecoder { state: S::Done(tx) };
+        let decoder = TransactionDecoder {
+            state: S::Done(TransactionParts {
+                version: tx.version,
+                lock_time: tx.lock_time,
+                inputs: tx.inputs,
+                outputs: tx.outputs,
+            }),
+        };
         // Done/Errored: no more bytes needed.
         assert_eq!(decoder.read_limit(), 0);
 

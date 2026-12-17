@@ -1,6 +1,6 @@
 [package]
 name = "tidecoin-p2p-messages"
-version = "0.2.0"
+version = "0.3.0"
 authors = ["Tidecoin Foundation <falcon1024@protonmail.com>"]
 license = "CC0-1.0"
 repository = "https://github.com/tidecoin/rust-tidecoin"
@@ -21,14 +21,14 @@ serde = ["dep:serde", "hashes/serde", "primitives/serde"]
 
 [dependencies]
 chacha20-poly1305 = { package = "tidecoin-chacha20-poly1305", path = "../chacha20_poly1305", version = "0.1.3", default-features = false, features = ["alloc"] }
-encoding = { package = "tidecoin-consensus-encoding", version = "0.1.1", path = "../consensus_encoding", default-features = false, features = ["alloc"] }
-hashes = { package = "tidecoin_hashes", version = "0.21.0", path = "../hashes", default-features = false, features = ["hex"] }
+encoding = { package = "tidecoin-consensus-encoding", version = "0.1.2", path = "../consensus_encoding", default-features = false, features = ["alloc"] }
+hashes = { package = "tidecoin_hashes", version = "0.21.1", path = "../hashes", default-features = false, features = ["hex"] }
 network = { package = "tidecoin-network-kind", path = "../network", version = "0.1.1", default-features = false }
-primitives = { package = "tidecoin-primitives", path = "../primitives", version = "0.103.0", default-features = false, features = ["alloc", "hex"] }
+primitives = { package = "tidecoin-primitives", path = "../primitives", version = "0.104.0", default-features = false, features = ["alloc", "hex"] }
 hex-stable = { package = "hex-conservative", version = "1.0.0", default-features = false, features = ["alloc"] }
 internals = { package = "tidecoin-internals", path = "../internals", version = "0.5.1", default-features = false, features = ["hex"] }
-io = { package = "tidecoin-io", version = "0.6.0", path = "../io", default-features = false }
-units = { package = "tidecoin-units", path = "../units", version = "0.3.1", default-features = false }
+io = { package = "tidecoin-io", version = "0.6.1", path = "../io", default-features = false }
+units = { package = "tidecoin-units", path = "../units", version = "0.3.2", default-features = false }
 zeroize = { version = "1.8", default-features = false }
 
 arbitrary = { version = "1.4.1", optional = true }

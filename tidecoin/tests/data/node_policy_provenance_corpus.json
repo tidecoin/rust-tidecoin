@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "source_node_commit": "aa8248c386e4bbc82fc7012d60d6f7b0927cffbf",
+  "source_node_commit": "e4d42b37913c7cfc89e507130724e90dff466328",
   "source_files": {
     "consensus_h": {
       "path": "src/consensus/consensus.h",

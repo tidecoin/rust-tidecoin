@@ -1,0 +1,3059 @@
+{
+  "cases": [
+    {
+      "input_sha256": "b2153b0688a40b25d205d33f5132cd34ac756a58b0375c69858c9242c3cc5fa2",
+      "name": "empty",
+      "node": {
+        "base_size": 81,
+        "commitment_index": -1,
+        "legacy_sigops": 0,
+        "max_sigop_cost": 80000,
+        "max_weight": 6000000,
+        "mutated": false,
+        "root": "0000000000000000000000000000000000000000000000000000000000000000",
+        "sanity": {
+          "mutated": false,
+          "reason": "bad-blk-length",
+          "result": 1,
+          "valid": false
+        },
+        "total_size": 81,
+        "weight": 324,
+        "witness_root": "0000000000000000000000000000000000000000000000000000000000000000"
+      }
+    },
+    {
+      "input_sha256": "43d1eb138c1a3cc22792888f394f482fc1995ef785b63037d660be0099462ce6",
+      "name": "empty-wrong-root",
+      "node": {
+        "base_size": 81,
+        "commitment_index": -1,
+        "legacy_sigops": 0,
+        "max_sigop_cost": 80000,
+        "max_weight": 6000000,
+        "mutated": false,
+        "root": "0000000000000000000000000000000000000000000000000000000000000000",
+        "sanity": {
+          "mutated": true,
+          "reason": "bad-txnmrklroot",
+          "result": 4,
+          "valid": false
+        },
+        "total_size": 81,
+        "weight": 324,
+        "witness_root": "0000000000000000000000000000000000000000000000000000000000000000"
+      }
+    },
+    {
+      "input_sha256": "b42e9118240d8c90a43bb83c75d739526fcac308cfa052872c94c93f5ed1af69",
+      "name": "count-1",
+      "node": {
+        "base_size": 144,
+        "commitment_index": -1,
+        "legacy_sigops": 0,
+        "max_sigop_cost": 80000,
+        "max_weight": 6000000,
+        "mutated": false,
+        "root": "d4e7782ab3dbf62e3544ab6f80a25233ab0fe121a478b17edebb0860b9219c69",
+        "sanity": {
+          "mutated": false,
+          "reason": "",
+          "result": 0,
+          "valid": true
+        },
+        "total_size": 144,
+        "weight": 576,
+        "witness_active": {
+          "mutated": false,
+          "reason": "",
+          "result": 0,
+          "valid": true
+        },
+        "witness_inactive": {
+          "mutated": false,
+          "reason": "",
+          "result": 0,
+          "valid": true
+        },
+        "witness_root": "0000000000000000000000000000000000000000000000000000000000000000"
+      }
+    },
+    {
+      "input_sha256": "9b1d07a355f44ad4aa62dfcc7619212f3176ad1d966d3da6856153f53265f83e",
+      "name": "count-2",
+      "node": {
+        "base_size": 207,
+        "commitment_index": -1,
+        "legacy_sigops": 0,
+        "max_sigop_cost": 80000,
+        "max_weight": 6000000,
+        "mutated": false,
+        "root": "ad54d944585bfde8aa3e72a3d74b377fc269e88ab60631be2fa0039422a4ce18",
+        "sanity": {
+          "mutated": false,
+          "reason": "",
+          "result": 0,
+          "valid": true
+        },
+        "total_size": 207,
+        "weight": 828,
+        "witness_active": {
+          "mutated": false,
+          "reason": "",
+          "result": 0,
+          "valid": true
+        },
+        "witness_inactive": {
+          "mutated": false,
+          "reason": "",
+          "result": 0,
+          "valid": true
+        },
+        "witness_root": "4c9d20c93b79ec05acb64b0194cc01668172fbc618f81bf7b58d8bd3f55bc36d"
+      }
+    },
+    {
+      "input_sha256": "457e6197a9043dea57bbae3a792ad44eec7214660b260b95637e7a6099ee0c00",
+      "name": "count-3",
+      "node": {
+        "base_size": 270,
+        "commitment_index": -1,
+        "legacy_sigops": 0,
+        "max_sigop_cost": 80000,
+        "max_weight": 6000000,
+        "mutated": false,
+        "root": "077f2b047093efab8a7df036e99360c3fcc21abc7d579035e79f570134dc7094",
+        "sanity": {
+          "mutated": false,
+          "reason": "",
+          "result": 0,
+          "valid": true
+        },
+        "total_size": 270,
+        "weight": 1080,
+        "witness_active": {
+          "mutated": false,
+          "reason": "",
+          "result": 0,
+          "valid": true
+        },
+        "witness_inactive": {
+          "mutated": false,
+          "reason": "",
+          "result": 0,
+          "valid": true
+        },
+        "witness_root": "a6b44f91fe067888039792b86a62a00ee6f1f3a4caa91e47660c526ea2103d25"
+      }
+    },
+    {
+      "input_sha256": "127c3e7a50166c17ef82c4fd4a463c942261afdbcada7876bc2e60a93d9b2b94",
+      "name": "count-7",
+      "node": {
+        "base_size": 522,
+        "commitment_index": -1,
+        "legacy_sigops": 0,
+        "max_sigop_cost": 80000,
+        "max_weight": 6000000,
+        "mutated": false,
+        "root": "3fb72d5c2eb1959fe5771918f619a08bb52f253041e7f158d1de3da32da0392c",
+        "sanity": {
+          "mutated": false,
+          "reason": "",
+          "result": 0,
+          "valid": true
+        },
+        "total_size": 522,
+        "weight": 2088,
+        "witness_active": {
+          "mutated": false,
+          "reason": "",
+          "result": 0,
+          "valid": true
+        },
+        "witness_inactive": {
+          "mutated": false,
+          "reason": "",
+          "result": 0,
+          "valid": true
+        },
+        "witness_root": "268d52b31b415a0f9fa550f6c79a242a3edb209f29770acf424affbf1cbcbfa1"
+      }
+    },
+    {
+      "input_sha256": "dc21b9c45370856b3f69403542e85bb0eb2089ad9c976de4762bd8aeb24dbff8",
+      "name": "count-8",
+      "node": {
+        "base_size": 585,
+        "commitment_index": -1,
+        "legacy_sigops": 0,
+        "max_sigop_cost": 80000,
+        "max_weight": 6000000,
+        "mutated": false,
+        "root": "8d33958437e99d6c39ad66363d9cbdf60b4e18a67ce237772117f81bd1376e35",
+        "sanity": {
+          "mutated": false,
+          "reason": "",
+          "result": 0,
+          "valid": true
+        },
+        "total_size": 585,
+        "weight": 2340,
+        "witness_active": {
+          "mutated": false,
+          "reason": "",
+          "result": 0,
+          "valid": true
+        },
+        "witness_inactive": {
+          "mutated": false,
+          "reason": "",
+          "result": 0,
+          "valid": true
+        },
+        "witness_root": "8cdec33aca04b27e7d0cebb62cd697e033630bae28e99bc4fb755dc4d982adb9"
+      }
+    },
+    {
+      "input_sha256": "c995824cc233de36792c9a4d780ccc790bdf632408f7d3f791e3580b317ca225",
+      "name": "count-9",
+      "node": {
+        "base_size": 648,
+        "commitment_index": -1,
+        "legacy_sigops": 0,
+        "max_sigop_cost": 80000,
+        "max_weight": 6000000,
+        "mutated": false,
+        "root": "efd2941d7e16242aa575efd15fb8f978798c452a08d44c3f3952778ce685bfd9",
+        "sanity": {
+          "mutated": false,
+          "reason": "",
+          "result": 0,
+          "valid": true
+        },
+        "total_size": 648,
+        "weight": 2592,
+        "witness_active": {
+          "mutated": false,
+          "reason": "",
+          "result": 0,
+          "valid": true
+        },
+        "witness_inactive": {
+          "mutated": false,
+          "reason": "",
+          "result": 0,
+          "valid": true
+        },
+        "witness_root": "c089d21979a747ad561d659b5cf8230288f663e7f0ab8ba59cc47755dadb930c"
+      }
+    },
+    {
+      "input_sha256": "8047e75ad3cc80e1834dc672ae3a0fd22c0a27cf3a67128a5b0657e6b224ae11",
+      "name": "count-252",
+      "node": {
+        "base_size": 15957,
+        "commitment_index": -1,
+        "legacy_sigops": 0,
+        "max_sigop_cost": 80000,
+        "max_weight": 6000000,
+        "mutated": false,
+        "root": "14e703875eff06ae1094c43f23604e1f8e30370ae9f377cd354d4ec1c7104872",
+        "sanity": {
+          "mutated": false,
+          "reason": "",
+          "result": 0,
+          "valid": true
+        },
+        "total_size": 15957,
+        "weight": 63828,
+        "witness_active": {
+          "mutated": false,
+          "reason": "",
+          "result": 0,
+          "valid": true
+        },
+        "witness_inactive": {
+          "mutated": false,
+          "reason": "",
+          "result": 0,
+          "valid": true
+        },
+        "witness_root": "26e687a284ed535ed350b66864396929e0d8b3fa08fe11fe8a608881ed96dc74"
+      }
+    },
+    {
+      "input_sha256": "cfb80d4cad49cf10feaded35f5e300eb807b3c1bfd5388535987ed0320d86923",
+      "name": "count-253",
+      "node": {
+        "base_size": 16022,
+        "commitment_index": -1,
+        "legacy_sigops": 0,
+        "max_sigop_cost": 80000,
+        "max_weight": 6000000,
+        "mutated": false,
+        "root": "2b5597111a396db8fab75500f0864ea366ece6a8707c7a6179f40e925cb7e900",
+        "sanity": {
+          "mutated": false,
+          "reason": "",
+          "result": 0,
+          "valid": true
+        },
+        "total_size": 16022,
+        "weight": 64088,
+        "witness_active": {
+          "mutated": false,
+          "reason": "",
+          "result": 0,
+          "valid": true
+        },
+        "witness_inactive": {
+          "mutated": false,
+          "reason": "",
+          "result": 0,
+          "valid": true
+        },
+        "witness_root": "7246c6062d7e9611a9ce73666dfb3d8ca8886068e2db57e921b02283436fd089"
+      }
+    },
+    {
+      "input_sha256": "91c1166e2b9ed6939d4fcd23a8803fd63b8d0ce99ba726f5bc4db8371d01f52b",
+      "name": "wrong-root",
+      "node": {
+        "base_size": 270,
+        "commitment_index": -1,
+        "legacy_sigops": 0,
+        "max_sigop_cost": 80000,
+        "max_weight": 6000000,
+        "mutated": false,
+        "root": "077f2b047093efab8a7df036e99360c3fcc21abc7d579035e79f570134dc7094",
+        "sanity": {
+          "mutated": true,
+          "reason": "bad-txnmrklroot",
+          "result": 4,
+          "valid": false
+        },
+        "total_size": 270,
+        "weight": 1080,
+        "witness_active": {
+          "mutated": false,
+          "reason": "",
+          "result": 0,
+          "valid": true
+        },
+        "witness_inactive": {
+          "mutated": false,
+          "reason": "",
+          "result": 0,
+          "valid": true
+        },
+        "witness_root": "a6b44f91fe067888039792b86a62a00ee6f1f3a4caa91e47660c526ea2103d25"
+      }
+    },
+    {
+      "input_sha256": "601b4a4e96402b8a874779a1efd10f24145dd6b93ce31d51fd2f7e47ec9f6193",
+      "name": "missing-coinbase",
+      "node": {
+        "base_size": 144,
+        "commitment_index": -1,
+        "legacy_sigops": 0,
+        "max_sigop_cost": 80000,
+        "max_weight": 6000000,
+        "mutated": false,
+        "root": "dd0d90d30d2132f67fe9999ad4240160c3e6bc5ef44dae3a9ad4ac97efa0a552",
+        "sanity": {
+          "mutated": false,
+          "reason": "bad-cb-missing",
+          "result": 1,
+          "valid": false
+        },
+        "total_size": 144,
+        "weight": 576,
+        "witness_active": {
+          "mutated": false,
+          "reason": "",
+          "result": 0,
+          "valid": true
+        },
+        "witness_inactive": {
+          "mutated": false,
+          "reason": "",
+          "result": 0,
+          "valid": true
+        },
+        "witness_root": "0000000000000000000000000000000000000000000000000000000000000000"
+      }
+    },
+    {
+      "input_sha256": "cbb316b4d1fe6b90c07345d6ebc5eb9853bda5a3be3a0fff696ad55212f63c95",
+      "name": "missing-coinbase-wrong-root",
+      "node": {
+        "base_size": 144,
+        "commitment_index": -1,
+        "legacy_sigops": 0,
+        "max_sigop_cost": 80000,
+        "max_weight": 6000000,
+        "mutated": false,
+        "root": "dd0d90d30d2132f67fe9999ad4240160c3e6bc5ef44dae3a9ad4ac97efa0a552",
+        "sanity": {
+          "mutated": true,
+          "reason": "bad-txnmrklroot",
+          "result": 4,
+          "valid": false
+        },
+        "total_size": 144,
+        "weight": 576,
+        "witness_active": {
+          "mutated": false,
+          "reason": "",
+          "result": 0,
+          "valid": true
+        },
+        "witness_inactive": {
+          "mutated": false,
+          "reason": "",
+          "result": 0,
+          "valid": true
+        },
+        "witness_root": "0000000000000000000000000000000000000000000000000000000000000000"
+      }
+    },
+    {
+      "input_sha256": "a8c18fa1a5d1f7a9a3855845baf8a30d48678d5d1a91a393a76ec51544c84bcc",
+      "name": "two-coinbases",
+      "node": {
+        "base_size": 207,
+        "commitment_index": -1,
+        "legacy_sigops": 0,
+        "max_sigop_cost": 80000,
+        "max_weight": 6000000,
+        "mutated": false,
+        "root": "e90c082260e4dcf1fc3b3cf8e5598fae7bc23b31c66475b9da34b62d64e6db89",
+        "sanity": {
+          "mutated": false,
+          "reason": "bad-cb-multiple",
+          "result": 1,
+          "valid": false
+        },
+        "total_size": 207,
+        "weight": 828,
+        "witness_active": {
+          "mutated": false,
+          "reason": "",
+          "result": 0,
+          "valid": true
+        },
+        "witness_inactive": {
+          "mutated": false,
+          "reason": "",
+          "result": 0,
+          "valid": true
+        },
+        "witness_root": "1303f223a3d4b928f2e6ce0b6a8336a419e2dc84c8d0b9dd872062d1b4722af3"
+      }
+    },
+    {
+      "input_sha256": "66fbbf842fccc98d33666a6bd2ff0d4172a952dfbe2ed9a4bddb8c7b27d1f77b",
+      "name": "two-coinbases-wrong-root",
+      "node": {
+        "base_size": 207,
+        "commitment_index": -1,
+        "legacy_sigops": 0,
+        "max_sigop_cost": 80000,
+        "max_weight": 6000000,
+        "mutated": false,
+        "root": "e90c082260e4dcf1fc3b3cf8e5598fae7bc23b31c66475b9da34b62d64e6db89",
+        "sanity": {
+          "mutated": true,
+          "reason": "bad-txnmrklroot",
+          "result": 4,
+          "valid": false
+        },
+        "total_size": 207,
+        "weight": 828,
+        "witness_active": {
+          "mutated": false,
+          "reason": "",
+          "result": 0,
+          "valid": true
+        },
+        "witness_inactive": {
+          "mutated": false,
+          "reason": "",
+          "result": 0,
+          "valid": true
+        },
+        "witness_root": "1303f223a3d4b928f2e6ce0b6a8336a419e2dc84c8d0b9dd872062d1b4722af3"
+      }
+    },
+    {
+      "input_sha256": "c1b65bfee4d9abef78796d71e484e4231ef0cc1adcac0afc1e30d80a7f20d54f",
+      "name": "duplicate-root",
+      "node": {
+        "base_size": 333,
+        "commitment_index": -1,
+        "legacy_sigops": 0,
+        "max_sigop_cost": 80000,
+        "max_weight": 6000000,
+        "mutated": true,
+        "root": "077f2b047093efab8a7df036e99360c3fcc21abc7d579035e79f570134dc7094",
+        "sanity": {
+          "mutated": true,
+          "reason": "bad-txns-duplicate",
+          "result": 4,
+          "valid": false
+        },
+        "total_size": 333,
+        "weight": 1332,
+        "witness_active": {
+          "mutated": false,
+          "reason": "",
+          "result": 0,
+          "valid": true
+        },
+        "witness_inactive": {
+          "mutated": false,
+          "reason": "",
+          "result": 0,
+          "valid": true
+        },
+        "witness_root": "a6b44f91fe067888039792b86a62a00ee6f1f3a4caa91e47660c526ea2103d25"
+      }
+    },
+    {
+      "input_sha256": "1446abe63f202c5248804831cde30db73fe4f84d21aed987ef16242825a0d792",
+      "name": "duplicate-wrong-root",
+      "node": {
+        "base_size": 333,
+        "commitment_index": -1,
+        "legacy_sigops": 0,
+        "max_sigop_cost": 80000,
+        "max_weight": 6000000,
+        "mutated": true,
+        "root": "077f2b047093efab8a7df036e99360c3fcc21abc7d579035e79f570134dc7094",
+        "sanity": {
+          "mutated": true,
+          "reason": "bad-txnmrklroot",
+          "result": 4,
+          "valid": false
+        },
+        "total_size": 333,
+        "weight": 1332,
+        "witness_active": {
+          "mutated": false,
+          "reason": "",
+          "result": 0,
+          "valid": true
+        },
+        "witness_inactive": {
+          "mutated": false,
+          "reason": "",
+          "result": 0,
+          "valid": true
+        },
+        "witness_root": "a6b44f91fe067888039792b86a62a00ee6f1f3a4caa91e47660c526ea2103d25"
+      }
+    },
+    {
+      "input_sha256": "9393892bba137c3bdadecb18545657f0ac82e4df6a3236d20e0de4e2eb0366a0",
+      "name": "duplicate-subtree-6",
+      "node": {
+        "base_size": 585,
+        "commitment_index": -1,
+        "legacy_sigops": 0,
+        "max_sigop_cost": 80000,
+        "max_weight": 6000000,
+        "mutated": true,
+        "root": "46ed0dd60498aea2c1ce991f8d19db034dfa9108c72f37bdd5f3a3c10147318e",
+        "sanity": {
+          "mutated": true,
+          "reason": "bad-txns-duplicate",
+          "result": 4,
+          "valid": false
+        },
+        "total_size": 585,
+        "weight": 2340,
+        "witness_active": {
+          "mutated": false,
+          "reason": "",
+          "result": 0,
+          "valid": true
+        },
+        "witness_inactive": {
+          "mutated": false,
+          "reason": "",
+          "result": 0,
+          "valid": true
+        },
+        "witness_root": "fe770adcfb74c6c615cc742dcdce5dbe7df78171995d6fd0114cff087ee45067"
+      }
+    },
+    {
+      "input_sha256": "10025e0505e4c2c27e71abfe44c1d5f0f549180f6edcea523ab527dc8a2d940f",
+      "name": "duplicate-subtree-12",
+      "node": {
+        "base_size": 1089,
+        "commitment_index": -1,
+        "legacy_sigops": 0,
+        "max_sigop_cost": 80000,
+        "max_weight": 6000000,
+        "mutated": true,
+        "root": "39e6dab0b02e688b5d1959ae4a1d2f874aefcdee8b6c2562cc2ed40f6ea01567",
+        "sanity": {
+          "mutated": true,
+          "reason": "bad-txns-duplicate",
+          "result": 4,
+          "valid": false
+        },
+        "total_size": 1089,
+        "weight": 4356,
+        "witness_active": {
+          "mutated": false,
+          "reason": "",
+          "result": 0,
+          "valid": true
+        },
+        "witness_inactive": {
+          "mutated": false,
+          "reason": "",
+          "result": 0,
+          "valid": true
+        },
+        "witness_root": "ae432ef126c1e9b2de67b1821e5546be7143c23dcb5fc898266e0113725b4c2b"
+      }
+    },
+    {
+      "input_sha256": "41f8de5919378468d517eb1d6648d7b0e9550f04edc214a1c5210e53d904075e",
+      "name": "three-coinbases",
+      "node": {
+        "base_size": 270,
+        "commitment_index": -1,
+        "legacy_sigops": 0,
+        "max_sigop_cost": 80000,
+        "max_weight": 6000000,
+        "mutated": true,
+        "root": "48332a2a2ef2d47f6f64a7e5df51a7dda63f6edad3f5a5d4ccb0f3dbe028e075",
+        "sanity": {
+          "mutated": true,
+          "reason": "bad-txnmrklroot",
+          "result": 4,
+          "valid": false
+        },
+        "total_size": 270,
+        "weight": 1080,
+        "witness_active": {
+          "mutated": false,
+          "reason": "",
+          "result": 0,
+          "valid": true
+        },
+        "witness_inactive": {
+          "mutated": false,
+          "reason": "",
+          "result": 0,
+          "valid": true
+        },
+        "witness_root": "7435f35e9c22014dcde3be1aaafd78cebb128ee73297af7cff4cfebd8ea58e74"
+      }
+    },
+    {
+      "input_sha256": "05c60cf8839d214eae5285d4427e6b5ab8d169ad811e8f5e55ab10aea6bae917",
+      "name": "duplicate-leading-3",
+      "node": {
+        "base_size": 270,
+        "commitment_index": -1,
+        "legacy_sigops": 0,
+        "max_sigop_cost": 80000,
+        "max_weight": 6000000,
+        "mutated": true,
+        "root": "9788f73ba82b805cd1b47c2fc71db734a9ba8d7d35bf5b2ce60523d130be8650",
+        "sanity": {
+          "mutated": true,
+          "reason": "bad-txnmrklroot",
+          "result": 4,
+          "valid": false
+        },
+        "total_size": 270,
+        "weight": 1080,
+        "witness_active": {
+          "mutated": false,
+          "reason": "",
+          "result": 0,
+          "valid": true
+        },
+        "witness_inactive": {
+          "mutated": false,
+          "reason": "",
+          "result": 0,
+          "valid": true
+        },
+        "witness_root": "4b376133c3c69fdf3d92be0382d8affb37d2ea332440fdf62cd2053b744cdd49"
+      }
+    },
+    {
+      "input_sha256": "7dc7aa0a075c225a89a5206dcb3a42e81466832bbb6e4909acb00da3c22582b7",
+      "name": "duplicate-leading-5",
+      "node": {
+        "base_size": 396,
+        "commitment_index": -1,
+        "legacy_sigops": 0,
+        "max_sigop_cost": 80000,
+        "max_weight": 6000000,
+        "mutated": true,
+        "root": "803edfc741b47fd0c15e55b6a94d14cb25a5132fe60f49187d0902013ff05315",
+        "sanity": {
+          "mutated": true,
+          "reason": "bad-txnmrklroot",
+          "result": 4,
+          "valid": false
+        },
+        "total_size": 396,
+        "weight": 1584,
+        "witness_active": {
+          "mutated": false,
+          "reason": "",
+          "result": 0,
+          "valid": true
+        },
+        "witness_inactive": {
+          "mutated": false,
+          "reason": "",
+          "result": 0,
+          "valid": true
+        },
+        "witness_root": "0c1eb9612dfa2ad611598206f629ca5877921c2111132292ba9954a53b7f132d"
+      }
+    },
+    {
+      "input_sha256": "2ea88fed9ad8be65c0b0b3bfe5279319429477c73810e2a213177f18201db3a7",
+      "name": "duplicate-leading-6",
+      "node": {
+        "base_size": 459,
+        "commitment_index": -1,
+        "legacy_sigops": 0,
+        "max_sigop_cost": 80000,
+        "max_weight": 6000000,
+        "mutated": true,
+        "root": "12a8f1cadd6742d05fbed0cb3a136e671be7365a919b27c1b6e38fec88dcddf9",
+        "sanity": {
+          "mutated": true,
+          "reason": "bad-txnmrklroot",
+          "result": 4,
+          "valid": false
+        },
+        "total_size": 459,
+        "weight": 1836,
+        "witness_active": {
+          "mutated": false,
+          "reason": "",
+          "result": 0,
+          "valid": true
+        },
+        "witness_inactive": {
+          "mutated": false,
+          "reason": "",
+          "result": 0,
+          "valid": true
+        },
+        "witness_root": "80c5091bdddc614145d8586480c8b0c41cf6d1d94167c0927d3afb0023314589"
+      }
+    },
+    {
+      "input_sha256": "f9321da2f6823c2b67d32a37a1a2f8c3a44311b8633146f313da28b161e9cc7f",
+      "name": "short-coinbase-script",
+      "node": {
+        "base_size": 143,
+        "commitment_index": -1,
+        "legacy_sigops": 0,
+        "max_sigop_cost": 80000,
+        "max_weight": 6000000,
+        "mutated": false,
+        "root": "3a546e79f86dd6a265450daf304cf2476eaaa8382c8f3bd20d62ce00322a9ab8",
+        "sanity": {
+          "mutated": false,
+          "reason": "bad-cb-length",
+          "result": 1,
+          "valid": false
+        },
+        "total_size": 143,
+        "weight": 572,
+        "witness_active": {
+          "mutated": false,
+          "reason": "",
+          "result": 0,
+          "valid": true
+        },
+        "witness_inactive": {
+          "mutated": false,
+          "reason": "",
+          "result": 0,
+          "valid": true
+        },
+        "witness_root": "0000000000000000000000000000000000000000000000000000000000000000"
+      }
+    },
+    {
+      "input_sha256": "45bb9a3b7f7f25b89f1bf154d72d6688efd76e201c19a13834da2f9de9df1686",
+      "name": "no-outputs",
+      "node": {
+        "base_size": 197,
+        "commitment_index": -1,
+        "legacy_sigops": 0,
+        "max_sigop_cost": 80000,
+        "max_weight": 6000000,
+        "mutated": false,
+        "root": "b0d50ebd02c213bd214058e6fcfe761afab3b91c2f428b66a7686a302c69b69e",
+        "sanity": {
+          "mutated": false,
+          "reason": "bad-txns-vout-empty",
+          "result": 1,
+          "valid": false
+        },
+        "total_size": 197,
+        "weight": 788,
+        "witness_active": {
+          "mutated": false,
+          "reason": "",
+          "result": 0,
+          "valid": true
+        },
+        "witness_inactive": {
+          "mutated": false,
+          "reason": "",
+          "result": 0,
+          "valid": true
+        },
+        "witness_root": "4c0107d0bf27f93161170e8fbe1b3e9ce72f70fa963bd1320a60fb070b29b444"
+      }
+    },
+    {
+      "input_sha256": "328db9da7c9bd717401dfda0ff96204e6aeb6773354736fff765857b5c8335e1",
+      "name": "duplicate-input",
+      "node": {
+        "base_size": 250,
+        "commitment_index": -1,
+        "legacy_sigops": 0,
+        "max_sigop_cost": 80000,
+        "max_weight": 6000000,
+        "mutated": false,
+        "root": "01b580c50f430c7203b9c1b1bed5545de462e4ab5aa6c983631ed0bf5c24a9d3",
+        "sanity": {
+          "mutated": false,
+          "reason": "bad-txns-inputs-duplicate",
+          "result": 1,
+          "valid": false
+        },
+        "total_size": 250,
+        "weight": 1000,
+        "witness_active": {
+          "mutated": false,
+          "reason": "",
+          "result": 0,
+          "valid": true
+        },
+        "witness_inactive": {
+          "mutated": false,
+          "reason": "",
+          "result": 0,
+          "valid": true
+        },
+        "witness_root": "763b9a580f459099b82afa21d8575b047eedf866d22864d813c378476fba4faf"
+      }
+    },
+    {
+      "input_sha256": "2ffe16c637c00e1c818ba56a29153d55054df4cbc5ae39ec7ffaaea4354c6cdd",
+      "name": "base-1499999",
+      "node": {
+        "base_size": 1499999,
+        "commitment_index": -1,
+        "legacy_sigops": 0,
+        "max_sigop_cost": 80000,
+        "max_weight": 6000000,
+        "mutated": false,
+        "root": "dd4a573b348e67e89d93471f7969c9a35bac83ce2ac55920148439f0993c91a9",
+        "sanity": {
+          "mutated": false,
+          "reason": "",
+          "result": 0,
+          "valid": true
+        },
+        "total_size": 1499999,
+        "weight": 5999996,
+        "witness_active": {
+          "mutated": false,
+          "reason": "",
+          "result": 0,
+          "valid": true
+        },
+        "witness_inactive": {
+          "mutated": false,
+          "reason": "",
+          "result": 0,
+          "valid": true
+        },
+        "witness_root": "a221616443ffd18ff8b0862d2fa5c15c6642f08d5a221044e869b46010daf4b8"
+      }
+    },
+    {
+      "input_sha256": "9085d082553eea1fb87db00c7c39ea13c341093d2fa239e368958d2cc15fa604",
+      "name": "base-1500000",
+      "node": {
+        "base_size": 1500000,
+        "commitment_index": -1,
+        "legacy_sigops": 0,
+        "max_sigop_cost": 80000,
+        "max_weight": 6000000,
+        "mutated": false,
+        "root": "61e17af257d838e8bb8ed3a1dece778b07a7947b861e780e65d3bceaca3cea46",
+        "sanity": {
+          "mutated": false,
+          "reason": "",
+          "result": 0,
+          "valid": true
+        },
+        "total_size": 1500000,
+        "weight": 6000000,
+        "witness_active": {
+          "mutated": false,
+          "reason": "",
+          "result": 0,
+          "valid": true
+        },
+        "witness_inactive": {
+          "mutated": false,
+          "reason": "",
+          "result": 0,
+          "valid": true
+        },
+        "witness_root": "c13dc995f3964883c68b601566b536b46d3692492041dcf3afba185b3cda9d26"
+      }
+    },
+    {
+      "input_sha256": "3fdd510d7b6a89f64057b4808a66379b933a49d4088fdc8be60628a9a14d14a1",
+      "name": "base-1500001",
+      "node": {
+        "base_size": 1500001,
+        "commitment_index": -1,
+        "legacy_sigops": 0,
+        "max_sigop_cost": 80000,
+        "max_weight": 6000000,
+        "mutated": false,
+        "root": "1393a1ead30e2e12be044a437a36ddcc7ec944ea32863394595382673b2b2ad6",
+        "sanity": {
+          "mutated": false,
+          "reason": "bad-blk-length",
+          "result": 1,
+          "valid": false
+        },
+        "total_size": 1500001,
+        "weight": 6000004,
+        "witness_active": {
+          "mutated": false,
+          "reason": "",
+          "result": 0,
+          "valid": true
+        },
+        "witness_inactive": {
+          "mutated": false,
+          "reason": "",
+          "result": 0,
+          "valid": true
+        },
+        "witness_root": "25264f70b07c4b9fe0f99233ba4cbb4c83f648f75b6b3cf1f9e43081779033f7"
+      }
+    },
+    {
+      "input_sha256": "c12520b37b4c8d5cf8a3be9b49485cd7e9f271e7fb0a1a1e0df1b42b7cf7736c",
+      "name": "oversize-wrong-root",
+      "node": {
+        "base_size": 1500001,
+        "commitment_index": -1,
+        "legacy_sigops": 0,
+        "max_sigop_cost": 80000,
+        "max_weight": 6000000,
+        "mutated": false,
+        "root": "1393a1ead30e2e12be044a437a36ddcc7ec944ea32863394595382673b2b2ad6",
+        "sanity": {
+          "mutated": true,
+          "reason": "bad-txnmrklroot",
+          "result": 4,
+          "valid": false
+        },
+        "total_size": 1500001,
+        "weight": 6000004,
+        "witness_active": {
+          "mutated": false,
+          "reason": "",
+          "result": 0,
+          "valid": true
+        },
+        "witness_inactive": {
+          "mutated": false,
+          "reason": "",
+          "result": 0,
+          "valid": true
+        },
+        "witness_root": "25264f70b07c4b9fe0f99233ba4cbb4c83f648f75b6b3cf1f9e43081779033f7"
+      }
+    },
+    {
+      "input_sha256": "6945918a74b683b0b70a8aafd4e9ec5ff64b8a20a004db398e1071d3ee3590a6",
+      "name": "sigops-19999",
+      "node": {
+        "base_size": 20270,
+        "commitment_index": -1,
+        "legacy_sigops": 19999,
+        "max_sigop_cost": 80000,
+        "max_weight": 6000000,
+        "mutated": false,
+        "root": "2b2a6cbc527565b8175054af397a5720cc58af9b50b1a36a682c76859c62b1d7",
+        "sanity": {
+          "mutated": false,
+          "reason": "",
+          "result": 0,
+          "valid": true
+        },
+        "total_size": 20270,
+        "weight": 81080,
+        "witness_active": {
+          "mutated": false,
+          "reason": "",
+          "result": 0,
+          "valid": true
+        },
+        "witness_inactive": {
+          "mutated": false,
+          "reason": "",
+          "result": 0,
+          "valid": true
+        },
+        "witness_root": "a1445666497fd2187a0727bce5bfc2413bbedc63bdbb761fe8bb6a6863d17f7c"
+      }
+    },
+    {
+      "input_sha256": "975c6463896dd27786d1f19b2e0a085f187dd8584fdcf9c391a7b0bdc8477079",
+      "name": "sigops-20000",
+      "node": {
+        "base_size": 20271,
+        "commitment_index": -1,
+        "legacy_sigops": 20000,
+        "max_sigop_cost": 80000,
+        "max_weight": 6000000,
+        "mutated": false,
+        "root": "3243030f8ec1fef2e92c025a10e18aed746615c240c48f9b7e16c1facdab9d7e",
+        "sanity": {
+          "mutated": false,
+          "reason": "",
+          "result": 0,
+          "valid": true
+        },
+        "total_size": 20271,
+        "weight": 81084,
+        "witness_active": {
+          "mutated": false,
+          "reason": "",
+          "result": 0,
+          "valid": true
+        },
+        "witness_inactive": {
+          "mutated": false,
+          "reason": "",
+          "result": 0,
+          "valid": true
+        },
+        "witness_root": "e7e88111f74050f01410cde447bdc54dafe1b5e97df9b1a309491453475f0f1c"
+      }
+    },
+    {
+      "input_sha256": "54b8c7dff3a0039b89a4a8266d2f6d4e9a905291fd4975643fbb921fa040be63",
+      "name": "sigops-20001",
+      "node": {
+        "base_size": 20272,
+        "commitment_index": -1,
+        "legacy_sigops": 20001,
+        "max_sigop_cost": 80000,
+        "max_weight": 6000000,
+        "mutated": false,
+        "root": "c3d7a7b66b74ae61c27523a59da3cb2c78b7f2d7f4e9596c10dfb97659cfabe3",
+        "sanity": {
+          "mutated": false,
+          "reason": "bad-blk-sigops",
+          "result": 1,
+          "valid": false
+        },
+        "total_size": 20272,
+        "weight": 81088,
+        "witness_active": {
+          "mutated": false,
+          "reason": "",
+          "result": 0,
+          "valid": true
+        },
+        "witness_inactive": {
+          "mutated": false,
+          "reason": "",
+          "result": 0,
+          "valid": true
+        },
+        "witness_root": "a433759e95c425a573a9711942927c30919b7294973156ea21fe45f480b1f9b1"
+      }
+    },
+    {
+      "input_sha256": "511bfb4f4c19123ae71b86da41258d21c3e1a206b7e5830d9fdf35af24a99a64",
+      "name": "sigops-push-and-multisig",
+      "node": {
+        "base_size": 215,
+        "commitment_index": -1,
+        "legacy_sigops": 40,
+        "max_sigop_cost": 80000,
+        "max_weight": 6000000,
+        "mutated": false,
+        "root": "9d3340d808eee7ef027698dfae5f59640b7c03e85fdbf69d3b5a6b6aa4f4c439",
+        "sanity": {
+          "mutated": false,
+          "reason": "",
+          "result": 0,
+          "valid": true
+        },
+        "total_size": 215,
+        "weight": 860,
+        "witness_active": {
+          "mutated": false,
+          "reason": "",
+          "result": 0,
+          "valid": true
+        },
+        "witness_inactive": {
+          "mutated": false,
+          "reason": "",
+          "result": 0,
+          "valid": true
+        },
+        "witness_root": "b384c9d88327b87887a7a6bd5b088965852f0f9dee80df917d46d97d0d274b1e"
+      }
+    },
+    {
+      "input_sha256": "d5e711f353cb958a4017463c63dd6a6a1b525b57a3e8458e26f13d4c730a2768",
+      "name": "witness-valid",
+      "node": {
+        "base_size": 254,
+        "commitment_index": 1,
+        "legacy_sigops": 0,
+        "max_sigop_cost": 80000,
+        "max_weight": 6000000,
+        "mutated": false,
+        "root": "e063ad4b82469a2706fb7748e9299a670c31534c3ab052880cfb9c7dba3b104e",
+        "sanity": {
+          "mutated": false,
+          "reason": "",
+          "result": 0,
+          "valid": true
+        },
+        "total_size": 295,
+        "weight": 1057,
+        "witness_active": {
+          "mutated": false,
+          "reason": "",
+          "result": 0,
+          "valid": true
+        },
+        "witness_inactive": {
+          "mutated": true,
+          "reason": "unexpected-witness",
+          "result": 4,
+          "valid": false
+        },
+        "witness_root": "787700462f7d4c8618ac8173ca763dee914c0783ab02ec16b75a719e020beb49"
+      }
+    },
+    {
+      "input_sha256": "b68af4fbbdee0ef88c56525c2e2007ba5af86e0b8b1e3fd32e3e741e6f453e61",
+      "name": "nonce-0",
+      "node": {
+        "base_size": 254,
+        "commitment_index": 1,
+        "legacy_sigops": 0,
+        "max_sigop_cost": 80000,
+        "max_weight": 6000000,
+        "mutated": false,
+        "root": "e063ad4b82469a2706fb7748e9299a670c31534c3ab052880cfb9c7dba3b104e",
+        "sanity": {
+          "mutated": false,
+          "reason": "",
+          "result": 0,
+          "valid": true
+        },
+        "total_size": 263,
+        "weight": 1025,
+        "witness_active": {
+          "mutated": true,
+          "reason": "bad-witness-nonce-size",
+          "result": 4,
+          "valid": false
+        },
+        "witness_inactive": {
+          "mutated": true,
+          "reason": "unexpected-witness",
+          "result": 4,
+          "valid": false
+        },
+        "witness_root": "787700462f7d4c8618ac8173ca763dee914c0783ab02ec16b75a719e020beb49"
+      }
+    },
+    {
+      "input_sha256": "23312712c80ed68a66cd38a8df153cbaa40042828c45f7878a1f537f79b87b97",
+      "name": "nonce-1",
+      "node": {
+        "base_size": 254,
+        "commitment_index": 1,
+        "legacy_sigops": 0,
+        "max_sigop_cost": 80000,
+        "max_weight": 6000000,
+        "mutated": false,
+        "root": "e063ad4b82469a2706fb7748e9299a670c31534c3ab052880cfb9c7dba3b104e",
+        "sanity": {
+          "mutated": false,
+          "reason": "",
+          "result": 0,
+          "valid": true
+        },
+        "total_size": 264,
+        "weight": 1026,
+        "witness_active": {
+          "mutated": true,
+          "reason": "bad-witness-nonce-size",
+          "result": 4,
+          "valid": false
+        },
+        "witness_inactive": {
+          "mutated": true,
+          "reason": "unexpected-witness",
+          "result": 4,
+          "valid": false
+        },
+        "witness_root": "787700462f7d4c8618ac8173ca763dee914c0783ab02ec16b75a719e020beb49"
+      }
+    },
+    {
+      "input_sha256": "ddcc21c1b7001b06466d2563977c1e9d74894b39d1a0c6f71995c38761250e4a",
+      "name": "nonce-31",
+      "node": {
+        "base_size": 254,
+        "commitment_index": 1,
+        "legacy_sigops": 0,
+        "max_sigop_cost": 80000,
+        "max_weight": 6000000,
+        "mutated": false,
+        "root": "e063ad4b82469a2706fb7748e9299a670c31534c3ab052880cfb9c7dba3b104e",
+        "sanity": {
+          "mutated": false,
+          "reason": "",
+          "result": 0,
+          "valid": true
+        },
+        "total_size": 294,
+        "weight": 1056,
+        "witness_active": {
+          "mutated": true,
+          "reason": "bad-witness-nonce-size",
+          "result": 4,
+          "valid": false
+        },
+        "witness_inactive": {
+          "mutated": true,
+          "reason": "unexpected-witness",
+          "result": 4,
+          "valid": false
+        },
+        "witness_root": "787700462f7d4c8618ac8173ca763dee914c0783ab02ec16b75a719e020beb49"
+      }
+    },
+    {
+      "input_sha256": "d5e711f353cb958a4017463c63dd6a6a1b525b57a3e8458e26f13d4c730a2768",
+      "name": "nonce-32",
+      "node": {
+        "base_size": 254,
+        "commitment_index": 1,
+        "legacy_sigops": 0,
+        "max_sigop_cost": 80000,
+        "max_weight": 6000000,
+        "mutated": false,
+        "root": "e063ad4b82469a2706fb7748e9299a670c31534c3ab052880cfb9c7dba3b104e",
+        "sanity": {
+          "mutated": false,
+          "reason": "",
+          "result": 0,
+          "valid": true
+        },
+        "total_size": 295,
+        "weight": 1057,
+        "witness_active": {
+          "mutated": false,
+          "reason": "",
+          "result": 0,
+          "valid": true
+        },
+        "witness_inactive": {
+          "mutated": true,
+          "reason": "unexpected-witness",
+          "result": 4,
+          "valid": false
+        },
+        "witness_root": "787700462f7d4c8618ac8173ca763dee914c0783ab02ec16b75a719e020beb49"
+      }
+    },
+    {
+      "input_sha256": "16afe86a49ec8f89a5aed82bc4516631ac0bc9fd5fba0f421e97a411ec62aa4f",
+      "name": "nonce-33",
+      "node": {
+        "base_size": 254,
+        "commitment_index": 1,
+        "legacy_sigops": 0,
+        "max_sigop_cost": 80000,
+        "max_weight": 6000000,
+        "mutated": false,
+        "root": "e063ad4b82469a2706fb7748e9299a670c31534c3ab052880cfb9c7dba3b104e",
+        "sanity": {
+          "mutated": false,
+          "reason": "",
+          "result": 0,
+          "valid": true
+        },
+        "total_size": 296,
+        "weight": 1058,
+        "witness_active": {
+          "mutated": true,
+          "reason": "bad-witness-nonce-size",
+          "result": 4,
+          "valid": false
+        },
+        "witness_inactive": {
+          "mutated": true,
+          "reason": "unexpected-witness",
+          "result": 4,
+          "valid": false
+        },
+        "witness_root": "787700462f7d4c8618ac8173ca763dee914c0783ab02ec16b75a719e020beb49"
+      }
+    },
+    {
+      "input_sha256": "3ccc67a6b3c6be16c38e6502b5e0ff451d2c63b81b065bf378f9975ec64df169",
+      "name": "nonce-items-0",
+      "node": {
+        "base_size": 254,
+        "commitment_index": 1,
+        "legacy_sigops": 0,
+        "max_sigop_cost": 80000,
+        "max_weight": 6000000,
+        "mutated": false,
+        "root": "e063ad4b82469a2706fb7748e9299a670c31534c3ab052880cfb9c7dba3b104e",
+        "sanity": {
+          "mutated": false,
+          "reason": "",
+          "result": 0,
+          "valid": true
+        },
+        "total_size": 259,
+        "weight": 1021,
+        "witness_active": {
+          "mutated": true,
+          "reason": "bad-witness-nonce-size",
+          "result": 4,
+          "valid": false
+        },
+        "witness_inactive": {
+          "mutated": true,
+          "reason": "unexpected-witness",
+          "result": 4,
+          "valid": false
+        },
+        "witness_root": "787700462f7d4c8618ac8173ca763dee914c0783ab02ec16b75a719e020beb49"
+      }
+    },
+    {
+      "input_sha256": "75c1cf0499c3ffc47bdcef44f796c71bf8d5115228b9b3788f73504e07987510",
+      "name": "nonce-items-2",
+      "node": {
+        "base_size": 254,
+        "commitment_index": 1,
+        "legacy_sigops": 0,
+        "max_sigop_cost": 80000,
+        "max_weight": 6000000,
+        "mutated": false,
+        "root": "e063ad4b82469a2706fb7748e9299a670c31534c3ab052880cfb9c7dba3b104e",
+        "sanity": {
+          "mutated": false,
+          "reason": "",
+          "result": 0,
+          "valid": true
+        },
+        "total_size": 328,
+        "weight": 1090,
+        "witness_active": {
+          "mutated": true,
+          "reason": "bad-witness-nonce-size",
+          "result": 4,
+          "valid": false
+        },
+        "witness_inactive": {
+          "mutated": true,
+          "reason": "unexpected-witness",
+          "result": 4,
+          "valid": false
+        },
+        "witness_root": "787700462f7d4c8618ac8173ca763dee914c0783ab02ec16b75a719e020beb49"
+      }
+    },
+    {
+      "input_sha256": "da4da66020eb1a374dc8cb00a0e9eb0f5c9069ccb5eaa9050204f843bf603252",
+      "name": "commitment-without-any-witness",
+      "node": {
+        "base_size": 254,
+        "commitment_index": 1,
+        "legacy_sigops": 0,
+        "max_sigop_cost": 80000,
+        "max_weight": 6000000,
+        "mutated": false,
+        "root": "e063ad4b82469a2706fb7748e9299a670c31534c3ab052880cfb9c7dba3b104e",
+        "sanity": {
+          "mutated": false,
+          "reason": "",
+          "result": 0,
+          "valid": true
+        },
+        "total_size": 254,
+        "weight": 1016,
+        "witness_active": {
+          "mutated": true,
+          "reason": "bad-witness-nonce-size",
+          "result": 4,
+          "valid": false
+        },
+        "witness_inactive": {
+          "mutated": false,
+          "reason": "",
+          "result": 0,
+          "valid": true
+        },
+        "witness_root": "4c9d20c93b79ec05acb64b0194cc01668172fbc618f81bf7b58d8bd3f55bc36d"
+      }
+    },
+    {
+      "input_sha256": "54b485488e9fcb869ba9afda123c2af4a6d79ad9d080d608a099596e3a888cac",
+      "name": "coinbase-commitment-without-witness",
+      "node": {
+        "base_size": 191,
+        "commitment_index": 1,
+        "legacy_sigops": 0,
+        "max_sigop_cost": 80000,
+        "max_weight": 6000000,
+        "mutated": false,
+        "root": "e525c5337d7abdac580876516089bfa541a819ae29c5ac9a8f6b84f189be26ea",
+        "sanity": {
+          "mutated": false,
+          "reason": "",
+          "result": 0,
+          "valid": true
+        },
+        "total_size": 191,
+        "weight": 764,
+        "witness_active": {
+          "mutated": true,
+          "reason": "bad-witness-nonce-size",
+          "result": 4,
+          "valid": false
+        },
+        "witness_inactive": {
+          "mutated": false,
+          "reason": "",
+          "result": 0,
+          "valid": true
+        },
+        "witness_root": "0000000000000000000000000000000000000000000000000000000000000000"
+      }
+    },
+    {
+      "input_sha256": "bbf91aa3ca1f1c50ea8ad105ce23ec05d2e0da658bc684fc9988c5635e19f523",
+      "name": "commitment-output-0",
+      "node": {
+        "base_size": 254,
+        "commitment_index": 1,
+        "legacy_sigops": 0,
+        "max_sigop_cost": 80000,
+        "max_weight": 6000000,
+        "mutated": false,
+        "root": "732147f817c7f20c0476c7c05b88122fe861063d000f7705dd82702a32dc96f2",
+        "sanity": {
+          "mutated": false,
+          "reason": "",
+          "result": 0,
+          "valid": true
+        },
+        "total_size": 295,
+        "weight": 1057,
+        "witness_active": {
+          "mutated": true,
+          "reason": "bad-witness-merkle-match",
+          "result": 4,
+          "valid": false
+        },
+        "witness_inactive": {
+          "mutated": true,
+          "reason": "unexpected-witness",
+          "result": 4,
+          "valid": false
+        },
+        "witness_root": "787700462f7d4c8618ac8173ca763dee914c0783ab02ec16b75a719e020beb49"
+      }
+    },
+    {
+      "input_sha256": "d3f45753778d898a5384c4078c493cf3de61c23ff95a19494772bd329c1e2894",
+      "name": "commitment-output-1",
+      "node": {
+        "base_size": 301,
+        "commitment_index": 2,
+        "legacy_sigops": 0,
+        "max_sigop_cost": 80000,
+        "max_weight": 6000000,
+        "mutated": false,
+        "root": "548b5b8ebf3dca714d8d91122d68f1717772ce6920901cd68c8a18346e5ba5f1",
+        "sanity": {
+          "mutated": false,
+          "reason": "",
+          "result": 0,
+          "valid": true
+        },
+        "total_size": 342,
+        "weight": 1245,
+        "witness_active": {
+          "mutated": true,
+          "reason": "bad-witness-merkle-match",
+          "result": 4,
+          "valid": false
+        },
+        "witness_inactive": {
+          "mutated": true,
+          "reason": "unexpected-witness",
+          "result": 4,
+          "valid": false
+        },
+        "witness_root": "787700462f7d4c8618ac8173ca763dee914c0783ab02ec16b75a719e020beb49"
+      }
+    },
+    {
+      "input_sha256": "29b3a89efc3b864f8ec6a233061085b34522a28ccdb6118bca703cf4afda0854",
+      "name": "commitment-output-2",
+      "node": {
+        "base_size": 301,
+        "commitment_index": 2,
+        "legacy_sigops": 0,
+        "max_sigop_cost": 80000,
+        "max_weight": 6000000,
+        "mutated": false,
+        "root": "7bc959825dcd97b4efc847fc6955f5224b0927c2377cc1405cea02863609e25f",
+        "sanity": {
+          "mutated": false,
+          "reason": "",
+          "result": 0,
+          "valid": true
+        },
+        "total_size": 342,
+        "weight": 1245,
+        "witness_active": {
+          "mutated": false,
+          "reason": "",
+          "result": 0,
+          "valid": true
+        },
+        "witness_inactive": {
+          "mutated": true,
+          "reason": "unexpected-witness",
+          "result": 4,
+          "valid": false
+        },
+        "witness_root": "787700462f7d4c8618ac8173ca763dee914c0783ab02ec16b75a719e020beb49"
+      }
+    },
+    {
+      "input_sha256": "ddf9500aeee756ec8a11b42c8317eda26c96c9382295f554f96f667a91aa97d4",
+      "name": "commitment-output-3",
+      "node": {
+        "base_size": 304,
+        "commitment_index": 2,
+        "legacy_sigops": 0,
+        "max_sigop_cost": 80000,
+        "max_weight": 6000000,
+        "mutated": false,
+        "root": "75c40da6b915f306442ec049a6c8fd5a2963731473b0534b64e1cc1a8420b803",
+        "sanity": {
+          "mutated": false,
+          "reason": "",
+          "result": 0,
+          "valid": true
+        },
+        "total_size": 345,
+        "weight": 1257,
+        "witness_active": {
+          "mutated": false,
+          "reason": "",
+          "result": 0,
+          "valid": true
+        },
+        "witness_inactive": {
+          "mutated": true,
+          "reason": "unexpected-witness",
+          "result": 4,
+          "valid": false
+        },
+        "witness_root": "787700462f7d4c8618ac8173ca763dee914c0783ab02ec16b75a719e020beb49"
+      }
+    },
+    {
+      "input_sha256": "311cdfd3407bc1907ed65dcf08a21f2e0aeffba4353378fc90157a3cf40007f7",
+      "name": "commitment-output-4",
+      "node": {
+        "base_size": 222,
+        "commitment_index": -1,
+        "legacy_sigops": 0,
+        "max_sigop_cost": 80000,
+        "max_weight": 6000000,
+        "mutated": false,
+        "root": "44c0adcc189f28b9524d979ba74f1b383a605f063e9f90c2c3416ee0fd8a6a2d",
+        "sanity": {
+          "mutated": false,
+          "reason": "",
+          "result": 0,
+          "valid": true
+        },
+        "total_size": 263,
+        "weight": 929,
+        "witness_active": {
+          "mutated": true,
+          "reason": "unexpected-witness",
+          "result": 4,
+          "valid": false
+        },
+        "witness_inactive": {
+          "mutated": true,
+          "reason": "unexpected-witness",
+          "result": 4,
+          "valid": false
+        },
+        "witness_root": "787700462f7d4c8618ac8173ca763dee914c0783ab02ec16b75a719e020beb49"
+      }
+    },
+    {
+      "input_sha256": "c63bb832f498b181106907e1cc52d3ec613ce6b50a25c6abe96f734cf8eec104",
+      "name": "weight-5999999",
+      "node": {
+        "base_size": 254,
+        "commitment_index": 1,
+        "legacy_sigops": 0,
+        "max_sigop_cost": 80000,
+        "max_weight": 6000000,
+        "mutated": false,
+        "root": "f0df59f09e88360f0b85985dac65d8684ece1cbe4bc94ef7c6be42edee570dfb",
+        "sanity": {
+          "mutated": false,
+          "reason": "",
+          "result": 0,
+          "valid": true
+        },
+        "total_size": 5999237,
+        "weight": 5999999,
+        "witness_active": {
+          "mutated": false,
+          "reason": "",
+          "result": 0,
+          "valid": true
+        },
+        "witness_inactive": {
+          "mutated": true,
+          "reason": "unexpected-witness",
+          "result": 4,
+          "valid": false
+        },
+        "witness_root": "a5a9b58ad3a01d1639cf1bb99e05015575e18d2903c6f87d34c17acfc9f3b71c"
+      }
+    },
+    {
+      "input_sha256": "22c26ffb5d808785c5eda3a918706f805b60dc0709d25c2fcdcb61f07cdb7c25",
+      "name": "weight-6000000",
+      "node": {
+        "base_size": 254,
+        "commitment_index": 1,
+        "legacy_sigops": 0,
+        "max_sigop_cost": 80000,
+        "max_weight": 6000000,
+        "mutated": false,
+        "root": "3bf214f7325e39f452631c454d9d83fcfc80c699083ca7efd285057c9188827b",
+        "sanity": {
+          "mutated": false,
+          "reason": "",
+          "result": 0,
+          "valid": true
+        },
+        "total_size": 5999238,
+        "weight": 6000000,
+        "witness_active": {
+          "mutated": false,
+          "reason": "",
+          "result": 0,
+          "valid": true
+        },
+        "witness_inactive": {
+          "mutated": true,
+          "reason": "unexpected-witness",
+          "result": 4,
+          "valid": false
+        },
+        "witness_root": "82565c6984a3714b2905f51aa1e9f95718eaa511284cd5c6fd9f12e381152893"
+      }
+    },
+    {
+      "input_sha256": "583436dac8ca914dc33bfa8f8d36c722ed6ccee933cb7a103b428fea51f92890",
+      "name": "weight-6000001",
+      "node": {
+        "base_size": 254,
+        "commitment_index": 1,
+        "legacy_sigops": 0,
+        "max_sigop_cost": 80000,
+        "max_weight": 6000000,
+        "mutated": false,
+        "root": "a0399d5b13f9787fa0a126c21eb14472f013a204dba69a2fa298c05deaf1e87d",
+        "sanity": {
+          "mutated": false,
+          "reason": "",
+          "result": 0,
+          "valid": true
+        },
+        "total_size": 5999239,
+        "weight": 6000001,
+        "witness_active": {
+          "mutated": false,
+          "reason": "",
+          "result": 0,
+          "valid": true
+        },
+        "witness_inactive": {
+          "mutated": true,
+          "reason": "unexpected-witness",
+          "result": 4,
+          "valid": false
+        },
+        "witness_root": "9ea4ec46ab3e4a0e734ef74505053fe4da06c21ed253e1b3dc3c804cd5c808b6"
+      }
+    },
+    {
+      "input_sha256": "933c7fb3f44da66c3321722d760522c43c18efcca84a361676d458a78bfe95b6",
+      "name": "overweight-bad-commitment",
+      "node": {
+        "base_size": 254,
+        "commitment_index": 1,
+        "legacy_sigops": 0,
+        "max_sigop_cost": 80000,
+        "max_weight": 6000000,
+        "mutated": false,
+        "root": "88254dee92437f156093bb20ecee189c6ae413169dcf2ce8eecf97539a751ab5",
+        "sanity": {
+          "mutated": false,
+          "reason": "",
+          "result": 0,
+          "valid": true
+        },
+        "total_size": 5999239,
+        "weight": 6000001,
+        "witness_active": {
+          "mutated": true,
+          "reason": "bad-witness-merkle-match",
+          "result": 4,
+          "valid": false
+        },
+        "witness_inactive": {
+          "mutated": true,
+          "reason": "unexpected-witness",
+          "result": 4,
+          "valid": false
+        },
+        "witness_root": "9ea4ec46ab3e4a0e734ef74505053fe4da06c21ed253e1b3dc3c804cd5c808b6"
+      }
+    },
+    {
+      "input_sha256": "77ea8efd25a8bf3a092824f68f01ea48a0c2284f4638f94eda5ebb1fbe818d29",
+      "name": "auxpow-parent-witness",
+      "node": {
+        "base_size": 743,
+        "commitment_index": -1,
+        "legacy_sigops": 0,
+        "max_sigop_cost": 80000,
+        "max_weight": 6000000,
+        "mutated": false,
+        "root": "077f2b047093efab8a7df036e99360c3fcc21abc7d579035e79f570134dc7094",
+        "sanity": {
+          "mutated": false,
+          "reason": "",
+          "result": 0,
+          "valid": true
+        },
+        "total_size": 743,
+        "weight": 2972,
+        "witness_active": {
+          "mutated": false,
+          "reason": "",
+          "result": 0,
+          "valid": true
+        },
+        "witness_inactive": {
+          "mutated": false,
+          "reason": "",
+          "result": 0,
+          "valid": true
+        },
+        "witness_root": "a6b44f91fe067888039792b86a62a00ee6f1f3a4caa91e47660c526ea2103d25"
+      }
+    },
+    {
+      "input_sha256": "8889b80bc170b55f958210afb281da7147eea21e65fb6470a3929f943d54f4bc",
+      "name": "plain",
+      "node": {
+        "canonical": "020000001212121212121212121212121212121212121212121212121212121212121212000000000000000000000000000000000000000000000000000000000000000078563412ffff7f2021436587",
+        "hash": "7bdae6907a734763fa598cc97a9c63d86cccf4d2b64b235d4486b12151dfea8b",
+        "pure": "020000001212121212121212121212121212121212121212121212121212121212121212000000000000000000000000000000000000000000000000000000000000000078563412ffff7f2021436587",
+        "size": 80
+      }
+    },
+    {
+      "input_sha256": "f8d690266d2a2140e7d274cb26ddc2cb95587250cba4099510f15aa3d12ecd49",
+      "name": "auxpow-0",
+      "node": {
+        "auxpow_structure": false,
+        "canonical": "020114001212121212121212121212121212121212121212121212121212121212121212000000000000000000000000000000000000000000000000000000000000000078563412ffff7f202143658702000000010000000000000000000000000000000000000000000000000000000000000000ffffffff29282e9ec3233a120d76c89baca28edb79b5d058246d94db0312b30e2a932cef69ce0100000000000000ffffffff000000000000000000000000000000000000000000000000000000000000000000000000000000000000024545454545454545454545454545454545454545454545454545454545454545454545454545454545454545454545454545454545454545454545454545454503000000010000000000000000000000000000000000000000000000000000000000000000000000049a682bdb99512c8dcaed53c8cdac6769714becbe5c4208a23c0e152bfb5fb5000000000000000000000000",
+        "hash": "2e9ec3233a120d76c89baca28edb79b5d058246d94db0312b30e2a932cef69ce",
+        "pure": "020114001212121212121212121212121212121212121212121212121212121212121212000000000000000000000000000000000000000000000000000000000000000078563412ffff7f2021436587",
+        "size": 358
+      }
+    },
+    {
+      "input_sha256": "d3bd4c731dd2b00f8a6764d45b8d76a56df0451998aea30363f17c670a6d48ea",
+      "name": "ignored-index--1",
+      "node": {
+        "auxpow_structure": false,
+        "canonical": "020114001212121212121212121212121212121212121212121212121212121212121212000000000000000000000000000000000000000000000000000000000000000078563412ffff7f202143658702000000010000000000000000000000000000000000000000000000000000000000000000ffffffff29282e9ec3233a120d76c89baca28edb79b5d058246d94db0312b30e2a932cef69ce0100000000000000ffffffff000000000000000000000000000000000000000000000000000000000000000000000000000000000000024545454545454545454545454545454545454545454545454545454545454545454545454545454545454545454545454545454545454545454545454545454503000000010000000000000000000000000000000000000000000000000000000000000000000000049a682bdb99512c8dcaed53c8cdac6769714becbe5c4208a23c0e152bfb5fb5000000000000000000000000",
+        "hash": "2e9ec3233a120d76c89baca28edb79b5d058246d94db0312b30e2a932cef69ce",
+        "pure": "020114001212121212121212121212121212121212121212121212121212121212121212000000000000000000000000000000000000000000000000000000000000000078563412ffff7f2021436587",
+        "size": 358
+      }
+    },
+    {
+      "input_sha256": "1af656318d660fef8589c98ca7968944f8b1033aa334da9f5449f64dc4bfa238",
+      "name": "ignored-index-1",
+      "node": {
+        "auxpow_structure": false,
+        "canonical": "020114001212121212121212121212121212121212121212121212121212121212121212000000000000000000000000000000000000000000000000000000000000000078563412ffff7f202143658702000000010000000000000000000000000000000000000000000000000000000000000000ffffffff29282e9ec3233a120d76c89baca28edb79b5d058246d94db0312b30e2a932cef69ce0100000000000000ffffffff000000000000000000000000000000000000000000000000000000000000000000000000000000000000024545454545454545454545454545454545454545454545454545454545454545454545454545454545454545454545454545454545454545454545454545454503000000010000000000000000000000000000000000000000000000000000000000000000000000049a682bdb99512c8dcaed53c8cdac6769714becbe5c4208a23c0e152bfb5fb5000000000000000000000000",
+        "hash": "2e9ec3233a120d76c89baca28edb79b5d058246d94db0312b30e2a932cef69ce",
+        "pure": "020114001212121212121212121212121212121212121212121212121212121212121212000000000000000000000000000000000000000000000000000000000000000078563412ffff7f2021436587",
+        "size": 358
+      }
+    },
+    {
+      "input_sha256": "aec57a0b597e0ecc7080cfca6bfba4719ef5a94431249567e6e5f70b1384b9f8",
+      "name": "ignored-index--2147483648",
+      "node": {
+        "auxpow_structure": false,
+        "canonical": "020114001212121212121212121212121212121212121212121212121212121212121212000000000000000000000000000000000000000000000000000000000000000078563412ffff7f202143658702000000010000000000000000000000000000000000000000000000000000000000000000ffffffff29282e9ec3233a120d76c89baca28edb79b5d058246d94db0312b30e2a932cef69ce0100000000000000ffffffff000000000000000000000000000000000000000000000000000000000000000000000000000000000000024545454545454545454545454545454545454545454545454545454545454545454545454545454545454545454545454545454545454545454545454545454503000000010000000000000000000000000000000000000000000000000000000000000000000000049a682bdb99512c8dcaed53c8cdac6769714becbe5c4208a23c0e152bfb5fb5000000000000000000000000",
+        "hash": "2e9ec3233a120d76c89baca28edb79b5d058246d94db0312b30e2a932cef69ce",
+        "pure": "020114001212121212121212121212121212121212121212121212121212121212121212000000000000000000000000000000000000000000000000000000000000000078563412ffff7f2021436587",
+        "size": 358
+      }
+    },
+    {
+      "input_sha256": "8d3f1a5045050f7b3d8ed966f51e17c01d72f69ca071ddd2a9d572e0327fb430",
+      "name": "ignored-index-2147483647",
+      "node": {
+        "auxpow_structure": false,
+        "canonical": "020114001212121212121212121212121212121212121212121212121212121212121212000000000000000000000000000000000000000000000000000000000000000078563412ffff7f202143658702000000010000000000000000000000000000000000000000000000000000000000000000ffffffff29282e9ec3233a120d76c89baca28edb79b5d058246d94db0312b30e2a932cef69ce0100000000000000ffffffff000000000000000000000000000000000000000000000000000000000000000000000000000000000000024545454545454545454545454545454545454545454545454545454545454545454545454545454545454545454545454545454545454545454545454545454503000000010000000000000000000000000000000000000000000000000000000000000000000000049a682bdb99512c8dcaed53c8cdac6769714becbe5c4208a23c0e152bfb5fb5000000000000000000000000",
+        "hash": "2e9ec3233a120d76c89baca28edb79b5d058246d94db0312b30e2a932cef69ce",
+        "pure": "020114001212121212121212121212121212121212121212121212121212121212121212000000000000000000000000000000000000000000000000000000000000000078563412ffff7f2021436587",
+        "size": 358
+      }
+    },
+    {
+      "input_sha256": "5111f274c5d3b2c2c2f52b69cb5d4cb4e41875b11a251df7e1d96a80c8edf0d2",
+      "name": "ignored-parent-hash",
+      "node": {
+        "auxpow_structure": false,
+        "canonical": "020114001212121212121212121212121212121212121212121212121212121212121212000000000000000000000000000000000000000000000000000000000000000078563412ffff7f202143658702000000010000000000000000000000000000000000000000000000000000000000000000ffffffff29282e9ec3233a120d76c89baca28edb79b5d058246d94db0312b30e2a932cef69ce0100000000000000ffffffff000000000000000000000000000000000000000000000000000000000000000000000000000000000000024545454545454545454545454545454545454545454545454545454545454545454545454545454545454545454545454545454545454545454545454545454503000000010000000000000000000000000000000000000000000000000000000000000000000000049a682bdb99512c8dcaed53c8cdac6769714becbe5c4208a23c0e152bfb5fb5000000000000000000000000",
+        "hash": "2e9ec3233a120d76c89baca28edb79b5d058246d94db0312b30e2a932cef69ce",
+        "pure": "020114001212121212121212121212121212121212121212121212121212121212121212000000000000000000000000000000000000000000000000000000000000000078563412ffff7f2021436587",
+        "size": 358
+      }
+    },
+    {
+      "input_sha256": "e9ad9791c2d14d5e43806383bf3c9ab03d0109b492dad5b6eb5729d7d712c230",
+      "name": "auxpow-1",
+      "node": {
+        "auxpow_structure": false,
+        "canonical": "020114001212121212121212121212121212121212121212121212121212121212121212000000000000000000000000000000000000000000000000000000000000000078563412ffff7f2021436587020000000001010000000000000000000000000000000000000000000000000000000000000000ffffffff29282e9ec3233a120d76c89baca28edb79b5d058246d94db0312b30e2a932cef69ce0100000000000000ffffffff0001fdfd006767676767676767676767676767676767676767676767676767676767676767676767676767676767676767676767676767676767676767676767676767676767676767676767676767676767676767676767676767676767676767676767676767676767676767676767676767676767676767676767676767676767676767676767676767676767676767676767676767676767676767676767676767676767676767676767676767676767676767676767676767676767676767676767676767676767676767676767676767676767676767676767676767676767676767676767676767676767676767676767676767676767676767676767676700000000000000000000000000000000000000000000000000000000000000000000000001232323232323232323232323232323232323232323232323232323232323232300000000024545454545454545454545454545454545454545454545454545454545454545454545454545454545454545454545454545454545454545454545454545454503000000010000000000000000000000000000000000000000000000000000000000000000000000049a682bdb99512c8dcaed53c8cdac6769714becbe5c4208a23c0e152bfb5fb5000000000000000000000000",
+        "hash": "2e9ec3233a120d76c89baca28edb79b5d058246d94db0312b30e2a932cef69ce",
+        "pure": "020114001212121212121212121212121212121212121212121212121212121212121212000000000000000000000000000000000000000000000000000000000000000078563412ffff7f2021436587",
+        "size": 649
+      }
+    },
+    {
+      "input_sha256": "3c724e4971025b8eecf4165c4979cf90a50090851c0a79a1ce9a639b861288c5",
+      "name": "auxpow-252",
+      "node": {
+        "auxpow_structure": false,
+        "canonical": "020114001212121212121212121212121212121212121212121212121212121212121212000000000000000000000000000000000000000000000000000000000000000078563412ffff7f202143658702000000010000000000000000000000000000000000000000000000000000000000000000ffffffff29282e9ec3233a120d76c89baca28edb79b5d058246d94db0312b30e2a932cef69ce0100000000000000ffffffff00000000000000000000000000000000000000000000000000000000000000000000000000fc23232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232300000000024545454545454545454545454545454545454545454545454545454545454545454545454545454545454545454545454545454545454545454545454545454503000000010000000000000000000000000000000000000000000000000000000000000000000000049a682bdb99512c8dcaed53c8cdac6769714becbe5c4208a23c0e152bfb5fb5000000000000000000000000",
+        "hash": "2e9ec3233a120d76c89baca28edb79b5d058246d94db0312b30e2a932cef69ce",
+        "pure": "020114001212121212121212121212121212121212121212121212121212121212121212000000000000000000000000000000000000000000000000000000000000000078563412ffff7f2021436587",
+        "size": 8422
+      }
+    },
+    {
+      "input_sha256": "2407324d4b0aeea963038700c3b4f2c3c52a89da2cc1759e9d2c39849256747b",
+      "name": "auxpow-253",
+      "node": {
+        "auxpow_structure": false,
+        "canonical": "020114001212121212121212121212121212121212121212121212121212121212121212000000000000000000000000000000000000000000000000000000000000000078563412ffff7f202143658702000000010000000000000000000000000000000000000000000000000000000000000000ffffffff29282e9ec3233a120d76c89baca28edb79b5d058246d94db0312b30e2a932cef69ce0100000000000000ffffffff00000000000000000000000000000000000000000000000000000000000000000000000000fdfd00232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232300000000024545454545454545454545454545454545454545454545454545454545454545454545454545454545454545454545454545454545454545454545454545454503000000010000000000000000000000000000000000000000000000000000000000000000000000049a682bdb99512c8dcaed53c8cdac6769714becbe5c4208a23c0e152bfb5fb5000000000000000000000000",
+        "hash": "2e9ec3233a120d76c89baca28edb79b5d058246d94db0312b30e2a932cef69ce",
+        "pure": "020114001212121212121212121212121212121212121212121212121212121212121212000000000000000000000000000000000000000000000000000000000000000078563412ffff7f2021436587",
+        "size": 8456
+      }
+    },
+    {
+      "input_sha256": "852aaa2fa89d7eed9c045c1f5548b6fcf6ff629645dd187f23a55d153dd0a09d",
+      "name": "parent-no-outputs-script-44",
+      "node": {
+        "auxpow_structure": true,
+        "canonical": "020114001212121212121212121212121212121212121212121212121212121212121212000000000000000000000000000000000000000000000000000000000000000078563412ffff7f202143658702000000010000000000000000000000000000000000000000000000000000000000000000ffffffff2cfabe6d6d2e9ec3233a120d76c89baca28edb79b5d058246d94db0312b30e2a932cef69ce0100000000000000ffffffff00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000100000000000000000000000000000000000000000000000000000000000000000000008db1dfcf9e04e9ef131a2a27199830af169ec73c48dfc888e0a08f2ddcc317f5000000000000000000000000",
+        "hash": "2e9ec3233a120d76c89baca28edb79b5d058246d94db0312b30e2a932cef69ce",
+        "pure": "020114001212121212121212121212121212121212121212121212121212121212121212000000000000000000000000000000000000000000000000000000000000000078563412ffff7f2021436587",
+        "size": 297
+      }
+    },
+    {
+      "input_sha256": "5640bb27eef42c241df58aa709af262f0346a160b98d327e5caa7a1a6553666a",
+      "name": "parent-no-outputs-script-100",
+      "node": {
+        "auxpow_structure": true,
+        "canonical": "020114001212121212121212121212121212121212121212121212121212121212121212000000000000000000000000000000000000000000000000000000000000000078563412ffff7f202143658702000000010000000000000000000000000000000000000000000000000000000000000000ffffffff64fabe6d6d2e9ec3233a120d76c89baca28edb79b5d058246d94db0312b30e2a932cef69ce01000000000000006161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161ffffffff000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000000000000009d31983b2c44cc0c2fe55e98bc4f64bda16e3aac48865b441a03ec1cd706070000000000000000000000000",
+        "hash": "2e9ec3233a120d76c89baca28edb79b5d058246d94db0312b30e2a932cef69ce",
+        "pure": "020114001212121212121212121212121212121212121212121212121212121212121212000000000000000000000000000000000000000000000000000000000000000078563412ffff7f2021436587",
+        "size": 353
+      }
+    },
+    {
+      "input_sha256": "adf2a948d43e69c48f117e91c2622092cfe03749c134d3cafc645f88845d9f07",
+      "name": "parent-no-outputs-script-101",
+      "node": {
+        "auxpow_structure": true,
+        "canonical": "020114001212121212121212121212121212121212121212121212121212121212121212000000000000000000000000000000000000000000000000000000000000000078563412ffff7f202143658702000000010000000000000000000000000000000000000000000000000000000000000000ffffffff65fabe6d6d2e9ec3233a120d76c89baca28edb79b5d058246d94db0312b30e2a932cef69ce0100000000000000616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161ffffffff00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000100000000000000000000000000000000000000000000000000000000000000000000003adfff4fd6059ff1426bbd248cbf19a6e81507c6f77f8af4c2a107368d4c7b0b000000000000000000000000",
+        "hash": "2e9ec3233a120d76c89baca28edb79b5d058246d94db0312b30e2a932cef69ce",
+        "pure": "020114001212121212121212121212121212121212121212121212121212121212121212000000000000000000000000000000000000000000000000000000000000000078563412ffff7f2021436587",
+        "size": 354
+      }
+    },
+    {
+      "input_sha256": "4bb20c94be1b56da12eb34e649fe1a250c97972dbdd781e5ddce66b31f1ada5d",
+      "name": "parent-no-outputs-script-253",
+      "node": {
+        "auxpow_structure": true,
+        "canonical": "020114001212121212121212121212121212121212121212121212121212121212121212000000000000000000000000000000000000000000000000000000000000000078563412ffff7f202143658702000000010000000000000000000000000000000000000000000000000000000000000000fffffffffdfd00fabe6d6d2e9ec3233a120d76c89baca28edb79b5d058246d94db0312b30e2a932cef69ce01000000000000006161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161ffffffff00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000100000000000000000000000000000000000000000000000000000000000000000000000de5234e8e3394ab11f47220c455c8f795f66284d142549f86dedce04b3e8b2c000000000000000000000000",
+        "hash": "2e9ec3233a120d76c89baca28edb79b5d058246d94db0312b30e2a932cef69ce",
+        "pure": "020114001212121212121212121212121212121212121212121212121212121212121212000000000000000000000000000000000000000000000000000000000000000078563412ffff7f2021436587",
+        "size": 508
+      }
+    },
+    {
+      "input_sha256": "e46df7601f12397dd0eefbaedd10bf5235aca77650fb1e6b8652da28b6317f28",
+      "name": "minimal-original",
+      "node": {
+        "auxpow_structure": false,
+        "canonical": "020114001212121212121212121212121212121212121212121212121212121212121212000000000000000000000000000000000000000000000000000000000000000078563412ffff7f202143658702000000010000000000000000000000000000000000000000000000000000000000000000ffffffff29282e9ec3233a120d76c89baca28edb79b5d058246d94db0312b30e2a932cef69ce0100000000000000ffffffff0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000000000049a682bdb99512c8dcaed53c8cdac6769714becbe5c4208a23c0e152bfb5fb5000000000000000000000000",
+        "hash": "2e9ec3233a120d76c89baca28edb79b5d058246d94db0312b30e2a932cef69ce",
+        "pure": "020114001212121212121212121212121212121212121212121212121212121212121212000000000000000000000000000000000000000000000000000000000000000078563412ffff7f2021436587",
+        "size": 294
+      }
+    },
+    {
+      "input_sha256": "238b937299ace007cc7190a5d8a42dca3d79fe8ce0d19322c4bb442d2d84df20",
+      "name": "version--2147483648",
+      "node": {
+        "auxpow": false,
+        "base": -2147483648,
+        "chain": 0,
+        "disabled": -2147483648,
+        "enabled": -2147483392,
+        "legacy": false,
+        "valid_base": true
+      }
+    },
+    {
+      "input_sha256": "8c5f8b0e8165698c4563482ae70d37a3738f3a8617192801ee69f8ae67158740",
+      "name": "version--1073741825",
+      "node": {
+        "auxpow": true,
+        "base": -1075773697,
+        "chain": 31,
+        "disabled": -1073742081,
+        "enabled": -1073741825,
+        "legacy": false,
+        "valid_base": true
+      }
+    },
+    {
+      "input_sha256": "1a6b11ce7e300924c6537e4a1c0acd2e10636bf77d15cb0284be20c9e70d8072",
+      "name": "version--536870913",
+      "node": {
+        "auxpow": true,
+        "base": -538902785,
+        "chain": 31,
+        "disabled": -536871169,
+        "enabled": -536870913,
+        "legacy": false,
+        "valid_base": true
+      }
+    },
+    {
+      "input_sha256": "11515d82ffdd9eb42dff5cd348bf1df5b560b94704ad45266b3d5015cda0db6c",
+      "name": "version--268435457",
+      "node": {
+        "auxpow": true,
+        "base": -270467329,
+        "chain": 31,
+        "disabled": -268435713,
+        "enabled": -268435457,
+        "legacy": false,
+        "valid_base": true
+      }
+    },
+    {
+      "input_sha256": "117cc481275a036248a4d3ae74c93025c5047b8d1db93acd976a16030687223d",
+      "name": "version--134217729",
+      "node": {
+        "auxpow": true,
+        "base": -136249601,
+        "chain": 31,
+        "disabled": -134217985,
+        "enabled": -134217729,
+        "legacy": false,
+        "valid_base": true
+      }
+    },
+    {
+      "input_sha256": "b19b431554493cb0dd1ceb78e7c8a78e206ec9290ce6197e28407ef9614728ee",
+      "name": "version--67108865",
+      "node": {
+        "auxpow": true,
+        "base": -69140737,
+        "chain": 31,
+        "disabled": -67109121,
+        "enabled": -67108865,
+        "legacy": false,
+        "valid_base": true
+      }
+    },
+    {
+      "input_sha256": "245dc30dc7cedf44df84fb784eccac44f56fdb052ae97739ab5d5b8b8352f772",
+      "name": "version--33554433",
+      "node": {
+        "auxpow": true,
+        "base": -35586305,
+        "chain": 31,
+        "disabled": -33554689,
+        "enabled": -33554433,
+        "legacy": false,
+        "valid_base": true
+      }
+    },
+    {
+      "input_sha256": "2435f1202d00882999129026b4ac13eb429c0f49ed437ec4eee7433ca35b0ee3",
+      "name": "version--16777217",
+      "node": {
+        "auxpow": true,
+        "base": -18809089,
+        "chain": 31,
+        "disabled": -16777473,
+        "enabled": -16777217,
+        "legacy": false,
+        "valid_base": true
+      }
+    },
+    {
+      "input_sha256": "c43f56485d6c0737520d1e2fcb6f09e915049cecde13a02a940cf50e95ec3720",
+      "name": "version--8388609",
+      "node": {
+        "auxpow": true,
+        "base": -10420481,
+        "chain": 31,
+        "disabled": -8388865,
+        "enabled": -8388609,
+        "legacy": false,
+        "valid_base": true
+      }
+    },
+    {
+      "input_sha256": "b12786c74cc19b6bc85adab15d35937b724ff861738b32d88689c8c6105c6fa3",
+      "name": "version--4194305",
+      "node": {
+        "auxpow": true,
+        "base": -6226177,
+        "chain": 31,
+        "disabled": -4194561,
+        "enabled": -4194305,
+        "legacy": false,
+        "valid_base": true
+      }
+    },
+    {
+      "input_sha256": "d79eaabd64fc1d82d6e82b99e09ba89ee365d366fb300be66937abdf80385647",
+      "name": "version--2097153",
+      "node": {
+        "auxpow": true,
+        "base": -4129025,
+        "chain": 31,
+        "disabled": -2097409,
+        "enabled": -2097153,
+        "legacy": false,
+        "valid_base": true
+      }
+    },
+    {
+      "input_sha256": "ba9f0abc2c7a5bf309d210cc6e85dbce5146ac0b04af10b6f0b1e79f3e073817",
+      "name": "version--1048577",
+      "node": {
+        "auxpow": true,
+        "base": -2031873,
+        "chain": 15,
+        "disabled": -1048833,
+        "enabled": -1048577,
+        "legacy": false,
+        "valid_base": true
+      }
+    },
+    {
+      "input_sha256": "e7fd758baeee12521a2e024f2c60d30de205bd3a93387fe5a9973bb74b034d8b",
+      "name": "version--524289",
+      "node": {
+        "auxpow": true,
+        "base": -2031873,
+        "chain": 23,
+        "disabled": -524545,
+        "enabled": -524289,
+        "legacy": false,
+        "valid_base": true
+      }
+    },
+    {
+      "input_sha256": "cb97301304ceda85c5cb0a65f1104c5ba82240db6349abb02ee1d974f4aa5387",
+      "name": "version--262145",
+      "node": {
+        "auxpow": true,
+        "base": -2031873,
+        "chain": 27,
+        "disabled": -262401,
+        "enabled": -262145,
+        "legacy": false,
+        "valid_base": true
+      }
+    },
+    {
+      "input_sha256": "74b18a15a1d2e4121b7bc37956b9059e177b4e2f73a9a45325c29e63173bb180",
+      "name": "version--131073",
+      "node": {
+        "auxpow": true,
+        "base": -2031873,
+        "chain": 29,
+        "disabled": -131329,
+        "enabled": -131073,
+        "legacy": false,
+        "valid_base": true
+      }
+    },
+    {
+      "input_sha256": "7af50b1f19f65672b3ad76e586d7f2843f73b5afd4e28ea197641cd73b6c9dad",
+      "name": "version--65537",
+      "node": {
+        "auxpow": true,
+        "base": -2031873,
+        "chain": 30,
+        "disabled": -65793,
+        "enabled": -65537,
+        "legacy": false,
+        "valid_base": true
+      }
+    },
+    {
+      "input_sha256": "7460217d5bd1741e51e52ee685f1b0a9345f7e02f2eb53b9ebaa36eb80c79b6e",
+      "name": "version--32769",
+      "node": {
+        "auxpow": true,
+        "base": -2064641,
+        "chain": 31,
+        "disabled": -33025,
+        "enabled": -32769,
+        "legacy": false,
+        "valid_base": true
+      }
+    },
+    {
+      "input_sha256": "5ea173a30bf9e954da1f1d4fef24fbea61bab9a44ff1eac44aedcbf79bb691ee",
+      "name": "version--16385",
+      "node": {
+        "auxpow": true,
+        "base": -2048257,
+        "chain": 31,
+        "disabled": -16641,
+        "enabled": -16385,
+        "legacy": false,
+        "valid_base": true
+      }
+    },
+    {
+      "input_sha256": "340915f6a39c5bd79f1582d85f2e0233d57f951eb302778f760416e9419a9b7b",
+      "name": "version--8193",
+      "node": {
+        "auxpow": true,
+        "base": -2040065,
+        "chain": 31,
+        "disabled": -8449,
+        "enabled": -8193,
+        "legacy": false,
+        "valid_base": true
+      }
+    },
+    {
+      "input_sha256": "4db00c9b4bb7eba226a2189b4e18a9cbfb9dcfc74a88be77fb5d69fc223eb760",
+      "name": "version--4097",
+      "node": {
+        "auxpow": true,
+        "base": -2035969,
+        "chain": 31,
+        "disabled": -4353,
+        "enabled": -4097,
+        "legacy": false,
+        "valid_base": true
+      }
+    },
+    {
+      "input_sha256": "13d2614121805fa66a0ad75bb1e1f8ed2502a7fee7a65e38c31ebdcabf87b080",
+      "name": "version--2049",
+      "node": {
+        "auxpow": true,
+        "base": -2033921,
+        "chain": 31,
+        "disabled": -2305,
+        "enabled": -2049,
+        "legacy": false,
+        "valid_base": true
+      }
+    },
+    {
+      "input_sha256": "5eb4eb00ab72bd77f3e74adf3da6c74e0ba97ca7696162d23b8392243d73a3bf",
+      "name": "version--1025",
+      "node": {
+        "auxpow": true,
+        "base": -2032897,
+        "chain": 31,
+        "disabled": -1281,
+        "enabled": -1025,
+        "legacy": false,
+        "valid_base": true
+      }
+    },
+    {
+      "input_sha256": "f34206cbf10c7c05c744852625df1b1d5c28d81441b031cef5eff0e32531c2d1",
+      "name": "version--513",
+      "node": {
+        "auxpow": true,
+        "base": -2032385,
+        "chain": 31,
+        "disabled": -769,
+        "enabled": -513,
+        "legacy": false,
+        "valid_base": true
+      }
+    },
+    {
+      "input_sha256": "9551c1ce298afc953ac54a19b842ff436ab7348292115fcdb700c3c5f58668a2",
+      "name": "version--257",
+      "node": {
+        "auxpow": false,
+        "base": -2031873,
+        "chain": 0,
+        "disabled": -257,
+        "enabled": -1,
+        "legacy": false,
+        "valid_base": true
+      }
+    },
+    {
+      "input_sha256": "fc5619e96281c45fd8783805b67874c451f5fcc15c80394bbfcd2a88e942a8cb",
+      "name": "version--129",
+      "node": {
+        "auxpow": true,
+        "base": -2032001,
+        "chain": 31,
+        "disabled": -385,
+        "enabled": -129,
+        "legacy": false,
+        "valid_base": true
+      }
+    },
+    {
+      "input_sha256": "69dac0e8ecee21d0e3b9501bc7da6cfaba1290337f9ff6e16b47273065ebe3b2",
+      "name": "version--65",
+      "node": {
+        "auxpow": true,
+        "base": -2031937,
+        "chain": 31,
+        "disabled": -321,
+        "enabled": -65,
+        "legacy": false,
+        "valid_base": true
+      }
+    },
+    {
+      "input_sha256": "00c1779ca9ce8f87d5325ce46ec8a26b54af2656daa41149903fc7fdd4ed0bbb",
+      "name": "version--33",
+      "node": {
+        "auxpow": true,
+        "base": -2031905,
+        "chain": 31,
+        "disabled": -289,
+        "enabled": -33,
+        "legacy": false,
+        "valid_base": true
+      }
+    },
+    {
+      "input_sha256": "fa962499fa55ca095ffdfd3546fcfd89cbde9a384f4be22f3270e7a76ca7f052",
+      "name": "version--17",
+      "node": {
+        "auxpow": true,
+        "base": -2031889,
+        "chain": 31,
+        "disabled": -273,
+        "enabled": -17,
+        "legacy": false,
+        "valid_base": true
+      }
+    },
+    {
+      "input_sha256": "6ec89f6ad5d9295ae85a5b77f4c23a8a9ad8a48378d7ab540dfd7a30c6db3b21",
+      "name": "version--9",
+      "node": {
+        "auxpow": true,
+        "base": -2031881,
+        "chain": 31,
+        "disabled": -265,
+        "enabled": -9,
+        "legacy": false,
+        "valid_base": true
+      }
+    },
+    {
+      "input_sha256": "381e987371da79043e8a8b89e732e46e742a41c4fd7e279424d4140cd5570ae9",
+      "name": "version--5",
+      "node": {
+        "auxpow": true,
+        "base": -2031877,
+        "chain": 31,
+        "disabled": -261,
+        "enabled": -5,
+        "legacy": false,
+        "valid_base": true
+      }
+    },
+    {
+      "input_sha256": "85c6645fe29307fcc99bbe6c2d5bf8bff1a4adce36a854d14cd829d2c183eef4",
+      "name": "version--3",
+      "node": {
+        "auxpow": true,
+        "base": -2031875,
+        "chain": 31,
+        "disabled": -259,
+        "enabled": -3,
+        "legacy": false,
+        "valid_base": true
+      }
+    },
+    {
+      "input_sha256": "343a8394d5e5e55683e33d8b28bf3fb8b6b305e547ed9aa4863465a6f3652d39",
+      "name": "version--2",
+      "node": {
+        "auxpow": true,
+        "base": -2031874,
+        "chain": 31,
+        "disabled": -258,
+        "enabled": -2,
+        "legacy": false,
+        "valid_base": true
+      }
+    },
+    {
+      "input_sha256": "58ac5542ce01b39d1d5da6329e6a448c540e484020df5a6f9ad8db51472598ae",
+      "name": "version--1",
+      "node": {
+        "auxpow": true,
+        "base": -2031873,
+        "chain": 31,
+        "disabled": -257,
+        "enabled": -1,
+        "legacy": false,
+        "valid_base": true
+      }
+    },
+    {
+      "input_sha256": "ae75f205a15f4a0d59d5ec1d6d1260f70ab68723664cc0e4b5ddf49a285b21b8",
+      "name": "version-0",
+      "node": {
+        "auxpow": false,
+        "base": 0,
+        "chain": 0,
+        "disabled": 0,
+        "enabled": 256,
+        "legacy": false,
+        "valid_base": true
+      }
+    },
+    {
+      "input_sha256": "d28892e6865ba4a6450df806062ba08b313e91145a47b0a7f4675c6556ee17a7",
+      "name": "version-1",
+      "node": {
+        "auxpow": false,
+        "base": 1,
+        "chain": 0,
+        "disabled": 1,
+        "enabled": 257,
+        "legacy": true,
+        "valid_base": true
+      }
+    },
+    {
+      "input_sha256": "4845ad579541e4e0c54e01cc31ca07a35e35bc89d1469215004677919d58f8dc",
+      "name": "version-2",
+      "node": {
+        "auxpow": false,
+        "base": 2,
+        "chain": 0,
+        "disabled": 2,
+        "enabled": 258,
+        "legacy": false,
+        "valid_base": true
+      }
+    },
+    {
+      "input_sha256": "0cbc1e78a726227d088724ee6eaae6c7199ba6c8dced7b2fc78ff8b7d1aaa2c2",
+      "name": "version-4",
+      "node": {
+        "auxpow": false,
+        "base": 4,
+        "chain": 0,
+        "disabled": 4,
+        "enabled": 260,
+        "legacy": false,
+        "valid_base": true
+      }
+    },
+    {
+      "input_sha256": "4162213a690cc068b01920fcb1147623173ab7956b373b5c0fbf504ab6f3f73d",
+      "name": "version-8",
+      "node": {
+        "auxpow": false,
+        "base": 8,
+        "chain": 0,
+        "disabled": 8,
+        "enabled": 264,
+        "legacy": false,
+        "valid_base": true
+      }
+    },
+    {
+      "input_sha256": "67aede13dd30c3882b977351143bf3c64006c30f776c1348bd21a092a908d1c4",
+      "name": "version-16",
+      "node": {
+        "auxpow": false,
+        "base": 16,
+        "chain": 0,
+        "disabled": 16,
+        "enabled": 272,
+        "legacy": false,
+        "valid_base": true
+      }
+    },
+    {
+      "input_sha256": "487ff5fc119b12dc79daf304906e8d88f2caa2e3a0101c7d1f9c8dfbedfc777e",
+      "name": "version-32",
+      "node": {
+        "auxpow": false,
+        "base": 32,
+        "chain": 0,
+        "disabled": 32,
+        "enabled": 288,
+        "legacy": false,
+        "valid_base": true
+      }
+    },
+    {
+      "input_sha256": "ccb724811a997d5c361e57b884f67ef6e6633bb0a6173ee2a875ac3b65d8542e",
+      "name": "version-64",
+      "node": {
+        "auxpow": false,
+        "base": 64,
+        "chain": 0,
+        "disabled": 64,
+        "enabled": 320,
+        "legacy": false,
+        "valid_base": true
+      }
+    },
+    {
+      "input_sha256": "c0300a7d9bb7ef987cf8ff271ff2b2e9e5ae272af21491cef2c0b4244be811ad",
+      "name": "version-128",
+      "node": {
+        "auxpow": false,
+        "base": 128,
+        "chain": 0,
+        "disabled": 128,
+        "enabled": 384,
+        "legacy": false,
+        "valid_base": true
+      }
+    },
+    {
+      "input_sha256": "bc3c0944578df86833086a0e7f6e52978f1db61032a03a9129833f30797bd4f2",
+      "name": "version-256",
+      "node": {
+        "auxpow": true,
+        "base": 0,
+        "chain": 0,
+        "disabled": 0,
+        "enabled": 256,
+        "legacy": false,
+        "valid_base": true
+      }
+    },
+    {
+      "input_sha256": "c887b6e91862957d2337146d75cccc7a94fa17f457d24989a207040751141062",
+      "name": "version-512",
+      "node": {
+        "auxpow": false,
+        "base": 512,
+        "chain": 0,
+        "disabled": 512,
+        "enabled": 768,
+        "legacy": false,
+        "valid_base": true
+      }
+    },
+    {
+      "input_sha256": "f2c6aafffae4d0b06e565ec1ffcc1c266df6dadb726071ab7b1d5c99ca703c5e",
+      "name": "version-1024",
+      "node": {
+        "auxpow": false,
+        "base": 1024,
+        "chain": 0,
+        "disabled": 1024,
+        "enabled": 1280,
+        "legacy": false,
+        "valid_base": true
+      }
+    },
+    {
+      "input_sha256": "1490833e18617f067895094c7f6f03cdcc301aedaed7d4fe270474a69d80b3bb",
+      "name": "version-2048",
+      "node": {
+        "auxpow": false,
+        "base": 2048,
+        "chain": 0,
+        "disabled": 2048,
+        "enabled": 2304,
+        "legacy": false,
+        "valid_base": true
+      }
+    },
+    {
+      "input_sha256": "717c836f1b58564c0fa87024c29fe7770b59d124f8e4bb98f7aadf962ea6a22a",
+      "name": "version-4096",
+      "node": {
+        "auxpow": false,
+        "base": 4096,
+        "chain": 0,
+        "disabled": 4096,
+        "enabled": 4352,
+        "legacy": false,
+        "valid_base": true
+      }
+    },
+    {
+      "input_sha256": "35fed5eb81e9d7a1306f6fa589aba6c3d8a83a50b6656f4c278f2df15bc6a6e6",
+      "name": "version-8192",
+      "node": {
+        "auxpow": false,
+        "base": 8192,
+        "chain": 0,
+        "disabled": 8192,
+        "enabled": 8448,
+        "legacy": false,
+        "valid_base": true
+      }
+    },
+    {
+      "input_sha256": "d91ed4d0510bcb1788a3b34d364bca057a19d5c7e959cafc8da67dc81dcc8fc9",
+      "name": "version-16384",
+      "node": {
+        "auxpow": false,
+        "base": 16384,
+        "chain": 0,
+        "disabled": 16384,
+        "enabled": 16640,
+        "legacy": false,
+        "valid_base": true
+      }
+    },
+    {
+      "input_sha256": "2c68c3bf641bccf6326e66f8c64a6cad37d8b5c92af0c3d711443924a20462ba",
+      "name": "version-32768",
+      "node": {
+        "auxpow": false,
+        "base": 32768,
+        "chain": 0,
+        "disabled": 32768,
+        "enabled": 33024,
+        "legacy": false,
+        "valid_base": true
+      }
+    },
+    {
+      "input_sha256": "e8872fbf6cd546d616d1f86ec60453dae52f8cd2f6c8116a78d904977855b5e9",
+      "name": "version-65535",
+      "node": {
+        "auxpow": true,
+        "base": 65279,
+        "chain": 0,
+        "disabled": 65279,
+        "enabled": 65535,
+        "legacy": false,
+        "valid_base": true
+      }
+    },
+    {
+      "input_sha256": "262cddc12f26a85dd20db869a0d8fd1807d7741f6fe29b3cd82ed09792c7c06a",
+      "name": "version-65536",
+      "node": {
+        "auxpow": false,
+        "base": 0,
+        "chain": 0,
+        "disabled": 65536,
+        "enabled": 65792,
+        "legacy": false,
+        "valid_base": false
+      }
+    },
+    {
+      "input_sha256": "a43259e7c729e6b76717ee9a20a1a051e9327c1fad5a71259148ee8795a5d8c1",
+      "name": "version-65537",
+      "node": {
+        "auxpow": false,
+        "base": 1,
+        "chain": 0,
+        "disabled": 65537,
+        "enabled": 65793,
+        "legacy": false,
+        "valid_base": false
+      }
+    },
+    {
+      "input_sha256": "031fe16f86fb07a4909b846b337b67f87fa41e368d14545f77612049e852328c",
+      "name": "version-131072",
+      "node": {
+        "auxpow": false,
+        "base": 0,
+        "chain": 0,
+        "disabled": 131072,
+        "enabled": 131328,
+        "legacy": false,
+        "valid_base": false
+      }
+    },
+    {
+      "input_sha256": "199dda6005c7c76500b626187f37c100b2cf6a0dbe00ec53d2e0a3c0f81b96ff",
+      "name": "version-262144",
+      "node": {
+        "auxpow": false,
+        "base": 0,
+        "chain": 0,
+        "disabled": 262144,
+        "enabled": 262400,
+        "legacy": false,
+        "valid_base": false
+      }
+    },
+    {
+      "input_sha256": "01e90c671dc0d898f8161ffbf4542a7962757fa4a8b7934f4f917b326b44d545",
+      "name": "version-524288",
+      "node": {
+        "auxpow": false,
+        "base": 0,
+        "chain": 0,
+        "disabled": 524288,
+        "enabled": 524544,
+        "legacy": false,
+        "valid_base": false
+      }
+    },
+    {
+      "input_sha256": "b0947fd9321e899ca6bc6514992a5c3fba4b363d45e185eb7b7aa13f1ed56854",
+      "name": "version-1048576",
+      "node": {
+        "auxpow": false,
+        "base": 0,
+        "chain": 0,
+        "disabled": 1048576,
+        "enabled": 1048832,
+        "legacy": false,
+        "valid_base": false
+      }
+    },
+    {
+      "input_sha256": "90608da80a53c2b1c65ece5217dcbdc043bf2df41b594fb1bdc0d4c338b2bfa9",
+      "name": "version-2097151",
+      "node": {
+        "auxpow": true,
+        "base": 65279,
+        "chain": 31,
+        "disabled": 2096895,
+        "enabled": 2097151,
+        "legacy": false,
+        "valid_base": false
+      }
+    },
+    {
+      "input_sha256": "a1fa15e083cc092c4e6351da13561d46848b62b583c75e61e940fb5d7a0c7479",
+      "name": "version-2097152",
+      "node": {
+        "auxpow": false,
+        "base": 2097152,
+        "chain": 0,
+        "disabled": 2097152,
+        "enabled": 2097408,
+        "legacy": false,
+        "valid_base": false
+      }
+    },
+    {
+      "input_sha256": "5daf457a6eabf6a456060a393807d78c0279d5e0ebba73084a3ebbe059572163",
+      "name": "version-4194304",
+      "node": {
+        "auxpow": false,
+        "base": 4194304,
+        "chain": 0,
+        "disabled": 4194304,
+        "enabled": 4194560,
+        "legacy": false,
+        "valid_base": false
+      }
+    },
+    {
+      "input_sha256": "ca25e9078e1fe10f86c1faa3b0aa4061517b468e659a05f5183033099e3eb5af",
+      "name": "version-8388608",
+      "node": {
+        "auxpow": false,
+        "base": 8388608,
+        "chain": 0,
+        "disabled": 8388608,
+        "enabled": 8388864,
+        "legacy": false,
+        "valid_base": false
+      }
+    },
+    {
+      "input_sha256": "6570e40101d0d88010abd9775ea60ec6ae894ed2e352abd35468ded4be5e89bf",
+      "name": "version-16777216",
+      "node": {
+        "auxpow": false,
+        "base": 16777216,
+        "chain": 0,
+        "disabled": 16777216,
+        "enabled": 16777472,
+        "legacy": false,
+        "valid_base": false
+      }
+    },
+    {
+      "input_sha256": "8abc04a2926343c5e5f8147c5fcec2b5cd8e9343d14272dff6f50348c95e88ca",
+      "name": "version-33554432",
+      "node": {
+        "auxpow": false,
+        "base": 33554432,
+        "chain": 0,
+        "disabled": 33554432,
+        "enabled": 33554688,
+        "legacy": false,
+        "valid_base": false
+      }
+    },
+    {
+      "input_sha256": "4dcfe1e27036c924448ca78c5b68b602afafe298a388d5e4494caf5104b9f4ea",
+      "name": "version-67108864",
+      "node": {
+        "auxpow": false,
+        "base": 67108864,
+        "chain": 0,
+        "disabled": 67108864,
+        "enabled": 67109120,
+        "legacy": false,
+        "valid_base": false
+      }
+    },
+    {
+      "input_sha256": "cadbdd22dde8051930b869ebbc62ac3a139773e1d0ef97d0d340fa7c73a96763",
+      "name": "version-134217728",
+      "node": {
+        "auxpow": false,
+        "base": 134217728,
+        "chain": 0,
+        "disabled": 134217728,
+        "enabled": 134217984,
+        "legacy": false,
+        "valid_base": false
+      }
+    },
+    {
+      "input_sha256": "70f41c5261c9c245edcac1bb3453a75c8b2d2b5fc85c290692ad1b02b6e3ecfa",
+      "name": "version-268435456",
+      "node": {
+        "auxpow": false,
+        "base": 268435456,
+        "chain": 0,
+        "disabled": 268435456,
+        "enabled": 268435712,
+        "legacy": false,
+        "valid_base": true
+      }
+    },
+    {
+      "input_sha256": "9ab41e94abb8063b5f84687aa7f922b6d8a08d9f464dd9836746eb84e01edc46",
+      "name": "version-268435457",
+      "node": {
+        "auxpow": false,
+        "base": 268435457,
+        "chain": 0,
+        "disabled": 268435457,
+        "enabled": 268435713,
+        "legacy": false,
+        "valid_base": true
+      }
+    },
+    {
+      "input_sha256": "bb46387d3ce8b0df9b38d856fde04ce57a10c8b3d2c5b328d228fd9d3a5797ec",
+      "name": "version-268500991",
+      "node": {
+        "auxpow": true,
+        "base": 268500735,
+        "chain": 0,
+        "disabled": 268500735,
+        "enabled": 268500991,
+        "legacy": false,
+        "valid_base": true
+      }
+    },
+    {
+      "input_sha256": "f9b327a87540265ee48c3488a897b7f4fef463ccbc46afba5e1b5e4de75f799b",
+      "name": "version-268500992",
+      "node": {
+        "auxpow": false,
+        "base": 268435456,
+        "chain": 0,
+        "disabled": 268500992,
+        "enabled": 268501248,
+        "legacy": false,
+        "valid_base": false
+      }
+    },
+    {
+      "input_sha256": "f142db7e22f9328fbdc76790ba7ba6619249e103a7554c4390663cffab07c60e",
+      "name": "version-536870912",
+      "node": {
+        "auxpow": false,
+        "base": 536870912,
+        "chain": 0,
+        "disabled": 536870912,
+        "enabled": 536871168,
+        "legacy": false,
+        "valid_base": true
+      }
+    },
+    {
+      "input_sha256": "b6548a40fe6bfe64cd1265de259667202a65be321c0a1c3c2719c16cf90500fe",
+      "name": "version-536870913",
+      "node": {
+        "auxpow": false,
+        "base": 536870913,
+        "chain": 0,
+        "disabled": 536870913,
+        "enabled": 536871169,
+        "legacy": false,
+        "valid_base": true
+      }
+    },
+    {
+      "input_sha256": "c9787a10f30bf77ec8e8e1bc04193052e73245a5b3af158f3bb11bb99a4c8261",
+      "name": "version-536936447",
+      "node": {
+        "auxpow": true,
+        "base": 536936191,
+        "chain": 0,
+        "disabled": 536936191,
+        "enabled": 536936447,
+        "legacy": false,
+        "valid_base": true
+      }
+    },
+    {
+      "input_sha256": "8b57b73bff921c77368c98378e4388fdb59d53570f96cf029e3979403e4fc3b9",
+      "name": "version-536936448",
+      "node": {
+        "auxpow": false,
+        "base": 536870912,
+        "chain": 0,
+        "disabled": 536936448,
+        "enabled": 536936704,
+        "legacy": false,
+        "valid_base": false
+      }
+    },
+    {
+      "input_sha256": "e81f14d5e3f6488e183898c3de0aa9ba27c6fb55ccbd8787e9850895bb88ef75",
+      "name": "version-1073741824",
+      "node": {
+        "auxpow": false,
+        "base": 1073741824,
+        "chain": 0,
+        "disabled": 1073741824,
+        "enabled": 1073742080,
+        "legacy": false,
+        "valid_base": true
+      }
+    },
+    {
+      "input_sha256": "7fbd94d33f50d2f775d435a5af112175963e2ddca09fb64de7fe4da9bf5ec1d0",
+      "name": "version-1073741825",
+      "node": {
+        "auxpow": false,
+        "base": 1073741825,
+        "chain": 0,
+        "disabled": 1073741825,
+        "enabled": 1073742081,
+        "legacy": false,
+        "valid_base": true
+      }
+    },
+    {
+      "input_sha256": "bb2eeadfb7fda417d868409623f9f4a39ee04747bda739bf36db13a9407c7875",
+      "name": "version-1073807359",
+      "node": {
+        "auxpow": true,
+        "base": 1073807103,
+        "chain": 0,
+        "disabled": 1073807103,
+        "enabled": 1073807359,
+        "legacy": false,
+        "valid_base": true
+      }
+    },
+    {
+      "input_sha256": "eed4aa22ab5446f2ee4e0df0431d3aedde58980a32e4d0fdd642793aa9314ed2",
+      "name": "version-1073807360",
+      "node": {
+        "auxpow": false,
+        "base": 1073741824,
+        "chain": 0,
+        "disabled": 1073807360,
+        "enabled": 1073807616,
+        "legacy": false,
+        "valid_base": false
+      }
+    },
+    {
+      "input_sha256": "2ec55ffff9a450c9304d63ed9af1c7b82127e91d36daf900460f76ce9521f2cf",
+      "name": "version-1879048192",
+      "node": {
+        "auxpow": false,
+        "base": 1879048192,
+        "chain": 0,
+        "disabled": 1879048192,
+        "enabled": 1879048448,
+        "legacy": false,
+        "valid_base": true
+      }
+    },
+    {
+      "input_sha256": "a1f9b1f8b77e6b2bea28a7e30c0f3f1c34f8c9f1d22fad155a9edec08afcf457",
+      "name": "version-1879048193",
+      "node": {
+        "auxpow": false,
+        "base": 1879048193,
+        "chain": 0,
+        "disabled": 1879048193,
+        "enabled": 1879048449,
+        "legacy": false,
+        "valid_base": true
+      }
+    },
+    {
+      "input_sha256": "d9a839406904a1921bd7c7f0f96d1f04525dec71fc4db1e02c486c636bdfc3db",
+      "name": "version-1879113727",
+      "node": {
+        "auxpow": true,
+        "base": 1879113471,
+        "chain": 0,
+        "disabled": 1879113471,
+        "enabled": 1879113727,
+        "legacy": false,
+        "valid_base": true
+      }
+    },
+    {
+      "input_sha256": "848e208025ec016e056108ef9894efe158f57fe2a52d00cef5a2a2239cb9ede9",
+      "name": "version-1879113728",
+      "node": {
+        "auxpow": false,
+        "base": 1879048192,
+        "chain": 0,
+        "disabled": 1879113728,
+        "enabled": 1879113984,
+        "legacy": false,
+        "valid_base": false
+      }
+    },
+    {
+      "input_sha256": "cb8cade6d2d9af3ab2641917d68d8de0d0f15e81d2c967296f9b8d89687546bc",
+      "name": "version-2147483647",
+      "node": {
+        "auxpow": true,
+        "base": 2145451775,
+        "chain": 31,
+        "disabled": 2147483391,
+        "enabled": 2147483647,
+        "legacy": false,
+        "valid_base": false
+      }
+    }
+  ],
+  "node_revision": "e4d42b37913c7cfc89e507130724e90dff466328",
+  "source_sha256": {
+    "src/auxpow.cpp": "42a0b99b76ccacae80e87be4414e5bdf5a9e7280abd1b165298bb2e8e62e2d06",
+    "src/auxpow.h": "a427f60e2db41378811ebf878719c0ec40380cdd052f412aceddc012cd940429",
+    "src/consensus/consensus.h": "782084d69d57d8de05a049db0e2a40033d7507c522d753efc4dec5c1191442a9",
+    "src/consensus/merkle.cpp": "cdef0e229c33130d8b59b5ca2a00714a93ac9a26f01e28b5567c655a08a65f87",
+    "src/consensus/tx_check.cpp": "cff7fdc5d0cdb009031cfb6ec223d01dc452ffda8380b92b5e634e697db88694",
+    "src/consensus/validation.h": "5472165c6bd37e26341b0d78cc3ec57dff0d32d2eddbd0a4d9c1fdae3f278158",
+    "src/primitives/block.h": "753c87f743da82a8e6201085770d1d22d895656cdd856b4b9632c05d95f17ba0",
+    "src/primitives/pureheader.h": "6a6843eeb16749c39799771494fed4e4ae5d231b78ca689e732de2ae7f5c58ca",
+    "src/primitives/transaction.h": "71d76cb456d255805cc24c1b79c6ae5d626a4c79415a4aa7d8420178414752ec",
+    "src/validation.cpp": "fd55054a35d09ac3e8de3621b3de9288cc3a83d57e3077f4cd59a90747cb4e38"
+  }
+}

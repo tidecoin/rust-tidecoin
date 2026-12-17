@@ -1,0 +1,1496 @@
+{
+  "cases": [
+    {
+      "input_sha256": "718810ab9d4f8c8532ab12513ecdfecc1a02cd371c77bd14ca09b03151c7463d",
+      "name": "value--9223372036854775808-witness-false",
+      "node": {
+        "base_size": 63,
+        "canonical": "02000000010000000000000000000000000000000000000000000000000000000000000000ffffffff025151ffffffff010000000000000080015178563412",
+        "decoded": true,
+        "stripped": "02000000010000000000000000000000000000000000000000000000000000000000000000ffffffff025151ffffffff010000000000000080015178563412",
+        "total_size": 63,
+        "txid": "4e70dbb46f66cfc6bacfd06a4379420da8325e7ce3b3c21f9197f0f55a92fbc5",
+        "values": [
+          -9223372036854775808
+        ],
+        "wtxid": "4e70dbb46f66cfc6bacfd06a4379420da8325e7ce3b3c21f9197f0f55a92fbc5"
+      }
+    },
+    {
+      "input_sha256": "728988a8615d921fd3fc75e1ff73c0f6e2053d46337f73863f08d2d480b22af2",
+      "name": "value--9223372036854775808-witness-true",
+      "node": {
+        "base_size": 63,
+        "canonical": "020000000001010000000000000000000000000000000000000000000000000000000000000000ffffffff025151ffffffff010000000000000080015102030102030078563412",
+        "decoded": true,
+        "stripped": "02000000010000000000000000000000000000000000000000000000000000000000000000ffffffff025151ffffffff010000000000000080015178563412",
+        "total_size": 71,
+        "txid": "4e70dbb46f66cfc6bacfd06a4379420da8325e7ce3b3c21f9197f0f55a92fbc5",
+        "values": [
+          -9223372036854775808
+        ],
+        "wtxid": "27c84a1e5ac607a5102012f68508cdaa5ae5218fa5004c2a42811ec6ebce59e2"
+      }
+    },
+    {
+      "input_sha256": "040e94778505e8057febef0300b3e03c139a9bfa025a33ce824ad906a2d265f6",
+      "name": "value--1-witness-false",
+      "node": {
+        "base_size": 63,
+        "canonical": "02000000010000000000000000000000000000000000000000000000000000000000000000ffffffff025151ffffffff01ffffffffffffffff015178563412",
+        "decoded": true,
+        "stripped": "02000000010000000000000000000000000000000000000000000000000000000000000000ffffffff025151ffffffff01ffffffffffffffff015178563412",
+        "total_size": 63,
+        "txid": "746041f118bc75cfad04a7116f57fd93e16fff35a29575fb39f9d0b62a158e77",
+        "values": [
+          -1
+        ],
+        "wtxid": "746041f118bc75cfad04a7116f57fd93e16fff35a29575fb39f9d0b62a158e77"
+      }
+    },
+    {
+      "input_sha256": "558b6f7148664fb45a264ff0ea04fd2b57487be08dc18a95ee616d1e9cc86eb7",
+      "name": "value--1-witness-true",
+      "node": {
+        "base_size": 63,
+        "canonical": "020000000001010000000000000000000000000000000000000000000000000000000000000000ffffffff025151ffffffff01ffffffffffffffff015102030102030078563412",
+        "decoded": true,
+        "stripped": "02000000010000000000000000000000000000000000000000000000000000000000000000ffffffff025151ffffffff01ffffffffffffffff015178563412",
+        "total_size": 71,
+        "txid": "746041f118bc75cfad04a7116f57fd93e16fff35a29575fb39f9d0b62a158e77",
+        "values": [
+          -1
+        ],
+        "wtxid": "f5878f4f1a4bac60c8f1e8e24e7f96021e55779fbcfc2f260c6ee45300155575"
+      }
+    },
+    {
+      "input_sha256": "1b091626af0e2d88260b8fd0a4ad1a10fe5af858467a67f021eac9548d1c6a13",
+      "name": "value-0-witness-false",
+      "node": {
+        "base_size": 63,
+        "canonical": "02000000010000000000000000000000000000000000000000000000000000000000000000ffffffff025151ffffffff010000000000000000015178563412",
+        "decoded": true,
+        "stripped": "02000000010000000000000000000000000000000000000000000000000000000000000000ffffffff025151ffffffff010000000000000000015178563412",
+        "total_size": 63,
+        "txid": "08da73f15193172be7ed15aed5ae425191e74fcd64ecb446156655577b3d1648",
+        "values": [
+          0
+        ],
+        "wtxid": "08da73f15193172be7ed15aed5ae425191e74fcd64ecb446156655577b3d1648"
+      }
+    },
+    {
+      "input_sha256": "ccfa17d8d607238bc0ecffdab63921acbeaa50862b99eb532b38469294b6f514",
+      "name": "value-0-witness-true",
+      "node": {
+        "base_size": 63,
+        "canonical": "020000000001010000000000000000000000000000000000000000000000000000000000000000ffffffff025151ffffffff010000000000000000015102030102030078563412",
+        "decoded": true,
+        "stripped": "02000000010000000000000000000000000000000000000000000000000000000000000000ffffffff025151ffffffff010000000000000000015178563412",
+        "total_size": 71,
+        "txid": "08da73f15193172be7ed15aed5ae425191e74fcd64ecb446156655577b3d1648",
+        "values": [
+          0
+        ],
+        "wtxid": "1d16c34ea8a90970b5c4a3ea8e5538d7f9278e6046f8271875d1cdddcc3707d5"
+      }
+    },
+    {
+      "input_sha256": "73bfe8e138bb2b5959b418c60f40a06b1c589753cd4181c144fdca7c9b621361",
+      "name": "value-1-witness-false",
+      "node": {
+        "base_size": 63,
+        "canonical": "02000000010000000000000000000000000000000000000000000000000000000000000000ffffffff025151ffffffff010100000000000000015178563412",
+        "decoded": true,
+        "stripped": "02000000010000000000000000000000000000000000000000000000000000000000000000ffffffff025151ffffffff010100000000000000015178563412",
+        "total_size": 63,
+        "txid": "223651e18add088282beb9d9f52c33290c53e8daca59fc205a408342f342c161",
+        "values": [
+          1
+        ],
+        "wtxid": "223651e18add088282beb9d9f52c33290c53e8daca59fc205a408342f342c161"
+      }
+    },
+    {
+      "input_sha256": "3b5c829ef945247eac88e10018b9af6f428b564c3ddb86188a716f020c940648",
+      "name": "value-1-witness-true",
+      "node": {
+        "base_size": 63,
+        "canonical": "020000000001010000000000000000000000000000000000000000000000000000000000000000ffffffff025151ffffffff010100000000000000015102030102030078563412",
+        "decoded": true,
+        "stripped": "02000000010000000000000000000000000000000000000000000000000000000000000000ffffffff025151ffffffff010100000000000000015178563412",
+        "total_size": 71,
+        "txid": "223651e18add088282beb9d9f52c33290c53e8daca59fc205a408342f342c161",
+        "values": [
+          1
+        ],
+        "wtxid": "1626846d60d8098039902e796d3efd4e053af7f17339b8e7b460be06d58b2fd1"
+      }
+    },
+    {
+      "input_sha256": "761dbb3ececdffd793e757a27cee3b09eb4afe6fb39e6f5326bc3ef65dc2ad3c",
+      "name": "value-2100000000000000-witness-false",
+      "node": {
+        "base_size": 63,
+        "canonical": "02000000010000000000000000000000000000000000000000000000000000000000000000ffffffff025151ffffffff010040075af0750700015178563412",
+        "decoded": true,
+        "stripped": "02000000010000000000000000000000000000000000000000000000000000000000000000ffffffff025151ffffffff010040075af0750700015178563412",
+        "total_size": 63,
+        "txid": "6b3e8ca604ee4614fe70f290cb0b219b3609820cff6036520a7ab3323594f80a",
+        "values": [
+          2100000000000000
+        ],
+        "wtxid": "6b3e8ca604ee4614fe70f290cb0b219b3609820cff6036520a7ab3323594f80a"
+      }
+    },
+    {
+      "input_sha256": "085bd68edd77ad26be41351561681402c632c0208b618fa2ab5a85080e293e55",
+      "name": "value-2100000000000000-witness-true",
+      "node": {
+        "base_size": 63,
+        "canonical": "020000000001010000000000000000000000000000000000000000000000000000000000000000ffffffff025151ffffffff010040075af0750700015102030102030078563412",
+        "decoded": true,
+        "stripped": "02000000010000000000000000000000000000000000000000000000000000000000000000ffffffff025151ffffffff010040075af0750700015178563412",
+        "total_size": 71,
+        "txid": "6b3e8ca604ee4614fe70f290cb0b219b3609820cff6036520a7ab3323594f80a",
+        "values": [
+          2100000000000000
+        ],
+        "wtxid": "2efda88ca922585a1767810aa14c7e271046e253b7c03348a8a877b7a14111e3"
+      }
+    },
+    {
+      "input_sha256": "fb8420dc432d5af10fb19a430901cf9aabaf8c3b64e57fbb3463a47f32cbfbbd",
+      "name": "value-2100000000000001-witness-false",
+      "node": {
+        "base_size": 63,
+        "canonical": "02000000010000000000000000000000000000000000000000000000000000000000000000ffffffff025151ffffffff010140075af0750700015178563412",
+        "decoded": true,
+        "stripped": "02000000010000000000000000000000000000000000000000000000000000000000000000ffffffff025151ffffffff010140075af0750700015178563412",
+        "total_size": 63,
+        "txid": "1c7457775aed4197ba366c489844d26c833574d0099bb205f6905207a5bae150",
+        "values": [
+          2100000000000001
+        ],
+        "wtxid": "1c7457775aed4197ba366c489844d26c833574d0099bb205f6905207a5bae150"
+      }
+    },
+    {
+      "input_sha256": "6aae894f975c67bd0e62fe38245a0b85279f0d6b55ed98b52e4b842537c3654f",
+      "name": "value-2100000000000001-witness-true",
+      "node": {
+        "base_size": 63,
+        "canonical": "020000000001010000000000000000000000000000000000000000000000000000000000000000ffffffff025151ffffffff010140075af0750700015102030102030078563412",
+        "decoded": true,
+        "stripped": "02000000010000000000000000000000000000000000000000000000000000000000000000ffffffff025151ffffffff010140075af0750700015178563412",
+        "total_size": 71,
+        "txid": "1c7457775aed4197ba366c489844d26c833574d0099bb205f6905207a5bae150",
+        "values": [
+          2100000000000001
+        ],
+        "wtxid": "516764c3f24e92a5797467830894f4e9666b8d087552f57b2086c3c74f53e588"
+      }
+    },
+    {
+      "input_sha256": "d066f7d5c21ca9e49567ddccf6967096b0a805be035afbad18916bf4babc736c",
+      "name": "value-9223372036854775807-witness-false",
+      "node": {
+        "base_size": 63,
+        "canonical": "02000000010000000000000000000000000000000000000000000000000000000000000000ffffffff025151ffffffff01ffffffffffffff7f015178563412",
+        "decoded": true,
+        "stripped": "02000000010000000000000000000000000000000000000000000000000000000000000000ffffffff025151ffffffff01ffffffffffffff7f015178563412",
+        "total_size": 63,
+        "txid": "7fa8bd97e450f75bd6b2176db05c7567a842f3b7c58a0fed25474885b88b9738",
+        "values": [
+          9223372036854775807
+        ],
+        "wtxid": "7fa8bd97e450f75bd6b2176db05c7567a842f3b7c58a0fed25474885b88b9738"
+      }
+    },
+    {
+      "input_sha256": "1386719929ec418f6d0b2abd510243d683d95024cc1b38734d92f244f3ba61f0",
+      "name": "value-9223372036854775807-witness-true",
+      "node": {
+        "base_size": 63,
+        "canonical": "020000000001010000000000000000000000000000000000000000000000000000000000000000ffffffff025151ffffffff01ffffffffffffff7f015102030102030078563412",
+        "decoded": true,
+        "stripped": "02000000010000000000000000000000000000000000000000000000000000000000000000ffffffff025151ffffffff01ffffffffffffff7f015178563412",
+        "total_size": 71,
+        "txid": "7fa8bd97e450f75bd6b2176db05c7567a842f3b7c58a0fed25474885b88b9738",
+        "values": [
+          9223372036854775807
+        ],
+        "wtxid": "c6feab25ffe36aab02af9b7ccdf3da60cf68ad078d52b0481459dfe4f610edf7"
+      }
+    },
+    {
+      "input_sha256": "0f2585998282fc96d43929f94050a5de06eabede1449812c093401eccdc8f8a9",
+      "name": "outputs-0",
+      "node": {
+        "base_size": 53,
+        "canonical": "020000000001010000000000000000000000000000000000000000000000000000000000000000ffffffff025151ffffffff0002030102030078563412",
+        "decoded": true,
+        "stripped": "02000000010000000000000000000000000000000000000000000000000000000000000000ffffffff025151ffffffff0078563412",
+        "total_size": 61,
+        "txid": "c56ca7231194954154e27efd1f078c3af3f5cf8ec737ccbbefbec4219ef0def3",
+        "values": [],
+        "wtxid": "cb27132a4355e23f14028e896f6e14f5c9bf78ffc57fc062d570d2edc3b4ec96"
+      }
+    },
+    {
+      "input_sha256": "dc510ea586378ae6a45b6e710d9e88848f27f6acb574d9515bcb827cb6ec122a",
+      "name": "outputs-2",
+      "node": {
+        "base_size": 73,
+        "canonical": "020000000001010000000000000000000000000000000000000000000000000000000000000000ffffffff025151ffffffff02ffffffffffffff7f0151ffffffffffffff7f015102030102030078563412",
+        "decoded": true,
+        "stripped": "02000000010000000000000000000000000000000000000000000000000000000000000000ffffffff025151ffffffff02ffffffffffffff7f0151ffffffffffffff7f015178563412",
+        "total_size": 81,
+        "txid": "0f0c7b84ae2aa92c3cbaa3fd80e7b5ae8c04c542d434e529d2c03969662c9e60",
+        "values": [
+          9223372036854775807,
+          9223372036854775807
+        ],
+        "wtxid": "95bd5fcb17d898f14429c2e2c46b8446639a0e405caab20780790a8abe6729eb"
+      }
+    },
+    {
+      "input_sha256": "7c49e16635021999c395e9b1ce3c7e0a86cfb7e81d16f4945068df87f69fd347",
+      "name": "outputs-252",
+      "node": {
+        "base_size": 2573,
+        "canonical": "020000000001010000000000000000000000000000000000000000000000000000000000000000ffffffff025151fffffffffcffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f015102030102030078563412",
+        "decoded": true,
+        "stripped": "02000000010000000000000000000000000000000000000000000000000000000000000000ffffffff025151fffffffffcffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f015178563412",
+        "total_size": 2581,
+        "txid": "05167b7c9e1168596280c10a95c993ffdc1cc5b0a69ca9db85208964fedb966d",
+        "values": [
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807
+        ],
+        "wtxid": "9205bd1e3a820f52c1853514e75f7c5b71455d184f8e6aedb4cf41833598d8a1"
+      }
+    },
+    {
+      "input_sha256": "e65600d0684122e1214d16659282a1aa7ecbf243234ef594ada8c5b6a992c4d1",
+      "name": "outputs-253",
+      "node": {
+        "base_size": 2585,
+        "canonical": "020000000001010000000000000000000000000000000000000000000000000000000000000000ffffffff025151fffffffffdfd00ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f015102030102030078563412",
+        "decoded": true,
+        "stripped": "02000000010000000000000000000000000000000000000000000000000000000000000000ffffffff025151fffffffffdfd00ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f0151ffffffffffffff7f015178563412",
+        "total_size": 2593,
+        "txid": "5c49d6c66eb4eabdf15dc9cf05b6631dfab44648eb14a043efa68718553c6772",
+        "values": [
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807,
+          9223372036854775807
+        ],
+        "wtxid": "3662d3dee80eadea71025a6eb7208224e4bbe5d08402c681d6c9006a412dfbcb"
+      }
+    },
+    {
+      "input_sha256": "c3c4f5129d8d16d94f94496e60a2d72ce5361878fc95c3f09f3a472f7f8a4c20",
+      "name": "long-scripts",
+      "node": {
+        "base_size": 570,
+        "canonical": "02000000010000000000000000000000000000000000000000000000000000000000000000fffffffffdfd0061616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161ffffffff01fffffffffffffffffdfd005151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515178563412",
+        "decoded": true,
+        "stripped": "02000000010000000000000000000000000000000000000000000000000000000000000000fffffffffdfd0061616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161ffffffff01fffffffffffffffffdfd005151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515151515178563412",
+        "total_size": 570,
+        "txid": "025f346db58966ee2c6f443903cd17e7e04a5a612317298ef85cba2ea2587866",
+        "values": [
+          -1
+        ],
+        "wtxid": "025f346db58966ee2c6f443903cd17e7e04a5a612317298ef85cba2ea2587866"
+      }
+    },
+    {
+      "input_sha256": "15ef4e99c08d5698fd0015075f3e492e41e2258dfe585cd2e1fa9bf5efaa6b1b",
+      "name": "duplicate-inputs",
+      "node": {
+        "base_size": 116,
+        "canonical": "02000000020000000000000000000000000000000000000000000000000000000000000000ffffffff025151ffffffff0000000000000000000000000000000000000000000000000000000000000000ffffffff025151ffffffff02ffffffffffffff7f0151ffffffffffffff7f015178563412",
+        "decoded": true,
+        "stripped": "02000000020000000000000000000000000000000000000000000000000000000000000000ffffffff025151ffffffff0000000000000000000000000000000000000000000000000000000000000000ffffffff025151ffffffff02ffffffffffffff7f0151ffffffffffffff7f015178563412",
+        "total_size": 116,
+        "txid": "d9c35fcebdabd4b2e09a5fd7559041d0c1342da6358ddadb18ff3f6f4d917fa0",
+        "values": [
+          9223372036854775807,
+          9223372036854775807
+        ],
+        "wtxid": "d9c35fcebdabd4b2e09a5fd7559041d0c1342da6358ddadb18ff3f6f4d917fa0"
+      }
+    },
+    {
+      "input_sha256": "91c6c555101e9317dc76904946c766b424551af9be853ddf7ad2f04753299e65",
+      "name": "empty-legacy",
+      "node": {
+        "base_size": 10,
+        "canonical": "02000000000078563412",
+        "decoded": true,
+        "stripped": "02000000000078563412",
+        "total_size": 10,
+        "txid": "8fdd006656f2c86c365ef66c8978e54ece4c953adff0f3a9b97cbd4f0ca1038f",
+        "values": [],
+        "wtxid": "8fdd006656f2c86c365ef66c8978e54ece4c953adff0f3a9b97cbd4f0ca1038f"
+      }
+    },
+    {
+      "input_sha256": "eb549267792f1ec4f641071330cd8cca10f0508a204a6f2d4cc6a25b56c50a7f",
+      "name": "empty-witness-marker",
+      "node": {
+        "decode_error": "Superfluous witness record: iostream error",
+        "decoded": false
+      }
+    },
+    {
+      "input_sha256": "6857d21251f4c51d32775418ee0a19cf8a424890728be7a4a4a2bad392bd9e4f",
+      "name": "superfluous-witness",
+      "node": {
+        "decode_error": "Superfluous witness record: iostream error",
+        "decoded": false
+      }
+    },
+    {
+      "input_sha256": "61ec23d83aeb5a581aaa7894bb220e5bb5920624c988f8356435c255d1574100",
+      "name": "unknown-flag-2",
+      "node": {
+        "decode_error": "Unknown transaction optional data: iostream error",
+        "decoded": false
+      }
+    },
+    {
+      "input_sha256": "3e25f1c17565d2b4cf2b899107a105d6673f1c26f9b1054dd861660d5ff4455e",
+      "name": "unknown-flag-3",
+      "node": {
+        "decode_error": "Unknown transaction optional data: iostream error",
+        "decoded": false
+      }
+    },
+    {
+      "input_sha256": "3e0b7400afc1b6c1881c88fd2221c7b17a64a9702c6d259d0c9c7d6f69d4f875",
+      "name": "unknown-flag-255",
+      "node": {
+        "decode_error": "Unknown transaction optional data: iostream error",
+        "decoded": false
+      }
+    },
+    {
+      "input_sha256": "9018aacdd2d735563cfe58133b8ecef4780940807f64a968ee5ffa3dd84f14ac",
+      "name": "nonminimal-input-count",
+      "node": {
+        "decode_error": "non-canonical ReadCompactSize(): iostream error",
+        "decoded": false
+      }
+    },
+    {
+      "input_sha256": "10068947ba09b8c6ee893efc2cf27bd658b6f86e3b9cef5e7ab02b05ea70846e",
+      "name": "nonminimal-output-count",
+      "node": {
+        "decode_error": "non-canonical ReadCompactSize(): iostream error",
+        "decoded": false
+      }
+    },
+    {
+      "input_sha256": "74aa78c721176c62d5929ee187b9335a40988ce4709f89e9c21f233621409551",
+      "name": "trailing",
+      "node": {
+        "decode_error": "trailing transaction bytes",
+        "decoded": false
+      }
+    },
+    {
+      "input_sha256": "94165c705150d8790a6c26bcbc8eb2af1db2798ae073782e7624f8d0ea345f1c",
+      "name": "truncated-0",
+      "node": {
+        "decode_error": "invalid transaction hex",
+        "decoded": false
+      }
+    },
+    {
+      "input_sha256": "ad70f441a5d6314afbb556691da6e91fe8e871e3a7172c828b0222d7a99f5893",
+      "name": "truncated-1",
+      "node": {
+        "decode_error": "DataStream::read(): end of data: iostream error",
+        "decoded": false
+      }
+    },
+    {
+      "input_sha256": "72334190a5fa3a4d66855edb200c25f243fafadeae48e6b39fcb50363db0b06c",
+      "name": "truncated-2",
+      "node": {
+        "decode_error": "DataStream::read(): end of data: iostream error",
+        "decoded": false
+      }
+    },
+    {
+      "input_sha256": "e860ea8df90f6b05535f57a1e618822e479346be94466625488be8a425dace73",
+      "name": "truncated-3",
+      "node": {
+        "decode_error": "DataStream::read(): end of data: iostream error",
+        "decoded": false
+      }
+    },
+    {
+      "input_sha256": "101d22f4c3fd43d6a5b4bfa8eca56f1789a7380a5b14ee5edbca20fcb033ad3d",
+      "name": "truncated-4",
+      "node": {
+        "decode_error": "DataStream::read(): end of data: iostream error",
+        "decoded": false
+      }
+    },
+    {
+      "input_sha256": "fc4ef5c7dd2e6a7bf7fc48485be935f2ece8fe36afbc8b8170bdd250227ff63f",
+      "name": "truncated-5",
+      "node": {
+        "decode_error": "DataStream::read(): end of data: iostream error",
+        "decoded": false
+      }
+    },
+    {
+      "input_sha256": "4f3dcfe5945180940ad2ce1f23cb5fa3090f84929fc734d41b092241b5325a25",
+      "name": "truncated-6",
+      "node": {
+        "decode_error": "DataStream::read(): end of data: iostream error",
+        "decoded": false
+      }
+    },
+    {
+      "input_sha256": "3de7a230cb34a69ec87efef9869987738b443e20e6e5093d546e65cbe7ad81e0",
+      "name": "truncated-7",
+      "node": {
+        "decode_error": "DataStream::read(): end of data: iostream error",
+        "decoded": false
+      }
+    },
+    {
+      "input_sha256": "a298e2b96c6ab5161369ff5b0b66a682eb53d40cfc7c2e66a6df098b57d54053",
+      "name": "truncated-8",
+      "node": {
+        "decode_error": "DataStream::read(): end of data: iostream error",
+        "decoded": false
+      }
+    },
+    {
+      "input_sha256": "3387e0127f719e06328145a3403b7154d898234d6b938b17884e978286c25c90",
+      "name": "truncated-9",
+      "node": {
+        "decode_error": "DataStream::read(): end of data: iostream error",
+        "decoded": false
+      }
+    },
+    {
+      "input_sha256": "50d41c460f25d8d8e2edfc621c59eeb8bc33b93f4cdc4a2c931c27f0841bf4ff",
+      "name": "truncated-10",
+      "node": {
+        "decode_error": "DataStream::read(): end of data: iostream error",
+        "decoded": false
+      }
+    },
+    {
+      "input_sha256": "6b6b2b2514d23fee5db8ba9367560e3f500842169ff3deda0c036be9443305b9",
+      "name": "truncated-11",
+      "node": {
+        "decode_error": "DataStream::read(): end of data: iostream error",
+        "decoded": false
+      }
+    },
+    {
+      "input_sha256": "9eb519703536a8535efc2706157113b56b704a371bead6f26e8787f12e8f9255",
+      "name": "truncated-12",
+      "node": {
+        "decode_error": "DataStream::read(): end of data: iostream error",
+        "decoded": false
+      }
+    },
+    {
+      "input_sha256": "5d39bc5d3b7f7f7daf8a313c61e47f6b20332f797164bba32b75fef5769aad85",
+      "name": "truncated-13",
+      "node": {
+        "decode_error": "DataStream::read(): end of data: iostream error",
+        "decoded": false
+      }
+    },
+    {
+      "input_sha256": "e27134b052a999e03e5982ab4726a50e01826f769430f84a684a1ba69f203d50",
+      "name": "truncated-14",
+      "node": {
+        "decode_error": "DataStream::read(): end of data: iostream error",
+        "decoded": false
+      }
+    },
+    {
+      "input_sha256": "968a1eca893044d364c6cc513fc461d2c751b6e68cd256c240e2cf400a90cf05",
+      "name": "truncated-15",
+      "node": {
+        "decode_error": "DataStream::read(): end of data: iostream error",
+        "decoded": false
+      }
+    },
+    {
+      "input_sha256": "6e2db577e0a35d427b5aa92c67ad448deb7d7e05ee23b64640b2d447a95ed7e2",
+      "name": "truncated-16",
+      "node": {
+        "decode_error": "DataStream::read(): end of data: iostream error",
+        "decoded": false
+      }
+    },
+    {
+      "input_sha256": "2dadc1ce912ac3d81b05095eaa365c4a43bd66b37e60ac000005e7e380f83b25",
+      "name": "truncated-17",
+      "node": {
+        "decode_error": "DataStream::read(): end of data: iostream error",
+        "decoded": false
+      }
+    },
+    {
+      "input_sha256": "dc8f8b7fec095fbc814151bf40aefe825a1c6d16f948fdbfe44aec7418df5973",
+      "name": "truncated-18",
+      "node": {
+        "decode_error": "DataStream::read(): end of data: iostream error",
+        "decoded": false
+      }
+    },
+    {
+      "input_sha256": "29ea811165ed3dd10563e1a8b49ea5f64bb898d5f226596ba2062fc5eb98c62b",
+      "name": "truncated-19",
+      "node": {
+        "decode_error": "DataStream::read(): end of data: iostream error",
+        "decoded": false
+      }
+    },
+    {
+      "input_sha256": "a41869fcb256ef6d8938f6321e9e6cef5c00bf9cb2bffcb23096219f6e6e4cec",
+      "name": "truncated-20",
+      "node": {
+        "decode_error": "DataStream::read(): end of data: iostream error",
+        "decoded": false
+      }
+    },
+    {
+      "input_sha256": "500ca8e3a682af73ea1cef3f7df3cde2ed494c7031712c6f1593caa7aec857cc",
+      "name": "truncated-21",
+      "node": {
+        "decode_error": "DataStream::read(): end of data: iostream error",
+        "decoded": false
+      }
+    },
+    {
+      "input_sha256": "89801121eb3a126bb768cc3247ea3e06c5ec0be04817d07d063644c3de7af2cd",
+      "name": "truncated-22",
+      "node": {
+        "decode_error": "DataStream::read(): end of data: iostream error",
+        "decoded": false
+      }
+    },
+    {
+      "input_sha256": "5f5233f35035f5545f9883f28f5a2bd0fd403dd14d1a1f05b4d361f8e2ec3ef2",
+      "name": "truncated-23",
+      "node": {
+        "decode_error": "DataStream::read(): end of data: iostream error",
+        "decoded": false
+      }
+    },
+    {
+      "input_sha256": "4202c944a6858e3fe20d4fab8f6a2bde1334279e4929d24e9bd6c9d258b24905",
+      "name": "truncated-24",
+      "node": {
+        "decode_error": "DataStream::read(): end of data: iostream error",
+        "decoded": false
+      }
+    },
+    {
+      "input_sha256": "2b9b37bcc4d3ab95542c0fd002f51d394ff0f55be752c8e5d5a4ce149529fa4d",
+      "name": "truncated-25",
+      "node": {
+        "decode_error": "DataStream::read(): end of data: iostream error",
+        "decoded": false
+      }
+    },
+    {
+      "input_sha256": "48c9dbb4b6c27c85019770af58ce38ef8633ca28f902199c7af8b12808ca838f",
+      "name": "truncated-26",
+      "node": {
+        "decode_error": "DataStream::read(): end of data: iostream error",
+        "decoded": false
+      }
+    },
+    {
+      "input_sha256": "7cb99b15de46b73b2e4ae2bc1182b839fbdacf38b3c396d34ccc19b1caf76177",
+      "name": "truncated-27",
+      "node": {
+        "decode_error": "DataStream::read(): end of data: iostream error",
+        "decoded": false
+      }
+    },
+    {
+      "input_sha256": "7e0ff403e9578c0cf45fed37d33c2a02797360ac31f48eaf743fa58c80bb35bb",
+      "name": "truncated-28",
+      "node": {
+        "decode_error": "DataStream::read(): end of data: iostream error",
+        "decoded": false
+      }
+    },
+    {
+      "input_sha256": "22af31006be21e4c775c4ac0b0daefa68119ad156676398128e548f8e5a95a7f",
+      "name": "truncated-29",
+      "node": {
+        "decode_error": "DataStream::read(): end of data: iostream error",
+        "decoded": false
+      }
+    },
+    {
+      "input_sha256": "5dc78725e4fe2017095e7813766b72ffa583964c734ee4e09b1303b19fcc8e25",
+      "name": "truncated-30",
+      "node": {
+        "decode_error": "DataStream::read(): end of data: iostream error",
+        "decoded": false
+      }
+    },
+    {
+      "input_sha256": "d836ef3db3164b4dcdb957fb4be41040371072eccec151820c25a7f5396771e2",
+      "name": "truncated-31",
+      "node": {
+        "decode_error": "DataStream::read(): end of data: iostream error",
+        "decoded": false
+      }
+    },
+    {
+      "input_sha256": "01b3b2b2931bb3a75f62c49fc41962efc915eae09fcda8221494bad02f041ddd",
+      "name": "truncated-32",
+      "node": {
+        "decode_error": "DataStream::read(): end of data: iostream error",
+        "decoded": false
+      }
+    },
+    {
+      "input_sha256": "8c2487da4cc1fd8e5363175dce0659d44b3b5cfa0377b118f9b4dbd32bd715cb",
+      "name": "truncated-33",
+      "node": {
+        "decode_error": "DataStream::read(): end of data: iostream error",
+        "decoded": false
+      }
+    },
+    {
+      "input_sha256": "6924b856a11e14b8844d0e0d63923acf096d2a25681e54b5becdebb159fdf66c",
+      "name": "truncated-34",
+      "node": {
+        "decode_error": "DataStream::read(): end of data: iostream error",
+        "decoded": false
+      }
+    },
+    {
+      "input_sha256": "bed553044c4cbd8d72d4032fe80211e02e3d19577a8000d6f133631417b2dd5f",
+      "name": "truncated-35",
+      "node": {
+        "decode_error": "DataStream::read(): end of data: iostream error",
+        "decoded": false
+      }
+    },
+    {
+      "input_sha256": "0b073b8a5830e68ea27e4e1c730b2d0f92335752b51e5b09157be2ed434cae4e",
+      "name": "truncated-36",
+      "node": {
+        "decode_error": "DataStream::read(): end of data: iostream error",
+        "decoded": false
+      }
+    },
+    {
+      "input_sha256": "940bdf2b6707a76cb3fe8351a0ef9fe7b3f21c39f16450c0d4f671dc8d8a5656",
+      "name": "truncated-37",
+      "node": {
+        "decode_error": "DataStream::read(): end of data: iostream error",
+        "decoded": false
+      }
+    },
+    {
+      "input_sha256": "68eafbbf5a197caf007a0887f5f1e984e1dee3b68074aa7cd35770e2966b7874",
+      "name": "truncated-38",
+      "node": {
+        "decode_error": "DataStream::read(): end of data: iostream error",
+        "decoded": false
+      }
+    },
+    {
+      "input_sha256": "160e7dd826164d65f2fbed796ba17cb7f9f9ac58e252f79cdda0d1dd0238daf4",
+      "name": "truncated-39",
+      "node": {
+        "decode_error": "DataStream::read(): end of data: iostream error",
+        "decoded": false
+      }
+    },
+    {
+      "input_sha256": "0452b15ef6f0226a7b3699d1d1658db9b30a48db4078896671fc2d8041d3afa7",
+      "name": "truncated-40",
+      "node": {
+        "decode_error": "DataStream::read(): end of data: iostream error",
+        "decoded": false
+      }
+    },
+    {
+      "input_sha256": "a51f4dc8c5087fad79f63eea55cbe76f10b01c86f2cf132a98adbc905017a833",
+      "name": "truncated-41",
+      "node": {
+        "decode_error": "DataStream::read(): end of data: iostream error",
+        "decoded": false
+      }
+    },
+    {
+      "input_sha256": "e471b413cd71d91bd6686fa06f27172bd14c91e136335232a8de6fcb35e61b10",
+      "name": "truncated-42",
+      "node": {
+        "decode_error": "DataStream::read(): end of data: iostream error",
+        "decoded": false
+      }
+    },
+    {
+      "input_sha256": "a87dbb91e436ef8b94da108a27fac58bb3b1d3026cc6270a245d331996eb2085",
+      "name": "truncated-43",
+      "node": {
+        "decode_error": "DataStream::read(): end of data: iostream error",
+        "decoded": false
+      }
+    },
+    {
+      "input_sha256": "d9564b157d4c931f5c8e855546d7e2bb1bc60abfc7a99376c8cc57295d1c4e9d",
+      "name": "truncated-44",
+      "node": {
+        "decode_error": "DataStream::read(): end of data: iostream error",
+        "decoded": false
+      }
+    },
+    {
+      "input_sha256": "c9e8fd3655636a98866d6d6430fd93216b58efca6faf30a9e364df9180600fee",
+      "name": "truncated-45",
+      "node": {
+        "decode_error": "DataStream::read(): end of data: iostream error",
+        "decoded": false
+      }
+    },
+    {
+      "input_sha256": "88fb876fb5fff89309fa987d761a0f3c611e82ad417fa2616878c3ae9601357f",
+      "name": "truncated-46",
+      "node": {
+        "decode_error": "DataStream::read(): end of data: iostream error",
+        "decoded": false
+      }
+    },
+    {
+      "input_sha256": "a5d8bca4d454587b6e29dd666d69bcc3dc5062c66fea09a23099d4e7564ca50b",
+      "name": "truncated-47",
+      "node": {
+        "decode_error": "DataStream::read(): end of data: iostream error",
+        "decoded": false
+      }
+    },
+    {
+      "input_sha256": "ceeec7df1f55973a58bdc818933875d3c3d932d31bc051d2dd43336f28874254",
+      "name": "truncated-48",
+      "node": {
+        "decode_error": "DataStream::read(): end of data: iostream error",
+        "decoded": false
+      }
+    },
+    {
+      "input_sha256": "410d5301b6a76dbf566c7aa9ccf5cdd90ca03f47fc1575b48cd94a1d98b48f3c",
+      "name": "truncated-49",
+      "node": {
+        "decode_error": "DataStream::read(): end of data: iostream error",
+        "decoded": false
+      }
+    },
+    {
+      "input_sha256": "fcdcd6c636437c70de1013f7a8812f2ea5d16d048bd1fdce3fcace40791d9593",
+      "name": "truncated-50",
+      "node": {
+        "decode_error": "DataStream::read(): end of data: iostream error",
+        "decoded": false
+      }
+    },
+    {
+      "input_sha256": "616795319a2b1489c42ce5d791c5d0f63642c7a9a2c4b6a06ce497a8641227dc",
+      "name": "truncated-51",
+      "node": {
+        "decode_error": "DataStream::read(): end of data: iostream error",
+        "decoded": false
+      }
+    },
+    {
+      "input_sha256": "93f6e7be766d40d7f9d2005f5b5f1c01f45e25e244d5d0c2b533ed54eb4c0fcb",
+      "name": "truncated-52",
+      "node": {
+        "decode_error": "DataStream::read(): end of data: iostream error",
+        "decoded": false
+      }
+    },
+    {
+      "input_sha256": "a2efff116264df29cd75ba9ead06ad970bee44e20f3d58f2a2f95470c8673093",
+      "name": "truncated-53",
+      "node": {
+        "decode_error": "DataStream::read(): end of data: iostream error",
+        "decoded": false
+      }
+    },
+    {
+      "input_sha256": "0d7ada7f66e6f19daed926dcca00a283736b08e4db85faebc5c15892ca2ab5c3",
+      "name": "truncated-54",
+      "node": {
+        "decode_error": "DataStream::read(): end of data: iostream error",
+        "decoded": false
+      }
+    },
+    {
+      "input_sha256": "c6783634f5d1831af131c8d7f471dec22501ceca1e47416a2cef9d9fd6d3f610",
+      "name": "truncated-55",
+      "node": {
+        "decode_error": "DataStream::read(): end of data: iostream error",
+        "decoded": false
+      }
+    },
+    {
+      "input_sha256": "644f47abf64e1792e71841dd8ba7630bbe427a377ca085ae583b7d4c64690eb6",
+      "name": "truncated-56",
+      "node": {
+        "decode_error": "DataStream::read(): end of data: iostream error",
+        "decoded": false
+      }
+    },
+    {
+      "input_sha256": "0cdbe7144c4aea8d7fa46b6c832e279a45f8b1a83c237a1feebc5e7fcb5db75e",
+      "name": "truncated-57",
+      "node": {
+        "decode_error": "DataStream::read(): end of data: iostream error",
+        "decoded": false
+      }
+    },
+    {
+      "input_sha256": "9076601815f5322a5e60f3581ec836f529dd3d42956ee21849f9dd7baa118504",
+      "name": "truncated-58",
+      "node": {
+        "decode_error": "DataStream::read(): end of data: iostream error",
+        "decoded": false
+      }
+    },
+    {
+      "input_sha256": "acfd39bda51c5440316aa67d26aad725c5ccd58bbd6332181e3a8c82db5427b8",
+      "name": "truncated-59",
+      "node": {
+        "decode_error": "DataStream::read(): end of data: iostream error",
+        "decoded": false
+      }
+    },
+    {
+      "input_sha256": "c7d0bd65b2efb4b3fa2001c95d65c54122038d24bf7a9e7153fc45dc0ca7edae",
+      "name": "truncated-60",
+      "node": {
+        "decode_error": "DataStream::read(): end of data: iostream error",
+        "decoded": false
+      }
+    },
+    {
+      "input_sha256": "e09b1779f7a785a3af3f6152e94168a4a5b2928d661b4b72ec1838f8accc7e1a",
+      "name": "truncated-61",
+      "node": {
+        "decode_error": "DataStream::read(): end of data: iostream error",
+        "decoded": false
+      }
+    },
+    {
+      "input_sha256": "4b5d4f4acb80b3a515949f92768fc425d087f586cc5073a92110cafc9bb5eba8",
+      "name": "truncated-62",
+      "node": {
+        "decode_error": "DataStream::read(): end of data: iostream error",
+        "decoded": false
+      }
+    },
+    {
+      "input_sha256": "d8e1cc3fa3150323656bcec138f19aebf0e797addbdcf90c060ce39dd53a2348",
+      "name": "truncated-63",
+      "node": {
+        "decode_error": "DataStream::read(): end of data: iostream error",
+        "decoded": false
+      }
+    },
+    {
+      "input_sha256": "2905191b4998c018e9fec64165dbb5c82e34be77d1a72146d71e6da2ecf4054d",
+      "name": "truncated-64",
+      "node": {
+        "decode_error": "DataStream::read(): end of data: iostream error",
+        "decoded": false
+      }
+    },
+    {
+      "input_sha256": "2d6ed232d4a861b9e5c5c59339b961b57ecade8d0fa81ddf6d283bffc0e176ea",
+      "name": "truncated-65",
+      "node": {
+        "decode_error": "DataStream::read(): end of data: iostream error",
+        "decoded": false
+      }
+    },
+    {
+      "input_sha256": "81449d66132c9f1ee7f66436f8963689f9346da77b09fa857975a0554f2d6e43",
+      "name": "truncated-66",
+      "node": {
+        "decode_error": "DataStream::read(): end of data: iostream error",
+        "decoded": false
+      }
+    },
+    {
+      "input_sha256": "e50cec111e696214d966f4eefab120af925070f18dd92beac6c30643955f8e58",
+      "name": "truncated-67",
+      "node": {
+        "decode_error": "DataStream::read(): end of data: iostream error",
+        "decoded": false
+      }
+    },
+    {
+      "input_sha256": "198d59b8a04296cd8f65cd802b8d222502cd386275d7e9ded9de5ce9827451bd",
+      "name": "truncated-68",
+      "node": {
+        "decode_error": "DataStream::read(): end of data: iostream error",
+        "decoded": false
+      }
+    },
+    {
+      "input_sha256": "a477827bc162e7f5519c18aebe2920462682242a8f25e8d032339a5f73e1490c",
+      "name": "truncated-69",
+      "node": {
+        "decode_error": "DataStream::read(): end of data: iostream error",
+        "decoded": false
+      }
+    },
+    {
+      "input_sha256": "de137fa7020daceb53e4ac03521e5609d3c8c0dcc686885f7ae0156274e4c498",
+      "name": "truncated-70",
+      "node": {
+        "decode_error": "DataStream::read(): end of data: iostream error",
+        "decoded": false
+      }
+    },
+    {
+      "input_sha256": "38f235bd533795f90ac3addf46a89092f294ab72c65af116f1d17d2479b7c16c",
+      "name": "ordinary-conversion",
+      "node": {
+        "base_size": 62,
+        "canonical": "02000000010000000000000000000000000000000000000000000000000000000000000000ffffffff025151ffffffff0101000000000000000000000000",
+        "decoded": true,
+        "stripped": "02000000010000000000000000000000000000000000000000000000000000000000000000ffffffff025151ffffffff0101000000000000000000000000",
+        "total_size": 62,
+        "txid": "081f9ebbd84af2d49cad3922e5b73bf5c3c12eda40426254570ce8e54f8feb9f",
+        "values": [
+          1
+        ],
+        "wtxid": "081f9ebbd84af2d49cad3922e5b73bf5c3c12eda40426254570ce8e54f8feb9f"
+      }
+    }
+  ],
+  "node_revision": "e4d42b37913c7cfc89e507130724e90dff466328",
+  "source_sha256": {
+    "src/auxpow.cpp": "42a0b99b76ccacae80e87be4414e5bdf5a9e7280abd1b165298bb2e8e62e2d06",
+    "src/auxpow.h": "a427f60e2db41378811ebf878719c0ec40380cdd052f412aceddc012cd940429",
+    "src/primitives/transaction.h": "71d76cb456d255805cc24c1b79c6ae5d626a4c79415a4aa7d8420178414752ec",
+    "src/validation.cpp": "fd55054a35d09ac3e8de3621b3de9288cc3a83d57e3077f4cd59a90747cb4e38"
+  }
+}

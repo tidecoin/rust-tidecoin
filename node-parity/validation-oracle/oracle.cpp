@@ -7,16 +7,23 @@
 #include <key_io.h>
 #include <pq/pqhd_kdf.h>
 #include <pq/pq_api.h>
+#include <pq/pq_txsize.h>
 #include <policy/policy.h>
 #include <script/sign.h>
 #include <script/signingprovider.h>
+#include <script/solver.h>
 #include <net_processing.h>
 #include <util/signalinterrupt.h>
 #include <iostream>
 #include <iterator>
+#include <limits>
+#include <tuple>
 
 // Standalone programs supply the node's optional UI translation hook.
 const std::function<std::string(const char*)> G_TRANSLATION_FUN{nullptr};
+
+// Original interpreter.cpp exports this function without a header declaration.
+bool CastToBool(const std::vector<unsigned char>& vch);
 
 class OracleParams : public CChainParams {
 public:
@@ -98,6 +105,274 @@ static UniValue Run(const UniValue& request, const fs::path& datadir)
     const std::string op = request["op"].get_str();
     const auto& p = params.GetConsensus();
     BlockValidationState state;
+    if (op == "parent_transaction" || op == "transaction_inspection") {
+        if (!IsHex(request["tx"].get_str())) throw DecodeError("invalid transaction hex");
+        DataStream stream{ParseHex(request["tx"].get_str())};
+        CMutableTransaction decoded;
+        try { stream >> TX_WITH_WITNESS(decoded); }
+        catch (const std::ios_base::failure& e) { throw DecodeError(e.what()); }
+        if (!stream.empty()) throw DecodeError("trailing transaction bytes");
+        const CTransaction tx{decoded};
+        if (op == "transaction_inspection") {
+            TxValidationState tx_state;
+            const bool valid = CheckTransaction(tx, tx_state);
+            UniValue out{UniValue::VOBJ}, inputs{UniValue::VARR}, outputs{UniValue::VARR};
+            for (const auto& input : tx.vin) {
+                UniValue item{UniValue::VOBJ};
+                item.pushKV("base_size", GetSerializeSize(input));
+                item.pushKV("witness_size", GetSerializeSize(input.scriptWitness.stack));
+                inputs.push_back(item);
+            }
+            for (const auto& output : tx.vout) outputs.push_back(GetSerializeSize(output));
+            out.pushKV("decoded", true);
+            out.pushKV("valid", valid);
+            out.pushKV("reason", tx_state.GetRejectReason());
+            out.pushKV("txid", tx.GetHash().ToString());
+            out.pushKV("wtxid", tx.GetWitnessHash().ToString());
+            out.pushKV("base_size", GetSerializeSize(TX_NO_WITNESS(tx)));
+            out.pushKV("total_size", GetSerializeSize(TX_WITH_WITNESS(tx)));
+            out.pushKV("weight", GetTransactionWeight(tx));
+            // Default sigop adjustment is zero; this is serialization vsize.
+            out.pushKV("vsize", GetVirtualTransactionSize(tx));
+            out.pushKV("inputs", inputs);
+            out.pushKV("outputs", outputs);
+            return out;
+        }
+        DataStream canonical, stripped;
+        canonical << TX_WITH_WITNESS(tx);
+        stripped << TX_NO_WITNESS(tx);
+        UniValue out{UniValue::VOBJ}, values{UniValue::VARR};
+        for (const auto& output : tx.vout) values.push_back(output.nValue);
+        out.pushKV("decoded", true);
+        out.pushKV("canonical", HexStr(canonical));
+        out.pushKV("stripped", HexStr(stripped));
+        out.pushKV("txid", tx.GetHash().ToString());
+        out.pushKV("wtxid", tx.GetWitnessHash().ToString());
+        out.pushKV("base_size", GetSerializeSize(TX_NO_WITNESS(tx)));
+        out.pushKV("total_size", GetSerializeSize(TX_WITH_WITNESS(tx)));
+        out.pushKV("values", values);
+        return out;
+    }
+    if (op == "block_version") {
+        const auto version = request["version"].getInt<int32_t>();
+        auto enabled = version, disabled = version;
+        CPureBlockHeader::SetAuxpowVersion(enabled, true);
+        CPureBlockHeader::SetAuxpowVersion(disabled, false);
+        UniValue out{UniValue::VOBJ};
+        out.pushKV("base", CPureBlockHeader::GetBaseVersion(version));
+        out.pushKV("chain", CPureBlockHeader::GetChainId(version));
+        out.pushKV("auxpow", CPureBlockHeader::IsAuxpow(version));
+        out.pushKV("legacy", CPureBlockHeader::IsLegacy(version));
+        out.pushKV("valid_base", CPureBlockHeader::IsValidBaseVersion(version));
+        out.pushKV("enabled", enabled);
+        out.pushKV("disabled", disabled);
+        return out;
+    }
+    if (op == "header_inspection" || op == "minimal_auxpow") {
+        auto header = Header(request["header"], op == "minimal_auxpow");
+        if (op == "minimal_auxpow") {
+            if (!header.IsAuxpow()) throw std::runtime_error("minimal auxpow requires the flag");
+            header.auxpow = CAuxPow::createAuxPow(header);
+        }
+        DataStream canonical, pure;
+        canonical << header;
+        pure << header.nVersion << header.hashPrevBlock << header.hashMerkleRoot
+             << header.nTime << header.nBits << header.nNonce;
+        UniValue out{UniValue::VOBJ};
+        out.pushKV("canonical", HexStr(canonical));
+        out.pushKV("pure", HexStr(pure));
+        out.pushKV("hash", header.GetHash().GetHex());
+        out.pushKV("size", GetSerializeSize(header));
+        if (header.auxpow) out.pushKV("auxpow_structure", header.auxpow->check(header.GetHash(), header.GetChainId(), p));
+        return out;
+    }
+    if (op == "block_inspection") {
+        const auto block = Block(request["block"]);
+        UniValue out{UniValue::VOBJ};
+        out.pushKV("max_weight", MAX_BLOCK_WEIGHT);
+        out.pushKV("max_sigop_cost", MAX_BLOCK_SIGOPS_COST);
+        out.pushKV("base_size", GetSerializeSize(TX_NO_WITNESS(block)));
+        out.pushKV("total_size", GetSerializeSize(TX_WITH_WITNESS(block)));
+        out.pushKV("weight", GetBlockWeight(block));
+        bool mutated = false;
+        out.pushKV("root", BlockMerkleRoot(block, &mutated).GetHex());
+        out.pushKV("mutated", mutated);
+        out.pushKV("witness_root", BlockWitnessMerkleRoot(block, nullptr).GetHex());
+        out.pushKV("commitment_index", GetWitnessCommitmentIndex(block));
+        uint64_t sigops = 0;
+        for (const auto& tx : block.vtx) sigops += GetLegacySigOpCount(*tx);
+        out.pushKV("legacy_sigops", sigops);
+        const bool valid = CheckBlock(block, state, p, false, true);
+        out.pushKV("sanity", Verdict(valid, state));
+        // CheckWitnessMalleation requires a first transaction/input when active.
+        if (!block.vtx.empty() && !block.vtx[0]->vin.empty()) {
+            for (const bool active : {false, true}) {
+                BlockValidationState witness_state;
+                const bool witness_valid = CheckWitnessMalleation(block, active, witness_state);
+                out.pushKV(active ? "witness_active" : "witness_inactive", Verdict(witness_valid, witness_state));
+            }
+        }
+        return out;
+    }
+    if (op == "script_number") {
+        const auto bytes = ParseHex(request["data"].get_str());
+        UniValue out{UniValue::VOBJ};
+        out.pushKV("truth", CastToBool(bytes));
+        UniValue numbers{UniValue::VARR};
+        // Include caller-limit boundaries, and the node's arithmetic (4) and
+        // lock-time (5) limits. Never pass a wider bound to CScriptNum here.
+        for (size_t maximum = 0; maximum <= 5; ++maximum) {
+            for (const bool minimal : {false, true}) {
+                UniValue number{UniValue::VOBJ};
+                number.pushKV("maximum", static_cast<uint64_t>(maximum));
+                number.pushKV("minimal", minimal);
+                try {
+                    number.pushKV("value", CScriptNum(bytes, minimal, maximum).GetInt64());
+                } catch (const scriptnum_error& error) {
+                    number.pushKV("error", error.what());
+                }
+                numbers.push_back(number);
+            }
+        }
+        out.pushKV("numbers", numbers);
+        return out;
+    }
+    if (op == "script_integer") {
+        const auto value = request["value"].getInt<int64_t>();
+        CScript numeric, bytes;
+        numeric << value;
+        bytes << CScriptNum(value);
+        UniValue out{UniValue::VOBJ};
+        out.pushKV("numeric", HexStr(numeric));
+        out.pushKV("bytes", HexStr(bytes));
+        return out;
+    }
+    if (op == "script_inspection") {
+        const auto bytes = ParseHex(request["script"].get_str());
+        const CScript script{bytes.begin(), bytes.end()};
+        UniValue out{UniValue::VOBJ};
+        out.pushKV("accurate", script.GetSigOpCount(true));
+        out.pushKV("legacy", script.GetSigOpCount(false));
+        out.pushKV("push_only", script.IsPushOnly());
+        auto cursor = script.begin();
+        UniValue last;
+        while (cursor != script.end()) {
+            opcodetype opcode;
+            std::vector<unsigned char> data;
+            if (!script.GetOp(cursor, opcode, data)) { last = UniValue{}; break; }
+            last = UniValue{UniValue::VOBJ};
+            last.pushKV("opcode", static_cast<int>(opcode));
+            last.pushKV("data", opcode <= OP_PUSHDATA4 ? UniValue{HexStr(data)} : UniValue{});
+        }
+        out.pushKV("last", last);
+        return out;
+    }
+    if (op == "script_instructions") {
+        const auto bytes = ParseHex(request["script"].get_str());
+        const CScript script{bytes.begin(), bytes.end()};
+        auto cursor = script.begin();
+        UniValue steps{UniValue::VARR};
+        while (cursor != script.end()) {
+            UniValue step{UniValue::VOBJ};
+            step.pushKV("offset", static_cast<uint64_t>(cursor - script.begin()));
+            opcodetype opcode;
+            std::vector<unsigned char> data;
+            const bool valid = script.GetOp(cursor, opcode, data);
+            step.pushKV("valid", valid);
+            step.pushKV("end", static_cast<uint64_t>(cursor - script.begin()));
+            if (valid) {
+                step.pushKV("opcode", static_cast<int>(opcode));
+                const bool push = opcode <= OP_PUSHDATA4;
+                step.pushKV("data", push ? UniValue{HexStr(data)} : UniValue{});
+                step.pushKV("minimal", !push || CheckMinimalPush(data, opcode));
+                if (push) {
+                    for (const auto& [name, minimal, maximum] : {
+                        std::tuple{"num4", false, 4}, std::tuple{"num5", true, 5}}) {
+                        try {
+                            step.pushKV(name, CScriptNum(data, minimal, maximum).GetInt64());
+                        } catch (const scriptnum_error&) {
+                            step.pushKV(name, UniValue{});
+                        }
+                    }
+                    CScript serialized;
+                    serialized << data;
+                    step.pushKV("serialized", HexStr(serialized));
+                }
+            }
+            steps.push_back(step);
+            if (!valid) break;
+        }
+        UniValue out{UniValue::VOBJ};
+        out.pushKV("steps", steps);
+        return out;
+    }
+    if (op == "witness_shape") {
+        const auto bytes = ParseHex(request["script"].get_str());
+        const CScript script{bytes.begin(), bytes.end()};
+        int version{0};
+        std::vector<unsigned char> program;
+        const bool recognized = script.IsWitnessProgram(version, program);
+        std::vector<std::vector<unsigned char>> solutions;
+        UniValue out{UniValue::VOBJ};
+        out.pushKV("recognized", recognized);
+        // The node may change output parameters even when returning false.
+        // Those partial outputs are not part of Rust's Option-based contract.
+        out.pushKV("version", recognized ? UniValue{version} : UniValue{});
+        out.pushKV("program", recognized ? UniValue{HexStr(program)} : UniValue{});
+        out.pushKV("solver", GetTxnOutputType(Solver(script, solutions)));
+        return out;
+    }
+    if (op == "primitive_metadata") {
+        UniValue out{UniValue::VOBJ}, opcodes{UniValue::VARR}, schemes{UniValue::VARR};
+        for (int byte = 0; byte <= 255; ++byte) {
+            const auto code = static_cast<opcodetype>(byte);
+            UniValue entry{UniValue::VOBJ};
+            entry.pushKV("byte", byte);
+            entry.pushKV("name", GetOpName(code));
+            entry.pushKV("small_integer", code == OP_0 || (code >= OP_1 && code <= OP_16)
+                ? UniValue{CScript::DecodeOP_N(code)} : UniValue{});
+            opcodes.push_back(entry);
+            if (const auto* info = pq::SchemeFromPrefix(byte)) {
+                UniValue scheme{UniValue::VOBJ};
+                scheme.pushKV("prefix", info->prefix);
+                scheme.pushKV("pubkey", info->pubkey_bytes);
+                scheme.pushKV("seckey", info->seckey_bytes);
+                scheme.pushKV("maximum_signature", info->sig_bytes_max);
+                scheme.pushKV("local_signature", info->sig_bytes_sign_max);
+                scheme.pushKV("prefixed_pubkey", pq::PubKeyLenWithPrefix(*info));
+                scheme.pushKV("maximum_script_signature", pq::SigLenMaxInScript(*info));
+                scheme.pushKV("local_script_signature", pq::SigLenSignMaxInScript(*info));
+                UniValue activation{UniValue::VARR};
+                for (int start : {0, 1, 10, std::numeric_limits<int>::max()}) {
+                    auto context = p;
+                    context.nAuxpowStartHeight = start;
+                    for (int height : {0, 1, 9, 10, 11, std::numeric_limits<int>::max() - 1,
+                                       std::numeric_limits<int>::max()}) {
+                        UniValue point{UniValue::VARR};
+                        point.push_back(start);
+                        point.push_back(height);
+                        point.push_back(pq::IsSchemeAllowedAtHeight(info->id, context, height));
+                        activation.push_back(point);
+                    }
+                }
+                scheme.pushKV("activation", activation);
+                schemes.push_back(scheme);
+            }
+        }
+        out.pushKV("opcodes", opcodes);
+        out.pushKV("schemes", schemes);
+        // An empty provider exercises the real dummy creators' unknown-key fallback.
+        FlatSigningProvider empty_provider;
+        for (bool maximum : {false, true}) {
+            const auto& creator = maximum ? DUMMY_MAXIMUM_SIGNATURE_CREATOR : DUMMY_SIGNATURE_CREATOR;
+            std::vector<unsigned char> signature;
+            if (!creator.CreateSig(empty_provider, signature, CKeyID{}, CScript{}, SigVersion::BASE)) {
+                throw std::runtime_error("unknown-key dummy signing failed");
+            }
+            out.pushKV(maximum ? "unknown_maximum" : "unknown_local", signature.size());
+        }
+        return out;
+    }
     if (op == "merkle_roots") {
         const auto block = Block(request["block"]);
         bool tx_mutated{false}, witness_mutated{false};
@@ -260,6 +535,10 @@ static UniValue Run(const UniValue& request, const fs::path& datadir)
         for (const auto& input : tx.vin) coins.AddCoin(input.prevout, Coin{CTxOut{1000, script}, 1, false}, false);
         UniValue out{UniValue::VOBJ};
         out.pushKV("standard", IsWitnessStandard(tx, coins));
+        out.pushKV("inputs_standard", AreInputsStandard(tx, coins));
+        const auto cost = GetTransactionSigOpCost(tx, coins, request["flags"].getInt<unsigned int>());
+        out.pushKV("sigop_cost", cost);
+        out.pushKV("policy_vsize", GetVirtualTransactionSize(tx, cost, DEFAULT_BYTES_PER_SIGOP));
         out.pushKV("dependent", SpendsNonAnchorWitnessProg(tx, coins, request["flags"].getInt<unsigned int>()));
         return out;
     }
